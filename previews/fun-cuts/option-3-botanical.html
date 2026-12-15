@@ -1,0 +1,291 @@
+<!doctype html>
+<!--
+  epics/ep_006_website_rebuilds/redesigns/fun-cuts/option-3-botanical.html — Option 3 (Botanical Modern Minimal) visual look & feel for Fun Cuts (https://www.funcuts.co.uk/)
+
+  VERSION HISTORY
+  v1.0.0 · 2026-12-15 · Initial Option 3 (Botanical Modern) visual concept for owner review: bright alabaster & deep eucalyptus sage palette, arched editorial framing, stylized salon photos, and all 4 authentic Fun Cuts stylist portraits.
+-->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fun Cuts — Option 3: Botanical Modern | Penge, London SE20</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/option-3-botanical.css" />
+</head>
+<body id="top">
+  <div class="top-note">
+    <strong>15% off for Senior Citizens</strong> every Wednesday · Open Mon–Sat, 10am–7pm
+  </div>
+
+  <header class="nav-bar">
+    <div class="container nav-bar__inner">
+      <a class="logo" href="#top">
+        <span class="logo__mark" aria-hidden="true">F</span>
+        <span class="logo__text">Fun Cuts</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a class="is-active" href="#top">Home</a></li>
+          <li><a href="#pricelist">Pricelist</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#stylists">About us</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#find-us">Contact Us</a></li>
+        </ul>
+      </nav>
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <a class="btn btn--sage tabular" href="tel:+442086760226">Call 020 8676 0226</a>
+        <button class="menu-btn" type="button" id="open-drawer" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__box" role="dialog" aria-label="Navigation menu">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="logo__text">Fun Cuts</span>
+          <button type="button" id="close-drawer" aria-label="Close menu" style="font-size:1.3rem;">✕</button>
+        </div>
+        <ul class="drawer__list">
+          <li><a href="#top" class="d-link">Home</a></li>
+          <li><a href="#pricelist" class="d-link">Pricelist</a></li>
+          <li><a href="#gallery" class="d-link">Gallery</a></li>
+          <li><a href="#stylists" class="d-link">About us</a></li>
+          <li><a href="#testimonials" class="d-link">Testimonials</a></li>
+          <li><a href="#find-us" class="d-link">Contact Us</a></li>
+        </ul>
+      </div>
+      <a class="btn btn--sage tabular" href="tel:+442086760226">Call 020 8676 0226</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <span class="kicker">Penge High Street · Unisex Salon</span>
+          <h1 class="hero__title">The best in hair styling, <em>no compromise.</em></h1>
+          <p class="hero__lead">
+            A calm, welcoming neighbourhood salon in Penge SE20 with over 20 years of experience, thoughtful consultations, and honest local pricing.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--sage tabular" href="tel:+442086760226">Call 020 8676 0226</a>
+            <a class="btn btn--soft" href="#pricelist">Explore pricelist</a>
+          </div>
+          <div class="hero__pills">
+            <span><strong>Hours:</strong> Mon–Sat, 10am–7pm</span>
+            <span><strong>Location:</strong> 4 Central Parade, SE20</span>
+            <span><strong>Wednesdays:</strong> 15% off Seniors</span>
+          </div>
+        </div>
+
+        <div class="hero__mosaic">
+          <figure class="hero__photo-tall">
+            <img src="assets/hero-main.jpg" alt="Modern sculpted layered bob in natural salon light" />
+          </figure>
+          <div class="hero__side-col">
+            <figure class="hero__photo-side">
+              <img src="assets/hero-inset.jpg" alt="Glossy dimensional blow-dried waves" />
+            </figure>
+            <div class="hero__stat-card">
+              <strong>20+ Years</strong>
+              <span>Trusted by fiercely loyal clients across Penge &amp; SE20</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--sage" id="pricelist">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="kicker">Pricelist</span>
+            <h2 class="section__title">Honest, everyday salon pricing.</h2>
+          </div>
+          <p class="section__sub">15% off for Senior Citizens every Wednesday. Prices may vary due to the duration of your appointment.</p>
+        </div>
+
+        <div class="menu-cols">
+          <div class="menu-box">
+            <h3>Ladies, Gents &amp; Children</h3>
+            <div class="menu-row"><span>Wash, Cut &amp; Blow Dry <small>Short / Long</small></span><span class="menu-row__price">from £28 / £40</span></div>
+            <div class="menu-row"><span>Wash &amp; Cut (Wet Cut)</span><span class="menu-row__price">from £30</span></div>
+            <div class="menu-row"><span>Wash &amp; Blow Dry <small>Curly Blow Dry from £35</small></span><span class="menu-row__price">from £25</span></div>
+            <div class="menu-row"><span>Dry Cut</span><span class="menu-row__price">from £25</span></div>
+            <div class="menu-row"><span>Men Cuts</span><span class="menu-row__price">from £18</span></div>
+            <div class="menu-row"><span>Children (up to 12 yrs) <small>Boys from £14 · Girls from £18</small></span><span class="menu-row__price">from £14</span></div>
+          </div>
+
+          <div class="menu-box">
+            <h3>Colouring &amp; Treatments</h3>
+            <div class="menu-row"><span>T Section / Half / Full Highlights</span><span class="menu-row__price">£55 / £70 / £80</span></div>
+            <div class="menu-row"><span>Ombre <small>Toner included</small></span><span class="menu-row__price">from £140</span></div>
+            <div class="menu-row"><span>Tint Regrowth / Full Head Tint <small>Full head upon consultation</small></span><span class="menu-row__price">£40 / £55</span></div>
+            <div class="menu-row"><span>Keratin Treatment / Perming</span><span class="menu-row__price">£130 / £60</span></div>
+            <div class="menu-row"><span>Repair Treatment / Toner with Colour</span><span class="menu-row__price">£20 / £15</span></div>
+            <div class="menu-row"><span>Fringe Trim</span><span class="menu-row__price">from £10</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="kicker">Gallery</span>
+            <h2 class="section__title">A bright, modern salon feel.</h2>
+          </div>
+          <p class="section__sub">Precision cuts, natural dimensional colour, and calm everyday care in Penge.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="g-tile g-tile--1"><img src="assets/gallery-salon.jpg" alt="Sunlit modern salon interior" loading="lazy" /><span class="g-tag">Salon atmosphere</span></figure>
+          <figure class="g-tile g-tile--2"><img src="assets/gallery-colour.jpg" alt="Dimensional balayage colour" loading="lazy" /><span class="g-tag">Dimensional colour</span></figure>
+          <figure class="g-tile g-tile--3"><img src="assets/gallery-cut.jpg" alt="Precision scissor cutting" loading="lazy" /><span class="g-tag">Precision cut</span></figure>
+          <figure class="g-tile g-tile--4"><img src="assets/gallery-unisex.jpg" alt="Gents textured crop" loading="lazy" /><span class="g-tag">Gents &amp; unisex</span></figure>
+          <figure class="g-tile g-tile--5"><img src="assets/gallery-care.jpg" alt="Botanical haircare still life" loading="lazy" /><span class="g-tag">Salon care</span></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--sage" id="stylists">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="kicker">Meet the Team</span>
+            <h2 class="section__title">Friendly, experienced stylists.</h2>
+          </div>
+          <p class="section__sub">Your best look depends on your hair texture and your face shape — come see us for a style unique to you.</p>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card">
+            <div class="team-card__img"><img class="crop-fun" src="https://www.funcuts.co.uk/s/cc_images/cache_14769421.jpg?t=1711043860" alt="Fun, Director and Senior Stylist" loading="lazy" /></div>
+            <span class="team-card__role">Director / Senior Stylist</span>
+            <h3 class="team-card__name">Fun</h3>
+            <p class="team-card__bio">Trained in Singapore, cutting for all hair types in London with bespoke consultation.</p>
+          </article>
+          <article class="team-card">
+            <div class="team-card__img"><img src="https://www.funcuts.co.uk/s/cc_images/cache_14769422.jpg?t=1711043901" alt="Hayley, Senior Stylist and Colourist" loading="lazy" /></div>
+            <span class="team-card__role">Senior Stylist &amp; Colourist</span>
+            <h3 class="team-card__name">Hayley</h3>
+            <p class="team-card__bio">Over 10 years' experience in subtle highlighting and flattering face-shaping colour.</p>
+          </article>
+          <article class="team-card">
+            <div class="team-card__img"><img src="https://www.funcuts.co.uk/s/cc_images/cache_15014678.jpeg?t=1728631532" alt="Sam, Senior Stylist" loading="lazy" /></div>
+            <span class="team-card__role">Senior Stylist</span>
+            <h3 class="team-card__name">Sam</h3>
+            <p class="team-card__bio">Great intuition for what suits you — flawlessly finished blow dries and sharp cuts.</p>
+          </article>
+          <article class="team-card">
+            <div class="team-card__img"><img src="https://www.funcuts.co.uk/s/cc_images/cache_15014679.jpg?t=1786259225" alt="Denise, Senior Stylist" loading="lazy" /></div>
+            <span class="team-card__role">Senior Stylist</span>
+            <h3 class="team-card__name">Denise</h3>
+            <p class="team-card__bio">Experienced senior stylist bringing warmth and precision to our loyal local clients.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="kicker">Testimonials</span>
+            <h2 class="section__title">Loved by our Penge regulars.</h2>
+          </div>
+          <a class="btn btn--soft" href="https://www.funcuts.co.uk/testimonials/" target="_blank" rel="noopener">All reviews</a>
+        </div>
+        <div class="reviews-grid">
+          <div class="review-card review-card--lead">
+            <p>“A fantastic haircut by the lovely Hayley at Fun Cuts. Really good pricing and an excellent service. My new local salon. Highly recommended.”</p>
+            <span>Marie Metcaffe · Verified Client</span>
+          </div>
+          <div class="review-card">
+            <p>“Great with my 98 year old father in law. Friendly and kind.”</p>
+            <span>Simon Buckinham</span>
+          </div>
+          <div class="review-card">
+            <p>“Thanks Sam a great cut and a good price. Will be back.”</p>
+            <span>Diane Fosberry</span>
+          </div>
+          <div class="review-card">
+            <p>“Came out with a brilliant new hair style for a great price made with great care.”</p>
+            <span>Anna Ehnold</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--sage" id="find-us">
+      <div class="container">
+        <div class="visit-card">
+          <div>
+            <span class="kicker">Find Us</span>
+            <h2 class="section__title">Pop in and say hello.</h2>
+            <dl class="visit-list">
+              <div><dt>Address</dt><dd>Fun Cuts, 4 Central Parade<br />Penge High Street, London SE20 7TN</dd></div>
+              <div><dt>Opening Hours</dt><dd class="tabular">Monday – Saturday<br />10:00am – 7:00pm</dd></div>
+              <div><dt>Telephone</dt><dd class="tabular"><a href="tel:+442086760226">020 8676 0226</a></dd></div>
+              <div><dt>Email</dt><dd><a href="mailto:info@funcuts.co.uk">info@funcuts.co.uk</a></dd></div>
+            </dl>
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+              <a class="btn btn--sage tabular" href="tel:+442086760226">Call 020 8676 0226</a>
+              <a class="btn btn--soft" href="https://www.funcuts.co.uk/contact-us/" target="_blank" rel="noopener">Contact form</a>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div class="penge-card" style="flex:1;">
+              <span style="font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:#b9d0c2;">London · SE20 7TN</span>
+              <div>
+                <h3 style="font-size:1.65rem;color:#ffffff;margin-bottom:0.45rem;">4 Central Parade, Penge</h3>
+                <p style="font-size:0.9rem;color:#d6e3da;">Easy to reach on Penge High Street, a short walk from Penge East and Penge West stations.</p>
+              </div>
+              <a class="btn" style="background:#ffffff;color:var(--sage-deep);align-self:flex-start;" href="https://www.google.com/maps/search/?api=1&query=51.415733,-0.053638" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+            </div>
+            <div class="social-pills">
+              <a class="social-pill" href="https://www.facebook.com/Funcuts11/" target="_blank" rel="noopener"><span>Facebook</span><span>↗</span></a>
+              <a class="social-pill" href="https://www.instagram.com/funcutshairdressers" target="_blank" rel="noopener"><span>Instagram</span><span>↗</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>© Fun Cuts · 4 Central Parade, Penge High Street, London SE20 7TN</div>
+      <div class="footer__links">
+        <button type="button" onclick="window.print()">Print</button>
+        <a href="https://www.funcuts.co.uk/sitemap/" target="_blank" rel="noopener">Sitemap</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a class="btn btn--sage tabular" href="tel:+442086760226">Call 020 8676 0226</a>
+    <a class="btn btn--soft" href="https://www.google.com/maps/search/?api=1&query=51.415733,-0.053638" target="_blank" rel="noopener">Directions</a>
+  </div>
+
+  <script>
+    (function () {
+      const drawer = document.getElementById('drawer');
+      const openBtn = document.getElementById('open-drawer');
+      const closeBtn = document.getElementById('close-drawer');
+      const toggle = (v) => { drawer.classList.toggle('is-open', v); drawer.setAttribute('aria-hidden', String(!v)); };
+      openBtn.addEventListener('click', () => toggle(true));
+      closeBtn.addEventListener('click', () => toggle(false));
+      drawer.addEventListener('click', (e) => { if (e.target === drawer) toggle(false); });
+      document.querySelectorAll('.d-link').forEach((a) => a.addEventListener('click', () => toggle(false)));
+    })();
+  </script>
+</body>
+</html>

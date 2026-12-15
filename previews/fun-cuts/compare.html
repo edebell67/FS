@@ -1,0 +1,96 @@
+<!doctype html>
+<!--
+  epics/ep_006_website_rebuilds/redesigns/fun-cuts/compare.html — 3-Option Owner Preview Switcher for Fun Cuts
+
+  VERSION HISTORY
+  v1.0.0 · 2026-12-15 · Initial 3-option interactive showcase allowing the salon owner to toggle between Option 1 (Warm Editorial), Option 2 (Dark Atelier), and Option 3 (Botanical Modern) plus Desktop/Mobile preview widths.
+-->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fun Cuts — 3 Visual Redesign Options (Private Preview)</title>
+  <style>
+    :root {
+      --bar-bg: #151413;
+      --bar-ink: #f5f0e8;
+      --bar-muted: #a69e94;
+      --accent: #c8a26b;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #0d0c0c; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--bar-ink); overflow: hidden; }
+    .shell { display: flex; flex-direction: column; height: 100dvh; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.25rem;
+      padding: 0.65rem 1.15rem; background: var(--bar-bg); border-bottom: 1px solid var(--border);
+    }
+    .topbar__brand { font-size: 0.88rem; font-weight: 600; letter-spacing: 0.02em; }
+    .topbar__brand span { color: var(--bar-muted); font-weight: 400; margin-left: 0.45rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tab {
+      background: rgba(255, 255, 255, 0.06); color: var(--bar-ink);
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 0.45rem 0.9rem; font-size: 0.82rem; font-weight: 500; cursor: pointer;
+      transition: background 180ms, border-color 180ms, color 180ms;
+    }
+    .tab:hover { border-color: var(--accent); }
+    .tab.is-active { background: var(--accent); color: #151413; border-color: var(--accent); font-weight: 600; }
+    .controls { display: flex; align-items: center; gap: 0.5rem; }
+    .vp-btn {
+      background: transparent; color: var(--bar-muted); border: 1px solid var(--border);
+      border-radius: 6px; padding: 0.4rem 0.7rem; font-size: 0.78rem; cursor: pointer;
+    }
+    .vp-btn.is-active { color: var(--bar-ink); border-color: var(--accent); }
+    .open-link {
+      font-size: 0.78rem; color: var(--accent); text-decoration: none;
+      padding: 0.4rem 0.65rem; border-radius: 6px; border: 1px solid rgba(200, 162, 107, 0.35);
+    }
+    .stage { flex: 1; display: flex; justify-content: center; align-items: stretch; background: #1e1d1c; overflow: auto; }
+    iframe { width: 100%; height: 100%; border: 0; background: #ffffff; transition: width 260ms ease; }
+    iframe.is-mobile { width: 390px; max-width: 100%; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="topbar__brand">Fun Cuts <span>Private Visual Preview</span></div>
+      <div class="tabs" role="tablist" aria-label="Design options">
+        <button class="tab is-active" type="button" data-src="index.html">1 · Warm Editorial</button>
+        <button class="tab" type="button" data-src="option-2-atelier.html">2 · Dark Atelier</button>
+        <button class="tab" type="button" data-src="option-3-botanical.html">3 · Botanical Modern</button>
+      </div>
+      <div class="controls">
+        <button class="vp-btn is-active" type="button" data-vp="desktop">Desktop</button>
+        <button class="vp-btn" type="button" data-vp="mobile">Mobile</button>
+        <a class="open-link" id="direct-link" href="index.html" target="_blank" rel="noopener">Open tab ↗</a>
+      </div>
+    </div>
+    <div class="stage">
+      <iframe id="preview-frame" src="index.html" title="Fun Cuts visual redesign preview"></iframe>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const frame = document.getElementById('preview-frame');
+      const direct = document.getElementById('direct-link');
+      document.querySelectorAll('.tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          const src = btn.getAttribute('data-src');
+          frame.src = src;
+          direct.href = src;
+        });
+      });
+      document.querySelectorAll('.vp-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.vp-btn').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          frame.classList.toggle('is-mobile', btn.getAttribute('data-vp') === 'mobile');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,542 @@
+<!doctype html>
+<!--
+  epics/ep_006_website_rebuilds/redesigns/fun-cuts/index.html — Modern editorial visual look & feel concept for Fun Cuts (https://www.funcuts.co.uk/)
+
+  VERSION HISTORY
+  v1.2.0 · 2026-12-15 · Replaced hero and gallery photos with 7 cohesive stylized modern salon editorial photos in assets/ while keeping all 4 real stylist portraits (Fun, Hayley, Sam, Denise) untouched.
+  v1.1.1 · 2026-12-15 · Saved into canonical epic folder epics/ep_006_website_rebuilds/redesigns/fun-cuts/ per user request.
+  v1.1.0 · 2026-12-15 · Visual QA polish: aligned gallery captions with actual photos, added portrait-crop on Fun's vignette photo, replaced flaky OSM iframe with editorial Penge location card, and added scroll-spy active nav underline.
+  v1.0.0 · 2026-12-15 · Initial visual look & feel concept (V20261215_1116): preserves all original Fun Cuts homepage CTAs, 4 stylists, authentic gallery photos, transcribed pricelist preview, real testimonials, Wednesday 15% senior offer, and Penge SE20 contact details.
+-->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fun Cuts — Hair Styling in Penge, London SE20</title>
+  <meta name="description" content="Fun Cuts Unisex Hairdresser at 4 Central Parade, Penge High Street, London SE20 7TN. Over 20 years of experience, friendly team, and competitive pricing. Call 020 8676 0226." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Refined Wednesday Senior Citizens Offer Strip -->
+  <div class="promo-strip" role="region" aria-label="Salon offer">
+    <div class="promo-strip__inner">
+      <span class="promo-strip__dot" aria-hidden="true"></span>
+      <span><strong>15% off for Senior Citizens</strong> — Every Wednesday</span>
+      <span class="promo-strip__meta">· Mon–Sat, 10am–7pm · Penge High Street, SE20</span>
+    </div>
+  </div>
+
+  <!-- Sticky Editorial Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="Fun Cuts Home">
+        <span class="brand__name">Fun Cuts</span>
+        <span class="brand__loc">Penge · SE20</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="#top">Home</a></li>
+          <li><a class="nav-link" href="#pricelist">Pricelist</a></li>
+          <li><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li><a class="nav-link" href="#stylists">About us</a></li>
+          <li><a class="nav-link" href="#testimonials">Testimonials</a></li>
+          <li><a class="nav-link" href="#find-us">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--primary tabular" href="tel:+442086760226">Call 020 8676 0226</a>
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer" id="menu-open-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer__panel" role="dialog" aria-label="Navigation menu">
+      <div>
+        <div class="mobile-drawer__head">
+          <span class="brand__name">Fun Cuts</span>
+          <button type="button" class="menu-toggle" style="display:inline-flex" aria-label="Close menu" id="menu-close-btn">✕</button>
+        </div>
+        <ul class="mobile-drawer__nav">
+          <li><a href="#top" class="drawer-link">Home</a></li>
+          <li><a href="#pricelist" class="drawer-link">Pricelist</a></li>
+          <li><a href="#gallery" class="drawer-link">Gallery</a></li>
+          <li><a href="#stylists" class="drawer-link">About us</a></li>
+          <li><a href="#testimonials" class="drawer-link">Testimonials</a></li>
+          <li><a href="#find-us" class="drawer-link">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="mobile-drawer__foot">
+        <a class="btn btn--accent tabular" href="tel:+442086760226">Call 020 8676 0226</a>
+        <a class="btn btn--primary" href="mailto:info@funcuts.co.uk">Email info@funcuts.co.uk</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Asymmetric Editorial Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="eyebrow">Penge High Street · Unisex Salon</span>
+          <h1 class="hero__title" id="hero-heading">
+            The best in hair styling, <em>no compromise.</em>
+          </h1>
+          <p class="hero__lead">
+            Thanks for stopping by. With a relaxed neighbourhood atmosphere and over 20 years of London salon experience, Fun Cuts brings precision cutting, tailored colour, and honest pricing to Penge SE20.
+          </p>
+          <div class="hero__cta-row">
+            <a class="btn btn--accent tabular" href="tel:+442086760226">Book by phone · 020 8676 0226</a>
+            <a class="btn btn--text" href="#pricelist">Explore pricelist →</a>
+            <a class="btn btn--text" href="https://www.funcuts.co.uk/contact-us/" target="_blank" rel="noopener">Contact form →</a>
+          </div>
+
+          <dl class="hero__meta">
+            <div class="hero__meta-item">
+              <dt>Opening hours</dt>
+              <dd class="tabular">Mon – Sat, 10am – 7pm</dd>
+            </div>
+            <div class="hero__meta-item">
+              <dt>Location</dt>
+              <dd>4 Central Parade, SE20</dd>
+            </div>
+            <div class="hero__meta-item">
+              <dt>Wednesday offer</dt>
+              <dd>15% off for Seniors</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero__visual">
+          <figure class="hero__frame-main">
+            <img src="assets/hero-main.jpg" alt="Editorial layered bob haircut and styling in a sunlit modern salon" />
+          </figure>
+          <figure class="hero__frame-inset">
+            <img src="assets/hero-inset.jpg" alt="Close-up of glossy honey-caramel blow-dried waves with natural movement" />
+          </figure>
+          <div class="hero__badge">
+            <span class="hero__badge-label">Local Favourite</span>
+            <span class="hero__badge-text">20+ years cutting for all hair types</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services & Pricelist Preview -->
+    <section class="section section--surface" id="pricelist" aria-labelledby="pricelist-heading">
+      <div class="container menu-split">
+        <div class="menu-intro">
+          <span class="eyebrow">Service Menu</span>
+          <h2 class="section__title" id="pricelist-heading">Clear, competitive pricing for every visit.</h2>
+          <p class="section__sub">
+            Whether you're in for a structured restyle, subtle face-framing highlights, a quick fringe trim, or a family cut, every appointment starts with a calm, honest consultation.
+          </p>
+          <div class="menu-callout">
+            <div class="menu-callout__title">Wednesday Senior Citizens Offer</div>
+            <p class="menu-callout__body">Enjoy <strong>15% off</strong> salon services every Wednesday. Call <a class="tabular" href="tel:+442086760226" style="text-decoration:underline">020 8676 0226</a> to reserve your preferred time.</p>
+          </div>
+          <div>
+            <a class="btn btn--primary" href="https://www.funcuts.co.uk/pricelist/" target="_blank" rel="noopener">View original pricelist</a>
+          </div>
+        </div>
+
+        <div class="price-sheet">
+          <div class="price-group">
+            <h3 class="price-group__title">Ladies · From</h3>
+            <div class="price-row">
+              <span class="price-row__name">Wash, Cut &amp; Blow Dry <span class="price-row__note">Short / Long</span></span>
+              <span class="price-row__val">£28 / £40</span>
+            </div>
+            <div class="price-row">
+              <span class="price-row__name">Wash &amp; Cut (Wet Cut)</span>
+              <span class="price-row__val">£30</span>
+            </div>
+            <div class="price-row">
+              <span class="price-row__name">Wash &amp; Blow Dry <span class="price-row__note">Curly Blow Dry from £35</span></span>
+              <span class="price-row__val">£25</span>
+            </div>
+            <div class="price-row">
+              <span class="price-row__name">Dry Cut</span>
+              <span class="price-row__val">£25</span>
+            </div>
+          </div>
+
+          <div class="price-group">
+            <h3 class="price-group__title">Gents &amp; Children (up to 12 yrs) · From</h3>
+            <div class="price-row">
+              <span class="price-row__name">Men Cuts</span>
+              <span class="price-row__val">£18</span>
+            </div>
+            <div class="price-row">
+              <span class="price-row__name">Boys Cut</span>
+              <span class="price-row__val">£14</span>
+            </div>
+            <div class="price-row">
+              <span class="price-row__name">Girls <span class="price-row__note">Dry Cut £18 · Wash &amp; Cut £25 · Wash, Cut &amp; Blow Dry £30</span></span>
+              <span class="price-row__val">£18</span>
+            </div>
+          </div>
+
+          <div class="price-group">
+            <h3 class="price-group__title">Colouring &amp; Treatments · From</h3>
+            <div class="price-row">
+              <span class="price-row__name">T Section / Half Head / Full Head Highlights</span>
+              <span class="price-row__val">£55 / £70 / £80</span>
+            </div>
+            <div class="price-row">
+              <span class="price-row__name">Ombre <span class="price-row__note">Toner included</span></span>
+              <span class="price-row__val">£140</span>
+            </div>
+            <div class="price-row">
+              <span class="price-row__name">Tint Regrowth / Full Head Tint <span class="price-row__note">Full head price upon consultation</span></span>
+              <span class="price-row__val">£40 / £55</span>
+            </div>
+            <div class="price-row">
+              <span class="price-row__name">Keratin Treatment / Perming / Repair Treatment</span>
+              <span class="price-row__val">£130 / £60 / £20</span>
+            </div>
+            <div class="price-row">
+              <span class="price-row__name">Toner with Colour Service / Fringe Trim</span>
+              <span class="price-row__val">£15 / £10</span>
+            </div>
+          </div>
+
+          <div class="price-sheet__foot">
+            <span>Terms &amp; Conditions: Prices may vary due to the duration of your appointment.</span>
+            <button type="button" class="btn--text" onclick="window.print()">Print pricelist</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Lookbook Gallery -->
+    <section class="section" id="gallery" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">Gallery</span>
+            <h2 class="section__title" id="gallery-heading">Recent cuts, colour &amp; finishes.</h2>
+          </div>
+          <p class="section__sub">
+            Real work from our chairs in Penge. Tap any look to view in full detail, or browse the complete archive on our gallery page.
+          </p>
+        </div>
+
+        <div class="lookbook" id="lookbook-grid">
+          <figure class="lookbook__item lookbook__item--hero" data-full="assets/gallery-salon.jpg">
+            <img src="assets/gallery-salon.jpg" alt="Sunlit modern boutique hairdressing salon interior with arched brass mirrors and warm plaster walls" loading="lazy" />
+            <figcaption class="lookbook__caption">Modern salon atmosphere</figcaption>
+          </figure>
+          <figure class="lookbook__item lookbook__item--wide" data-full="assets/gallery-colour.jpg">
+            <img src="assets/gallery-colour.jpg" alt="Dimensional sun-kissed caramel balayage and soft salon waves" loading="lazy" />
+            <figcaption class="lookbook__caption">Dimensional colour</figcaption>
+          </figure>
+          <figure class="lookbook__item lookbook__item--tall" data-full="assets/gallery-cut.jpg">
+            <img src="assets/gallery-cut.jpg" alt="Precision scissor cutting of a textured modern bob" loading="lazy" />
+            <figcaption class="lookbook__caption">Precision cutting</figcaption>
+          </figure>
+          <figure class="lookbook__item lookbook__item--sq" data-full="assets/gallery-unisex.jpg">
+            <img src="assets/gallery-unisex.jpg" alt="Sharp contemporary gents textured crop cut in natural salon light" loading="lazy" />
+            <figcaption class="lookbook__caption">Gents &amp; unisex</figcaption>
+          </figure>
+          <figure class="lookbook__item lookbook__item--mid" data-full="assets/gallery-care.jpg">
+            <img src="assets/gallery-care.jpg" alt="Botanical amber haircare bottles, comb, linen towel, and brass clips on warm stone" loading="lazy" />
+            <figcaption class="lookbook__caption">Salon care &amp; finish</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet the Stylists (All 4 real stylists with personal portraits) -->
+    <section class="section section--surface" id="stylists" aria-labelledby="stylists-heading">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">The Team</span>
+            <h2 class="section__title" id="stylists-heading">Meet your stylists.</h2>
+          </div>
+          <p class="section__sub">
+            Forget the fads — your best look depends on your hair texture and face shape. Meet the experienced team behind Fun Cuts.
+          </p>
+        </div>
+
+        <div class="stylists-grid">
+          <article class="stylist-card">
+            <div class="stylist-card__media">
+              <img class="portrait-crop" src="https://www.funcuts.co.uk/s/cc_images/cache_14769421.jpg?t=1711043860" alt="Portrait of Fun, Director and Senior Stylist at Fun Cuts" loading="lazy" />
+            </div>
+            <span class="stylist-card__role">Director / Senior Stylist</span>
+            <h3 class="stylist-card__name">Fun</h3>
+            <p class="stylist-card__bio">Trained in Singapore, Fun earned her fashion stripes cutting for all hair types in London — crafting styles tailored to your texture and face shape.</p>
+          </article>
+
+          <article class="stylist-card">
+            <div class="stylist-card__media">
+              <img src="https://www.funcuts.co.uk/s/cc_images/cache_14769422.jpg?t=1711043901" alt="Portrait of Hayley, Senior Stylist and Colourist at Fun Cuts" loading="lazy" />
+            </div>
+            <span class="stylist-card__role">Senior Stylist &amp; Colourist</span>
+            <h3 class="stylist-card__name">Hayley</h3>
+            <p class="stylist-card__bio">With over 10 years of experience, Hayley is our go-to specialist for subtle highlighting and flattering colour that slims and shapes the face.</p>
+          </article>
+
+          <article class="stylist-card">
+            <div class="stylist-card__media">
+              <img src="https://www.funcuts.co.uk/s/cc_images/cache_15014678.jpeg?t=1728631532" alt="Portrait of Sam, Senior Stylist at Fun Cuts" loading="lazy" />
+            </div>
+            <span class="stylist-card__role">Senior Stylist</span>
+            <h3 class="stylist-card__name">Sam</h3>
+            <p class="stylist-card__bio">Known for great intuition about what suits you and your hair — from flawlessly finished blow dries to sharp, structured cuts.</p>
+          </article>
+
+          <article class="stylist-card">
+            <div class="stylist-card__media">
+              <img src="https://www.funcuts.co.uk/s/cc_images/cache_15014679.jpg?t=1786259225" alt="Portrait of Denise, Senior Stylist at Fun Cuts" loading="lazy" />
+            </div>
+            <span class="stylist-card__role">Senior Stylist</span>
+            <h3 class="stylist-card__name">Denise</h3>
+            <p class="stylist-card__bio">An experienced senior stylist bringing warmth, precision, and dependable everyday styling to our growing list of loyal Penge clients.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Client Voices -->
+    <section class="section" id="testimonials" aria-labelledby="voices-heading">
+      <div class="container voices-grid">
+        <div class="story-block">
+          <span class="eyebrow">Why Fun Cuts</span>
+          <h2 class="section__title" id="voices-heading">Low-key warmth, fiercely loyal clients.</h2>
+          <p>
+            Finding a hairdresser you trust in a sprawling city like London can feel like a nightmare. That's where we come in. With our relaxed, welcoming atmosphere on Penge High Street, Fun Cuts has built a reputation for great hair and genuine value for money.
+          </p>
+          <p>
+            Whether it's your first visit or your fiftieth, we welcome your thoughts, styling ideas, or personal contact requests — pop in and say hello.
+          </p>
+          <div>
+            <a class="btn btn--text" href="https://www.funcuts.co.uk/testimonials/" target="_blank" rel="noopener">Read all client reviews →</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="quote-feature">
+            <blockquote>
+              “A fantastic haircut by the lovely Hayley at Fun Cuts. Really good pricing and an excellent service. My new local salon. Highly recommended.”
+            </blockquote>
+            <div class="quote-feature__author">Marie Metcaffe · Verified Client</div>
+          </div>
+
+          <div class="quote-mini-list">
+            <div class="quote-mini">
+              <p>“Great with my 98 year old father in law. Friendly and kind.”</p>
+              <span>Simon Buckinham</span>
+            </div>
+            <div class="quote-mini">
+              <p>“Thanks Sam a great cut and a good price. Will be back.”</p>
+              <span>Diane Fosberry</span>
+            </div>
+            <div class="quote-mini">
+              <p>“Came out with a brilliant new hair style for a great price made with great care.”</p>
+              <span>Anna Ehnold</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Find Us, Hours & Follow Us -->
+    <section class="section" id="find-us" aria-labelledby="visit-heading" style="padding-top: 1rem;">
+      <div class="container">
+        <div class="visit-panel">
+          <div>
+            <span class="eyebrow">Find Us</span>
+            <h2 class="visit-panel__title" id="visit-heading">Visit Fun Cuts on Penge High Street.</h2>
+
+            <div class="visit-details">
+              <div>
+                <span class="visit-details__label">Address</span>
+                <div class="visit-details__val">
+                  Fun Cuts<br />
+                  4 Central Parade, Penge High Street<br />
+                  London, SE20 7TN
+                </div>
+              </div>
+              <div>
+                <span class="visit-details__label">Opening Hours</span>
+                <div class="visit-details__val tabular">
+                  Monday – Saturday<br />
+                  10:00am – 7:00pm<br />
+                  <span style="color: var(--ink-on-dark-muted); font-size:0.86rem;">Sunday: Closed</span>
+                </div>
+              </div>
+              <div>
+                <span class="visit-details__label">Telephone</span>
+                <div class="visit-details__val tabular">
+                  <a href="tel:+442086760226">020 8676 0226</a>
+                </div>
+              </div>
+              <div>
+                <span class="visit-details__label">Email</span>
+                <div class="visit-details__val">
+                  <a href="mailto:info@funcuts.co.uk">info@funcuts.co.uk</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="visit-actions">
+              <a class="btn btn--accent tabular" href="tel:+442086760226">Call 020 8676 0226</a>
+              <a class="btn btn--light" href="https://www.google.com/maps/search/?api=1&query=51.415733,-0.053638" target="_blank" rel="noopener">Get directions</a>
+              <a class="btn btn--outline-dark" href="https://www.funcuts.co.uk/contact-us/" target="_blank" rel="noopener">Contact form</a>
+            </div>
+          </div>
+
+          <div class="visit-right">
+            <div class="map-card">
+              <span class="map-card__pin">51.4157° N, 0.0536° W · Penge SE20</span>
+              <div>
+                <div class="map-card__title">4 Central Parade, Penge High Street</div>
+                <p class="map-card__sub">Minutes from Penge East &amp; Penge West stations, right on the High Street parade.</p>
+              </div>
+              <a class="map-card__link" href="https://www.google.com/maps/search/?api=1&query=51.415733,-0.053638" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+            </div>
+
+            <div class="social-row">
+              <a class="social-card" href="https://www.facebook.com/Funcuts11/" target="_blank" rel="noopener" aria-label="Find Fun Cuts on Facebook">
+                <div>
+                  <span class="social-card__name">Facebook</span>
+                  <span class="social-card__handle">@Funcuts11</span>
+                </div>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a class="social-card" href="https://www.instagram.com/funcutshairdressers" target="_blank" rel="noopener" aria-label="Follow Fun Cuts on Instagram">
+                <div>
+                  <span class="social-card__name">Instagram</span>
+                  <span class="social-card__handle">@funcutshairdressers</span>
+                </div>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>© Fun Cuts · 4 Central Parade, Penge High Street, London SE20 7TN</div>
+      <div class="footer-links">
+        <button type="button" onclick="window.print()">Print</button>
+        <a href="https://www.funcuts.co.uk/sitemap/" target="_blank" rel="noopener">Sitemap</a>
+        <a href="mailto:info@funcuts.co.uk">info@funcuts.co.uk</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Call + Directions Bar -->
+  <div class="mobile-call-bar" aria-label="Quick salon actions">
+    <a class="btn btn--accent tabular" href="tel:+442086760226">Call 020 8676 0226</a>
+    <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&query=51.415733,-0.053638" target="_blank" rel="noopener">Directions</a>
+  </div>
+
+  <!-- Minimal Lightbox for Gallery Lookbook -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged gallery photograph" aria-hidden="true">
+    <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close enlarged photo">✕</button>
+    <img class="lightbox__img" id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script>
+    /*
+     * Inline progressive enhancement for mobile drawer & gallery lightbox (V20261215_1116)
+     */
+    (function () {
+      const drawer = document.getElementById('mobile-drawer');
+      const openBtn = document.getElementById('menu-open-btn');
+      const closeBtn = document.getElementById('menu-close-btn');
+
+      function setDrawer(open) {
+        drawer.classList.toggle('is-open', open);
+        drawer.setAttribute('aria-hidden', String(!open));
+        openBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      openBtn.addEventListener('click', () => setDrawer(true));
+      closeBtn.addEventListener('click', () => setDrawer(false));
+      drawer.addEventListener('click', (e) => {
+        if (e.target === drawer) setDrawer(false);
+      });
+      document.querySelectorAll('.drawer-link').forEach((a) => {
+        a.addEventListener('click', () => setDrawer(false));
+      });
+
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbClose = document.getElementById('lightbox-close');
+
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+      }
+
+      document.querySelectorAll('#lookbook-grid [data-full]').forEach((fig) => {
+        fig.addEventListener('click', () => {
+          const img = fig.querySelector('img');
+          lbImg.src = fig.getAttribute('data-full');
+          lbImg.alt = img ? img.alt : 'Fun Cuts salon photograph';
+          lightbox.classList.add('is-open');
+          lightbox.setAttribute('aria-hidden', 'false');
+        });
+      });
+
+      lbClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          setDrawer(false);
+        }
+      });
+
+      // Scroll-spy for desktop navigation active underline
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const sections = ['pricelist', 'gallery', 'stylists', 'testimonials', 'find-us']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && sections.length) {
+        const setActive = (href) => {
+          navLinks.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === href));
+        };
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.find((e) => e.isIntersecting);
+            if (visible) setActive('#' + visible.target.id);
+          },
+          { rootMargin: '-30% 0px -55% 0px' }
+        );
+        sections.forEach((s) => observer.observe(s));
+        window.addEventListener('scroll', () => {
+          if (window.scrollY < 260) setActive('#top');
+        }, { passive: true });
+      }
+    })();
+  </script>
+</body>
+</html>
