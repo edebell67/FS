@@ -3,6 +3,7 @@
   epics/ep_006_website_rebuilds/redesigns/update-hair-design/index.html — Redesign concept + booking calendar + AI receptionist demo for Update Hair Design (https://www.updatehairdesign.co.uk/)
 
   VERSION HISTORY
+  v1.3.0 · 2026-12-15 · Feature parity: demo-only contact/enquiry form mirroring the original, 'From the current site' live links (policies, FAQs, portfolio, reviews…), extra phones/social.
   v1.2.0 · 2026-12-15 · Image parity: rights-cleared Unsplash imagery labelled 'Illustrative photo' with photographer credits (original salon photos not reused without permission).
   v1.1.0 · 2026-12-15 · Request mode: callback-request booking (no invented slots), optional phone/email/hours/gallery, opt-in return prompt.
   v1.0.0 · 2026-12-15 · Initial concept built from the shared South London salon template (south-london-repeat-sales/_template). Mobile-first; booking calendar and AI receptionist are front-end demos only (no data is sent anywhere).
@@ -166,7 +167,7 @@ select,input{width:100%;min-height:48px;border:1px solid var(--line);border-radi
   <div class="eyebrow">Peckham, London · Walk-ins welcome</div>
   <h1>Keep your style fresh, request your next visit in seconds</h1>
   <p>Cuts, colouring, extensions and locs in Peckham. Walk in, or send a request and the salon calls you back to confirm.</p>
-  <div class="ctas"><button class="btn btn-primary" data-open="book">Book an appointment</button><a class="btn btn-ghost" href="tel:">Call </a></div>
+  <div class="ctas"><button class="btn btn-primary" data-open="book">Book an appointment</button><a class="btn btn-ghost" href="tel:+442070418051">Call 020 7041 8051</a></div>
   <div class="chips" id="chips"></div>
 </div></section>
 
@@ -175,7 +176,7 @@ select,input{width:100%;min-height:48px;border:1px solid var(--line);border-radi
   <p class="lede">Prices are confirmed by the salon. Extensions and colour start with a consultation.</p>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="svc-list" id="svcs"></div>
-  <p class="note">Price and opening hours shown here only once the salon confirms them. The salon&#x27;s contact page mentions a consultation charge.</p>
+  <p class="note">Consultation £20, refunded if the salon carries out the service (as published on the salon&#x27;s contact page). Other prices confirmed by the salon.</p>
 </div></section>
 
 <section id="about" style="padding-top:0"><div class="wrap about">
@@ -204,15 +205,23 @@ select,input{width:100%;min-height:48px;border:1px solid var(--line);border-radi
   <button class="btn btn-primary" data-open="chat">Ask the receptionist</button>
 </div></section>
 
+<section id="contact" style="padding-top:0"><div class="wrap"><div class="card">
+  <h2 style="font-size:26px">Send a message</h2>
+  <p class="note" style="margin:0 0 14px">Same enquiry form as the current site.</p>
+  <form id="cform" class="fields" novalidate></form>
+  <div class="demo-note" style="margin-top:0">Demo form: nothing is sent or stored.</div>
+</div></div></section>
+
 <section id="visit" style="padding-top:0"><div class="wrap visit">
-  <div class="card"><h2 style="font-size:26px">Opening hours</h2><table class="hours" id="hours"></table><p class="note"></p></div>
+  <div class="card"><h2 style="font-size:26px">Opening hours</h2><table class="hours" id="hours"></table><p class="note">Walk-ins welcome. Closed Sunday.</p></div>
   <div class="card"><h2 style="font-size:26px">Find us</h2>
     <div class="contact-lines">
       <a href="https://www.google.com/maps/search/?api=1&query=Update%20Hair%20Design%201%20Choumert%20Road%2C%20Peckham%2C%20London" target="_blank" rel="noopener">📍 1 Choumert Road, Peckham, London</a>
-      <a href="tel:">📞 </a>
-      <a href="mailto:">✉️ </a>
+      <a href="tel:+442070418051">📞 020 7041 8051</a>
+      <a href="mailto:ernestineodoom@yahoo.co.uk">✉️ ernestineodoom@yahoo.co.uk</a>
       
     </div>
+    <div id="more"></div>
   </div>
 </div></section>
 </main>
@@ -223,7 +232,7 @@ select,input{width:100%;min-height:48px;border:1px solid var(--line);border-radi
 </div></footer>
 
 <nav class="actionbar" aria-label="Quick actions">
-  <a class="btn btn-ghost" href="tel:">Call</a>
+  <a class="btn btn-ghost" href="tel:+442070418051">Call</a>
   <button class="btn btn-ghost" data-open="chat">Ask</button>
   <button class="btn btn-primary" data-open="book">Book</button>
 </nav>
@@ -242,7 +251,7 @@ select,input{width:100%;min-height:48px;border:1px solid var(--line);border-radi
 </div>
 
 <script>
-const S = {"slug": "update-hair-design", "name": "Update Hair Design", "phone": "", "address": "1 Choumert Road, Peckham, London", "directions": "We're on Choumert Road in Peckham. Please confirm the full postcode with the salon before travelling.", "hours": {}, "services": [{"cat": "Cuts", "items": [{"name": "Cut & style", "price": "Price on consultation", "keys": ["cut", "trim", "style"], "rebook": 6}, {"name": "Same style again (maintenance)", "price": "Price on consultation", "note": "Repeat your last look", "keys": ["same", "again", "maintenance"], "rebook": 6}]}, {"cat": "Locs", "items": [{"name": "Locs maintenance", "price": "Price on consultation", "keys": ["loc", "retwist"], "rebook": 6}, {"name": "Locs styling", "price": "Price on consultation", "keys": ["loc style"]}]}, {"cat": "Colour & extensions", "items": [{"name": "Colouring", "price": "Price on consultation", "keys": ["colour", "color", "tint"], "rebook": 6, "consult": "Colour starts with a consultation, and a skin test is needed for first colour appointments. The salon's contact page mentions a consultation charge."}, {"name": "Extensions", "price": "Price on consultation", "keys": ["extension", "weave"], "rebook": 8, "consult": "Extensions start with a consultation. The salon's contact page mentions a consultation charge."}]}], "chips": ["Walk-ins welcome", "Extensions", "Locs", "Colouring"], "facts": [["Walk-ins", "welcome"], ["Locs", "maintenance & styling"], ["Extensions", "by consultation"], ["Colour", "by consultation"]], "gallery": ["https://images.unsplash.com/photo-1632765854612-9b02b6ec2b15?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1572955304332-bf714bd49add?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1527203561188-dae1bc1a417f?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1641522682419-7e52d83a8ce5?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1709672262859-68cb9b39ae4f?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1759756655332-d66200497312?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1634480258143-ffb5e6df0029?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&h=600&q=65&auto=format&fit=crop"], "popular": [], "faq": [{"k": ["walk"], "a": "Yes, walk-ins are welcome. A request lets the salon set a time aside for you."}, {"k": ["consult"], "a": "Consultations are offered for colour and extensions. The salon will confirm the consultation charge when they call you back."}], "defaultRebook": 6, "email": "", "mode": "request", "band": ["Request a visit any time; the salon calls back to confirm.", "Walk-ins and consultations stay exactly as they are.", "Opt in for a nudge when it's time for the same style again."], "optInText": "Remind me when it's time for the same style again (opt-in, you can stop any time).", "optInDone": "You've opted in to a reminder when it's time to repeat this style.", "requestNote": "Demo request form: nothing is sent. Live version: the salon gets the request instantly and replies to confirm a time.", "hoursUnknown": "Opening hours to be confirmed with the salon. Walk-ins are welcome.", "windows": ["Weekday morning", "Weekday afternoon", "Weekday evening", "Saturday", "First available"], "illustrative": true, "credits": ["Bjorn Pierre", "Good Faces", "Gustavo Spindula", "Hair Spies", "Jessica Felicio", "Land O'Lakes, Inc.", "Malama Mushitu"]};
+const S = {"slug": "update-hair-design", "name": "Update Hair Design", "phone": "020 7041 8051", "address": "1 Choumert Road, Peckham, London", "directions": "We're on Choumert Road in Peckham. Please confirm the full postcode with the salon before travelling.", "hours": {"1": ["10:00", "19:00"], "2": ["10:00", "19:00"], "3": ["10:00", "19:00"], "4": ["10:00", "19:00"], "5": ["10:00", "19:00"], "6": ["10:00", "19:00"]}, "services": [{"cat": "Consultation", "items": [{"name": "Consultation", "price": "£20", "note": "Refunded if the salon carries out the service", "keys": ["consult"]}]}, {"cat": "Cuts", "items": [{"name": "Cut & style", "price": "Price on consultation", "keys": ["cut", "trim", "style"], "rebook": 6}, {"name": "Same style again (maintenance)", "price": "Price on consultation", "note": "Repeat your last look", "keys": ["same", "again", "maintenance"], "rebook": 6}]}, {"cat": "Locs", "items": [{"name": "Locs maintenance", "price": "Price on consultation", "keys": ["loc", "retwist"], "rebook": 6}, {"name": "Locs styling", "price": "Price on consultation", "keys": ["loc style"]}]}, {"cat": "Colour & extensions", "items": [{"name": "Colouring", "price": "Price on consultation", "keys": ["colour", "color", "tint"], "rebook": 6, "consult": "Colour starts with a consultation, and a skin test is needed for first colour appointments. The salon's contact page mentions a consultation charge."}, {"name": "Extensions", "price": "Price on consultation", "keys": ["extension", "weave"], "rebook": 8, "consult": "Extensions start with a £20 consultation, refunded if the salon carries out the service."}]}], "chips": ["Walk-ins welcome", "Extensions", "Locs", "Colouring"], "facts": [["Walk-ins", "welcome"], ["Locs", "maintenance & styling"], ["Extensions", "by consultation"], ["Colour", "by consultation"]], "gallery": ["https://images.unsplash.com/photo-1632765854612-9b02b6ec2b15?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1572955304332-bf714bd49add?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1527203561188-dae1bc1a417f?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1641522682419-7e52d83a8ce5?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1709672262859-68cb9b39ae4f?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1759756655332-d66200497312?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1634480258143-ffb5e6df0029?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&h=600&q=65&auto=format&fit=crop"], "popular": ["Consultation"], "faq": [{"k": ["walk"], "a": "Yes, walk-ins are welcome. A request lets the salon set a time aside for you."}, {"k": ["consult"], "a": "Consultations are £20, refunded if the salon carries out the service."}], "defaultRebook": 6, "email": "ernestineodoom@yahoo.co.uk", "mode": "request", "band": ["Request a visit any time; the salon calls back to confirm.", "Walk-ins and consultations stay exactly as they are.", "Opt in for a nudge when it's time for the same style again."], "optInText": "Remind me when it's time for the same style again (opt-in, you can stop any time).", "optInDone": "You've opted in to a reminder when it's time to repeat this style.", "requestNote": "Demo request form: nothing is sent. Live version: the salon gets the request instantly and replies to confirm a time.", "hoursUnknown": "", "windows": ["Weekday morning", "Weekday afternoon", "Weekday evening", "Saturday", "First available"], "contactFields": [["Name", "text"], ["Phone", "tel"], ["Email", "email"], ["Message (we'll call you back)", "textarea"]], "moreLinks": [["Hair services (current site)", "https://www.updatehairdesign.co.uk/hair-services"], ["Contact & callback (current site)", "https://www.updatehairdesign.co.uk/contact"]], "illustrative": true, "credits": ["Bjorn Pierre", "Good Faces", "Gustavo Spindula", "Hair Spies", "Jessica Felicio", "Land O'Lakes, Inc.", "Malama Mushitu"]};
 const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], LONG=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const fmtT=m=>{const h=Math.floor(m/60),mm=m%60;return (h>12?h-12:h)+(mm?':'+String(mm).padStart(2,'0'):'')+(h>=12?'pm':'am')};
@@ -336,7 +345,7 @@ function answer(q){
   const s=q.toLowerCase();
   if(/book|appointment|availab|slot|free/.test(s)){setTimeout(()=>openBook(),700);return 'Of course. Opening the live calendar now, where you can pick a service, day and time.'}
   const hit=allSvcs.filter(i=>i.keys&&i.keys.some(k=>s.includes(k)));
-  if(hit.length)return hit.slice(0,4).map(i=>`${i.name}: ${i.price}${i.note&&/subject|range/i.test(i.note)?" ("+i.note.toLowerCase()+")":""}`).join('\n')+(hit.some(h=>h.consult)?'\n\n'+hit.find(h=>h.consult).consult:'')+'\n\nWould you like me to book that in?';
+  if(hit.length)return hit.slice(0,4).map(i=>`${i.name}: ${i.price}${i.note&&/subject|range|refund/i.test(i.note)?" ("+i.note.toLowerCase()+")":""}`).join('\n')+(hit.some(h=>h.consult)?'\n\n'+hit.find(h=>h.consult).consult:'')+'\n\nWould you like me to book that in?';
   if(/price|cost|how much|menu|list/.test(s))return 'Some popular prices:\n'+S.popular.map(n=>{const i=allSvcs.find(x=>x.name===n);return `${i.name}: ${i.price}`}).join('\n')+'\n\nThe full list is in the Services section. Want a quote for something specific?';
   if(/today|now|open|hour|time|close|when/.test(s)){const h=S.hours[today];return (h?`Today we're open ${fmtT(toM(h[0]))}–${fmtT(toM(h[1]))}.`:`We're closed today.`)+'\n\n'+hoursText()}
   if(/where|address|find|park|location|direction/.test(s))return `${S.address}.\n${S.directions}`;
@@ -403,6 +412,18 @@ if(S.illustrative){
   const ab=$('#about img');if(ab){const w=el('div','gwrap');ab.replaceWith(w);w.append(ab,lab());w.firstChild.style.width='100%'}
   $('footer .wrap').append(el('span','credits','Illustrative photos via Unsplash (Unsplash License), not the salon, its staff or its clients: '+S.credits.join(', ')+'.'));
 }
+
+// ---- v1.3.0 feature parity ----
+(function(){
+  (S.extraPhones||[]).forEach(p=>{const a=el('a','',`📱 ${p[0]}`);a.href='tel:'+p[1];$('.contact-lines').append(a)});
+  if(S.moreLinks&&S.moreLinks.length){const m=$('#more');m.append(el('div','step','From the current site'));m.lastChild.style.marginTop='16px';
+    const box=el('div','contact-lines');S.moreLinks.forEach(l=>{const a=el('a','',`↗ ${l[0]}`);a.href=l[1];a.target='_blank';a.rel='noopener';box.append(a)});m.append(box)}
+  const f=$('#cform');const fl=S.contactFields||[['Name','text'],['Email','email'],['Phone','tel'],['Message','textarea']];
+  fl.forEach(([lab,type,opts])=>{let i;if(type==='textarea'){i=el('textarea');i.rows=4;i.style.cssText='width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px'}else if(type==='select'){i=el('select');i.innerHTML=`<option value="">${lab}…</option>`+opts.map(o=>`<option>${o}</option>`).join('')}else{i=el('input');i.type=type}i.placeholder=lab;i.setAttribute('aria-label',lab);f.append(i)});
+  const b=el('button','btn btn-primary','Send message');b.type='submit';b.style.width='100%';f.append(b);
+  f.onsubmit=e=>{e.preventDefault();f.innerHTML='<div class="summary"><b>Thanks, this is a demo.</b><br>In the live version your message goes straight to the salon. Nothing was sent.</div>'};
+  if(!S.contactFields&&!S.showContact)$('#contact').remove();
+})();
 
 $('#chatForm').onsubmit=e=>{e.preventDefault();ask($('#chatIn').value);$('#chatIn').value=''};
 </script>

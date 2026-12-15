@@ -3,6 +3,7 @@
   epics/ep_006_website_rebuilds/redesigns/ilayda-hair-beauty/index.html — Redesign concept + booking calendar + AI receptionist demo for Ilayda Hair &amp; Beauty (https://ilaydasalon.uk/hair.html)
 
   VERSION HISTORY
+  v1.3.0 · 2026-12-15 · Feature parity: demo-only contact/enquiry form mirroring the original, 'From the current site' live links (policies, FAQs, portfolio, reviews…), extra phones/social.
   v1.2.0 · 2026-12-15 · Image parity: rights-cleared Unsplash imagery labelled 'Illustrative photo' with photographer credits (original salon photos not reused without permission).
   v1.1.0 · 2026-12-15 · Request mode: callback-request booking (no invented slots), optional phone/email/hours/gallery, opt-in return prompt.
   v1.0.0 · 2026-12-15 · Initial concept built from the shared South London salon template (south-london-repeat-sales/_template). Mobile-first; booking calendar and AI receptionist are front-end demos only (no data is sent anywhere).
@@ -166,7 +167,7 @@ select,input{width:100%;min-height:48px;border:1px solid var(--line);border-radi
   <div class="eyebrow">New Eltham, SE9 · Hair in New Eltham</div>
   <h1>Cut, colour and an easy root refresh in New Eltham</h1>
   <p>Cuts, blow-dries and root tints on Footscray Road. Send a request and the salon gets back to you with a time.</p>
-  <div class="ctas"><button class="btn btn-primary" data-open="book">Book an appointment</button><a class="btn btn-ghost" href="tel:">Call </a></div>
+  <div class="ctas"><button class="btn btn-primary" data-open="book">Book an appointment</button><a class="btn btn-ghost" href="tel:+442083312689">Call 020 8331 2689</a></div>
   <div class="chips" id="chips"></div>
 </div></section>
 
@@ -204,15 +205,23 @@ select,input{width:100%;min-height:48px;border:1px solid var(--line);border-radi
   <button class="btn btn-primary" data-open="chat">Ask the receptionist</button>
 </div></section>
 
+<section id="contact" style="padding-top:0"><div class="wrap"><div class="card">
+  <h2 style="font-size:26px">Send a message</h2>
+  <p class="note" style="margin:0 0 14px">Same enquiry form as the current site.</p>
+  <form id="cform" class="fields" novalidate></form>
+  <div class="demo-note" style="margin-top:0">Demo form: nothing is sent or stored.</div>
+</div></div></section>
+
 <section id="visit" style="padding-top:0"><div class="wrap visit">
   <div class="card"><h2 style="font-size:26px">Opening hours</h2><table class="hours" id="hours"></table><p class="note"></p></div>
   <div class="card"><h2 style="font-size:26px">Find us</h2>
     <div class="contact-lines">
       <a href="https://www.google.com/maps/search/?api=1&query=Ilayda%20Hair%20%26%20Beauty%20373%20Footscray%20Road%2C%20New%20Eltham%20SE9%202DR" target="_blank" rel="noopener">📍 373 Footscray Road, New Eltham SE9 2DR</a>
-      <a href="tel:">📞 </a>
-      <a href="mailto:">✉️ </a>
-      
+      <a href="tel:+442083312689">📞 020 8331 2689</a>
+      <a href="mailto:info@ilaydasalon.uk">✉️ info@ilaydasalon.uk</a>
+      <a href="https://www.instagram.com/hairby_ilayda__x/" target="_blank" rel="noopener">↗ Instagram (hairby_ilayda__x)</a><a href="https://www.instagram.com/ilaydahairdesign/" target="_blank" rel="noopener">↗ Instagram (ilaydahairdesign)</a>
     </div>
+    <div id="more"></div>
   </div>
 </div></section>
 </main>
@@ -223,7 +232,7 @@ select,input{width:100%;min-height:48px;border:1px solid var(--line);border-radi
 </div></footer>
 
 <nav class="actionbar" aria-label="Quick actions">
-  <a class="btn btn-ghost" href="tel:">Call</a>
+  <a class="btn btn-ghost" href="tel:+442083312689">Call</a>
   <button class="btn btn-ghost" data-open="chat">Ask</button>
   <button class="btn btn-primary" data-open="book">Book</button>
 </nav>
@@ -242,7 +251,7 @@ select,input{width:100%;min-height:48px;border:1px solid var(--line);border-radi
 </div>
 
 <script>
-const S = {"slug": "ilayda-hair-beauty", "name": "Ilayda Hair & Beauty", "phone": "", "address": "373 Footscray Road, New Eltham SE9 2DR", "directions": "We're at 373 Footscray Road, New Eltham SE9 2DR.", "hours": {}, "services": [{"cat": "Cut & finish", "items": [{"name": "Cut & blow-dry", "price": "Price on consultation", "keys": ["cut", "trim", "blow"], "rebook": 6}]}, {"cat": "Colour", "items": [{"name": "Root tint", "price": "£25–£30", "note": "Published range, subject to change", "keys": ["root", "tint", "colour", "color", "regrowth"], "rebook": 5, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Root colour refresh", "price": "£25–£30", "note": "Paid top-up between visits", "keys": ["refresh", "top up", "top-up"], "rebook": 5, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}]}, {"cat": "Extensions", "items": [{"name": "Extension consultation", "price": "Price on consultation", "keys": ["extension"], "consult": "Extension work starts with a consultation."}]}], "chips": ["Cut & blow-dry", "Root tint", "Extension consultations"], "facts": [["SE9", "New Eltham"], ["Root tint", "£25–£30"], ["Extensions", "by consultation"], ["Requests", "24/7"]], "gallery": ["https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1634480257305-7f4ca3582e6a?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1554519934-e32b1629d9ee?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1605980766335-d3a41c7332a1?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1560869713-7d0a29430803?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1633681926035-ec1ac984418a?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=600&h=600&q=65&auto=format&fit=crop"], "popular": ["Root tint"], "faq": [], "defaultRebook": 6, "email": "", "mode": "request", "band": ["Request a visit any time; the salon replies with a time.", "After a cut or colour, opt in for a root-refresh reminder.", "Extension consultations stay in person."], "optInText": "Remind me when my roots are due a refresh, about 5 weeks (opt-in).", "optInDone": "You've opted in to a root-refresh reminder about 5 weeks after your appointment.", "requestNote": "Demo request form: nothing is sent. Live version: the salon gets the request instantly and replies to confirm a time.", "hoursUnknown": "Opening hours to be confirmed with the salon.", "windows": ["Weekday morning", "Weekday afternoon", "Weekday evening", "Saturday", "First available"], "illustrative": true, "credits": ["Adam Winger", "Alexander Mass", "Baylee Gramling", "Benyamin Bohlouli", "Hair Spies", "Jessie Dee Dabrowski", "Lera Kogan", "Lindsay Cash"]};
+const S = {"slug": "ilayda-hair-beauty", "name": "Ilayda Hair & Beauty", "phone": "020 8331 2689", "address": "373 Footscray Road, New Eltham SE9 2DR", "directions": "We're at 373 Footscray Road, New Eltham SE9 2DR.", "hours": {}, "services": [{"cat": "Cut & finish", "items": [{"name": "Cut & blow-dry", "price": "Price on consultation", "keys": ["cut", "trim", "blow"], "rebook": 6}]}, {"cat": "Colour", "items": [{"name": "Root tint", "price": "£25–£30", "note": "Published range, subject to change", "keys": ["root", "tint", "colour", "color", "regrowth"], "rebook": 5, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Root colour refresh", "price": "£25–£30", "note": "Paid top-up between visits", "keys": ["refresh", "top up", "top-up"], "rebook": 5, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}]}, {"cat": "Extensions", "items": [{"name": "Extension consultation", "price": "Price on consultation", "keys": ["extension"], "consult": "Extension work starts with a consultation."}]}], "chips": ["Cut & blow-dry", "Root tint", "Extension consultations"], "facts": [["SE9", "New Eltham"], ["Root tint", "£25–£30"], ["Extensions", "by consultation"], ["Requests", "24/7"]], "gallery": ["https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1634480257305-7f4ca3582e6a?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1554519934-e32b1629d9ee?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1605980766335-d3a41c7332a1?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1560869713-7d0a29430803?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1633681926035-ec1ac984418a?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=600&h=600&q=65&auto=format&fit=crop"], "popular": ["Root tint"], "faq": [], "defaultRebook": 6, "email": "info@ilaydasalon.uk", "mode": "request", "band": ["Request a visit any time; the salon replies with a time.", "After a cut or colour, opt in for a root-refresh reminder.", "Extension consultations stay in person."], "optInText": "Remind me when my roots are due a refresh, about 5 weeks (opt-in).", "optInDone": "You've opted in to a root-refresh reminder about 5 weeks after your appointment.", "requestNote": "Demo request form: nothing is sent. Live version: the salon gets the request instantly and replies to confirm a time.", "hoursUnknown": "Please call 020 8331 2689 to check opening times.", "windows": ["Weekday morning", "Weekday afternoon", "Weekday evening", "Saturday", "First available"], "contactFields": [["Name", "text"], ["Phone", "tel"], ["Email", "email"], ["Message", "textarea"]], "moreLinks": [["Hair services & full hair price list", "https://ilaydasalon.uk/hair.html"], ["Ilayda home page", "https://ilaydasalon.uk/"]], "illustrative": true, "credits": ["Adam Winger", "Alexander Mass", "Baylee Gramling", "Benyamin Bohlouli", "Hair Spies", "Jessie Dee Dabrowski", "Lera Kogan", "Lindsay Cash"]};
 const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], LONG=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const fmtT=m=>{const h=Math.floor(m/60),mm=m%60;return (h>12?h-12:h)+(mm?':'+String(mm).padStart(2,'0'):'')+(h>=12?'pm':'am')};
@@ -336,7 +345,7 @@ function answer(q){
   const s=q.toLowerCase();
   if(/book|appointment|availab|slot|free/.test(s)){setTimeout(()=>openBook(),700);return 'Of course. Opening the live calendar now, where you can pick a service, day and time.'}
   const hit=allSvcs.filter(i=>i.keys&&i.keys.some(k=>s.includes(k)));
-  if(hit.length)return hit.slice(0,4).map(i=>`${i.name}: ${i.price}${i.note&&/subject|range/i.test(i.note)?" ("+i.note.toLowerCase()+")":""}`).join('\n')+(hit.some(h=>h.consult)?'\n\n'+hit.find(h=>h.consult).consult:'')+'\n\nWould you like me to book that in?';
+  if(hit.length)return hit.slice(0,4).map(i=>`${i.name}: ${i.price}${i.note&&/subject|range|refund/i.test(i.note)?" ("+i.note.toLowerCase()+")":""}`).join('\n')+(hit.some(h=>h.consult)?'\n\n'+hit.find(h=>h.consult).consult:'')+'\n\nWould you like me to book that in?';
   if(/price|cost|how much|menu|list/.test(s))return 'Some popular prices:\n'+S.popular.map(n=>{const i=allSvcs.find(x=>x.name===n);return `${i.name}: ${i.price}`}).join('\n')+'\n\nThe full list is in the Services section. Want a quote for something specific?';
   if(/today|now|open|hour|time|close|when/.test(s)){const h=S.hours[today];return (h?`Today we're open ${fmtT(toM(h[0]))}–${fmtT(toM(h[1]))}.`:`We're closed today.`)+'\n\n'+hoursText()}
   if(/where|address|find|park|location|direction/.test(s))return `${S.address}.\n${S.directions}`;
@@ -403,6 +412,18 @@ if(S.illustrative){
   const ab=$('#about img');if(ab){const w=el('div','gwrap');ab.replaceWith(w);w.append(ab,lab());w.firstChild.style.width='100%'}
   $('footer .wrap').append(el('span','credits','Illustrative photos via Unsplash (Unsplash License), not the salon, its staff or its clients: '+S.credits.join(', ')+'.'));
 }
+
+// ---- v1.3.0 feature parity ----
+(function(){
+  (S.extraPhones||[]).forEach(p=>{const a=el('a','',`📱 ${p[0]}`);a.href='tel:'+p[1];$('.contact-lines').append(a)});
+  if(S.moreLinks&&S.moreLinks.length){const m=$('#more');m.append(el('div','step','From the current site'));m.lastChild.style.marginTop='16px';
+    const box=el('div','contact-lines');S.moreLinks.forEach(l=>{const a=el('a','',`↗ ${l[0]}`);a.href=l[1];a.target='_blank';a.rel='noopener';box.append(a)});m.append(box)}
+  const f=$('#cform');const fl=S.contactFields||[['Name','text'],['Email','email'],['Phone','tel'],['Message','textarea']];
+  fl.forEach(([lab,type,opts])=>{let i;if(type==='textarea'){i=el('textarea');i.rows=4;i.style.cssText='width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px'}else if(type==='select'){i=el('select');i.innerHTML=`<option value="">${lab}…</option>`+opts.map(o=>`<option>${o}</option>`).join('')}else{i=el('input');i.type=type}i.placeholder=lab;i.setAttribute('aria-label',lab);f.append(i)});
+  const b=el('button','btn btn-primary','Send message');b.type='submit';b.style.width='100%';f.append(b);
+  f.onsubmit=e=>{e.preventDefault();f.innerHTML='<div class="summary"><b>Thanks, this is a demo.</b><br>In the live version your message goes straight to the salon. Nothing was sent.</div>'};
+  if(!S.contactFields&&!S.showContact)$('#contact').remove();
+})();
 
 $('#chatForm').onsubmit=e=>{e.preventDefault();ask($('#chatIn').value);$('#chatIn').value=''};
 </script>
