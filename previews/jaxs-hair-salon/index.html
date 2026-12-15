@@ -3,6 +3,8 @@
   epics/ep_006_website_rebuilds/redesigns/jaxs-hair-salon/index.html — Redesign concept + booking calendar + AI receptionist demo for Jaxs Hair Salon (https://jaxshairsalon.co.uk/)
 
   VERSION HISTORY
+  v1.2.0 · 2026-12-15 · Image parity: rights-cleared Unsplash imagery labelled 'Illustrative photo' with photographer credits (original salon photos not reused without permission).
+  v1.1.0 · 2026-12-15 · Request mode: callback-request booking (no invented slots), optional phone/email/hours/gallery, opt-in return prompt.
   v1.0.0 · 2026-12-15 · Initial concept built from the shared South London salon template (south-london-repeat-sales/_template). Mobile-first; booking calendar and AI receptionist are front-end demos only (no data is sent anywhere).
 -->
 <html lang="en-GB">
@@ -144,6 +146,9 @@ select,input{width:100%;min-height:48px;border:1px solid var(--line);border-radi
   .sheet.open{transform:none}
   .fab{display:grid!important}
 }
+.ill{position:absolute;right:8px;bottom:8px;font:500 10.5px/1 Inter,sans-serif;background:rgba(0,0,0,.55);color:#fff;padding:5px 8px;border-radius:999px;letter-spacing:.02em;pointer-events:none}
+.gwrap{position:relative}.hero .ill{right:14px;bottom:auto;top:14px}
+.credits{font-size:12px}
 .fab{display:none;position:fixed;right:24px;bottom:24px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--accent);color:#fff;font-size:26px;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -157,7 +162,7 @@ select,input{width:100%;min-height:48px;border:1px solid var(--line);border-radi
 </div></header>
 
 <main id="top">
-<section class="hero" style="background-image:url('https://jaxshairsalon.co.uk/wp-content/uploads/2026/09/Jax-Hair-Extensions-August-26-1.jpeg')"><div class="wrap">
+<section class="hero" style="background-image:url('https://images.unsplash.com/photo-1605980766335-d3a41c7332a1?w=1600&q=70&auto=format&fit=crop')"><div class="wrap">
   <div class="eyebrow">Shirley, Croydon CR0 · 20 years in Shirley</div>
   <h1>Extensions &amp; colour specialists, book any time</h1>
   <p>Nano bonds, tapes and wefts, balayage and Nano Keratin from a Shirley team trusted for 20 years.</p>
@@ -174,7 +179,7 @@ select,input{width:100%;min-height:48px;border:1px solid var(--line);border-radi
 </div></section>
 
 <section id="about" style="padding-top:0"><div class="wrap about">
-  <img src="https://jaxshairsalon.co.uk/wp-content/uploads/2023/05/WhatsApp-Image-2023-05-30-at-12.49.08-4-768x1024.jpeg" alt="Inside Jaxs Hair Salon" loading="lazy" onerror="this.remove()">
+  <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=800&q=70&auto=format&fit=crop" alt="Inside Jaxs Hair Salon" loading="lazy" onerror="this.remove()">
   <div>
     <h2>Twenty years of great hair in Shirley</h2>
     <p class="lede" style="margin-bottom:0">Professional hairdressers specialising in hair extensions and colour, with Olaplex, Kérastase, L&#x27;Oréal and Beauty Works. Colour and extensions always start with a consultation.</p>
@@ -182,11 +187,11 @@ select,input{width:100%;min-height:48px;border:1px solid var(--line);border-radi
   </div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap"><div class="gallery" id="gallery"></div></div></section>
+<section style="padding-top:0" id="gallerySec"><div class="wrap"><div class="gallery" id="gallery"></div></div></section>
 
 <section style="padding-top:0"><div class="wrap band">
   <div><div class="eyebrow" style="color:var(--soft)">Always easy to come back</div><h2 style="margin-top:8px">Book in seconds, day or night</h2></div>
-  <ul>
+  <ul id="bandList">
     <li><i>1</i><span>Live calendar shows real free times, so there's no phone tag.</span></li>
     <li><i>2</i><span>A text reminder the day before cuts no-shows.</span></li>
     <li><i>3</i><span>A friendly "time for your next visit?" nudge, timed to your service.</span></li>
@@ -237,7 +242,7 @@ select,input{width:100%;min-height:48px;border:1px solid var(--line);border-radi
 </div>
 
 <script>
-const S = {"slug": "jaxs-hair-salon", "name": "Jaxs Hair Salon", "phone": "020 8656 0101", "address": "135 Wickham Rd, Shirley, Croydon CR0 8TE", "directions": "We're on Wickham Road in Shirley, serving Croydon, West Wickham, Beckenham and Bromley.", "hours": {"2": ["10:00", "18:00"], "3": ["09:00", "18:00"], "4": ["09:30", "21:00"], "5": ["09:00", "18:00"], "6": ["09:00", "18:00"]}, "services": [{"cat": "Cut & finish", "items": [{"name": "Ladies Cut & Finish", "price": "£55–£75", "keys": ["cut", "trim", "ladies"], "rebook": 6}, {"name": "Wet Cut", "price": "£45–£55", "keys": ["wet"], "rebook": 6}, {"name": "Men's Cut & Finish", "price": "£35–£50", "keys": ["men", "gents"], "rebook": 4}]}, {"cat": "Styling", "items": [{"name": "Blow Dry", "price": "£35–£45", "keys": ["blow"]}, {"name": "Bouncy Blow Dry", "price": "£45–£55", "keys": ["bouncy"]}, {"name": "Pin Curls", "price": "£45–£55", "note": "Pre-washed hair", "keys": ["pin", "curl"]}, {"name": "Hair Up", "price": "£50–£65", "keys": ["hair up", "updo", "wedding"]}]}, {"cat": "Colour", "items": [{"name": "Full Head Highlights / Balayage", "price": "£120–£150", "keys": ["balayage", "highlight"], "rebook": 10, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Half Head Highlights / Balayage", "price": "£90–£105", "keys": ["half head"], "rebook": 8, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Majilights (short)", "price": "£75–£95", "keys": ["majilight"], "rebook": 8, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Majilights (long)", "price": "£85–£105", "rebook": 8, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Full Head Tint / Glossing", "price": "£65–£75", "keys": ["tint", "gloss", "colour", "color"], "rebook": 6, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Regrowth", "price": "£55", "keys": ["regrowth", "roots"], "rebook": 5, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "T Sections", "price": "£65–£80", "keys": ["t section"], "rebook": 8, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Parting Highlights", "price": "£55–£70", "rebook": 8, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Toner", "price": "£30", "keys": ["toner", "tone"]}, {"name": "Scalp Bleach", "price": "£65–£85", "keys": ["bleach"], "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}]}, {"cat": "Extensions & keratin", "items": [{"name": "Hair extensions", "price": "from £200", "note": "Nano Bonds, Tapes, Wefts, Mesh Integration", "keys": ["extension", "nano bond", "tape", "weft", "mesh"], "rebook": 8, "consult": "Extensions start with a free consultation to match colour and method. Book a consultation slot."}, {"name": "Nano Keratin", "price": "£135–£250", "keys": ["keratin", "smooth"], "rebook": 12}]}, {"cat": "Treatments", "items": [{"name": "Olaplex / Metal Detox / Kérastase Fusion Dose", "price": "£25–£30", "keys": ["olaplex", "detox", "kerastase", "treatment"]}]}], "chips": ["Hair extension specialists", "Late night Thursday", "Kérastase & Olaplex", "Free consultations"], "facts": [["20", "years in Shirley"], ["4+", "extension methods"], ["Thu", "open until 9pm"], ["5", "premium brands"]], "gallery": ["https://jaxshairsalon.co.uk/wp-content/uploads/2026/09/Jax-Hair-Extensions-August-26-1-963x1024.jpeg", "https://jaxshairsalon.co.uk/wp-content/uploads/2021/09/image-3-726x1024.jpeg", "https://jaxshairsalon.co.uk/wp-content/uploads/2023/05/WhatsApp-Image-2023-05-30-at-12.49.08-4-768x1024.jpeg", "https://jaxshairsalon.co.uk/wp-content/uploads/2026/11/Jax-20-year-pop-up-banner.jpg"], "popular": ["Ladies Cut & Finish", "Full Head Highlights / Balayage", "Blow Dry", "Hair extensions"], "faq": [{"k": ["late", "evening", "thursday"], "a": "Yes, we're open until 9pm every Thursday."}, {"k": ["beauty works", "sway", "easilocks"], "a": "We fit Beauty Works, SWAY and Easilocks extensions. Book a free consultation to choose the right method."}], "defaultRebook": 6};
+const S = {"slug": "jaxs-hair-salon", "name": "Jaxs Hair Salon", "phone": "020 8656 0101", "address": "135 Wickham Rd, Shirley, Croydon CR0 8TE", "directions": "We're on Wickham Road in Shirley, serving Croydon, West Wickham, Beckenham and Bromley.", "hours": {"2": ["10:00", "18:00"], "3": ["09:00", "18:00"], "4": ["09:30", "21:00"], "5": ["09:00", "18:00"], "6": ["09:00", "18:00"]}, "services": [{"cat": "Cut & finish", "items": [{"name": "Ladies Cut & Finish", "price": "£55–£75", "keys": ["cut", "trim", "ladies"], "rebook": 6}, {"name": "Wet Cut", "price": "£45–£55", "keys": ["wet"], "rebook": 6}, {"name": "Men's Cut & Finish", "price": "£35–£50", "keys": ["men", "gents"], "rebook": 4}]}, {"cat": "Styling", "items": [{"name": "Blow Dry", "price": "£35–£45", "keys": ["blow"]}, {"name": "Bouncy Blow Dry", "price": "£45–£55", "keys": ["bouncy"]}, {"name": "Pin Curls", "price": "£45–£55", "note": "Pre-washed hair", "keys": ["pin", "curl"]}, {"name": "Hair Up", "price": "£50–£65", "keys": ["hair up", "updo", "wedding"]}]}, {"cat": "Colour", "items": [{"name": "Full Head Highlights / Balayage", "price": "£120–£150", "keys": ["balayage", "highlight"], "rebook": 10, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Half Head Highlights / Balayage", "price": "£90–£105", "keys": ["half head"], "rebook": 8, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Majilights (short)", "price": "£75–£95", "keys": ["majilight"], "rebook": 8, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Majilights (long)", "price": "£85–£105", "rebook": 8, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Full Head Tint / Glossing", "price": "£65–£75", "keys": ["tint", "gloss", "colour", "color"], "rebook": 6, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Regrowth", "price": "£55", "keys": ["regrowth", "roots"], "rebook": 5, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "T Sections", "price": "£65–£80", "keys": ["t section"], "rebook": 8, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Parting Highlights", "price": "£55–£70", "rebook": 8, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Toner", "price": "£30", "keys": ["toner", "tone"]}, {"name": "Scalp Bleach", "price": "£65–£85", "keys": ["bleach"], "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}]}, {"cat": "Extensions & keratin", "items": [{"name": "Hair extensions", "price": "from £200", "note": "Nano Bonds, Tapes, Wefts, Mesh Integration", "keys": ["extension", "nano bond", "tape", "weft", "mesh"], "rebook": 8, "consult": "Extensions start with a free consultation to match colour and method. Book a consultation slot."}, {"name": "Nano Keratin", "price": "£135–£250", "keys": ["keratin", "smooth"], "rebook": 12}]}, {"cat": "Treatments", "items": [{"name": "Olaplex / Metal Detox / Kérastase Fusion Dose", "price": "£25–£30", "keys": ["olaplex", "detox", "kerastase", "treatment"]}]}], "chips": ["Hair extension specialists", "Late night Thursday", "Kérastase & Olaplex", "Free consultations"], "facts": [["20", "years in Shirley"], ["4+", "extension methods"], ["Thu", "open until 9pm"], ["5", "premium brands"]], "gallery": ["https://images.unsplash.com/photo-1709672262859-68cb9b39ae4f?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1554519934-e32b1629d9ee?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1470259078422-826894b933aa?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1560869713-7d0a29430803?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1572955304332-bf714bd49add?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1776105609708-3d8908ab4dc2?w=600&h=600&q=65&auto=format&fit=crop"], "popular": ["Ladies Cut & Finish", "Full Head Highlights / Balayage", "Blow Dry", "Hair extensions"], "faq": [{"k": ["late", "evening", "thursday"], "a": "Yes, we're open until 9pm every Thursday."}, {"k": ["beauty works", "sway", "easilocks"], "a": "We fit Beauty Works, SWAY and Easilocks extensions. Book a free consultation to choose the right method."}], "defaultRebook": 6, "email": "jaxsshirley@gmail.com", "hoursUnknown": null, "windows": ["Weekday morning", "Weekday afternoon", "Weekday evening", "Saturday", "First available"], "illustrative": true, "credits": ["Adam Winger", "Baylee Gramling", "Benyamin Bohlouli", "FS Cut & Color", "George Bohunicky", "Good Faces", "Greg Trowman", "Gustavo Spindula", "Jessie Dee Dabrowski", "Lera Kogan"]};
 const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], LONG=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const fmtT=m=>{const h=Math.floor(m/60),mm=m%60;return (h>12?h-12:h)+(mm?':'+String(mm).padStart(2,'0'):'')+(h>=12?'pm':'am')};
@@ -331,7 +336,7 @@ function answer(q){
   const s=q.toLowerCase();
   if(/book|appointment|availab|slot|free/.test(s)){setTimeout(()=>openBook(),700);return 'Of course. Opening the live calendar now, where you can pick a service, day and time.'}
   const hit=allSvcs.filter(i=>i.keys&&i.keys.some(k=>s.includes(k)));
-  if(hit.length)return hit.slice(0,4).map(i=>`${i.name}: ${i.price}`).join('\n')+(hit.some(h=>h.consult)?'\n\n'+hit.find(h=>h.consult).consult:'')+'\n\nWould you like me to book that in?';
+  if(hit.length)return hit.slice(0,4).map(i=>`${i.name}: ${i.price}${i.note&&/subject|range/i.test(i.note)?" ("+i.note.toLowerCase()+")":""}`).join('\n')+(hit.some(h=>h.consult)?'\n\n'+hit.find(h=>h.consult).consult:'')+'\n\nWould you like me to book that in?';
   if(/price|cost|how much|menu|list/.test(s))return 'Some popular prices:\n'+S.popular.map(n=>{const i=allSvcs.find(x=>x.name===n);return `${i.name}: ${i.price}`}).join('\n')+'\n\nThe full list is in the Services section. Want a quote for something specific?';
   if(/today|now|open|hour|time|close|when/.test(s)){const h=S.hours[today];return (h?`Today we're open ${fmtT(toM(h[0]))}–${fmtT(toM(h[1]))}.`:`We're closed today.`)+'\n\n'+hoursText()}
   if(/where|address|find|park|location|direction/.test(s))return `${S.address}.\n${S.directions}`;
@@ -340,6 +345,65 @@ function answer(q){
   return `I'm not certain about that one, so I'll pass it to the team and they'll get back to you. Or call ${S.phone}. Can I help with prices, times or a booking meanwhile?`;
 }
 function ask(t){if(!t.trim())return;say(t,'me');const typing=el('div','msg bot','…');log.append(typing);setTimeout(()=>{typing.remove();say(answer(t))},550)}
+
+// ---- v1.1.0 request mode & optional facts ----
+if(!S.phone){document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.remove());const ab=$('.actionbar');ab.style.gridTemplateColumns='1fr 1.3fr'}
+if(!S.email)document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.remove());
+if(!S.gallery.length)$('#gallerySec').remove();
+const hasHours=Object.keys(S.hours).length>0;
+if(!hasHours){$('#hours').replaceWith(el('p','',S.hoursUnknown||'Opening hours to be confirmed with the salon.'))}
+if(S.band){$('#bandList').innerHTML=S.band.map((b,i)=>`<li><i>${i+1}</i><span>${b}</span></li>`).join('')}
+if(S.mode==='request'){
+  document.querySelectorAll('[data-open=book]').forEach(b=>{if(b.textContent.trim()==='Book online'||b.textContent.trim()==='Book an appointment')b.textContent='Request an appointment';if(b.textContent.trim()==='Book')b.textContent='Request'});
+  $('#bookT').textContent='Request an appointment';
+  const R={svc:null,when:[],opt:true};
+  renderBook=function(){
+    if(B.svc)R.svc=B.svc;
+    const b=$('#bookBody');b.innerHTML='';
+    b.append(el('div','step','1 · What would you like?'));
+    const sel=el('select');sel.innerHTML='<option value="">Select a service…</option>'+S.services.map(c=>`<optgroup label="${c.cat}">${c.items.map(i=>`<option ${i.name===R.svc?'selected':''}>${i.name}</option>`).join('')}</optgroup>`).join('');
+    sel.onchange=()=>{R.svc=B.svc=sel.value;renderBook()};b.append(sel);
+    const svc=allSvcs.find(s=>s.name===R.svc);
+    if(svc&&svc.consult)b.append(el('div','demo-note',svc.consult));
+    const st=el('div','step','2 · When suits you? (pick any)');st.style.marginTop='18px';b.append(st);
+    const w=el('div','slots');S.windows.forEach(x=>{const btn=el('button','slot',x);btn.style.fontSize='14px';if(R.when.includes(x))btn.setAttribute('aria-pressed','true');btn.onclick=()=>{R.when=R.when.includes(x)?R.when.filter(y=>y!==x):[...R.when,x];renderBook()};w.append(btn)});
+    w.style.gridTemplateColumns='1fr 1fr';b.append(w);
+    b.append(el('div','step','3 · Your details'));
+    b.append(el('div','fields','<input id="bName" placeholder="Your name" autocomplete="name"><input id="bPhone" placeholder="Mobile number" inputmode="tel" autocomplete="tel">'));
+    const lab=el('label','summary',`<input type="checkbox" id="bOpt" ${R.opt?'checked':''} style="width:20px;min-height:20px;margin-right:10px;vertical-align:middle">${S.optInText}`);lab.style.display='block';lab.style.cursor='pointer';b.append(lab);
+    const go=el('button','btn btn-primary','Send request');go.style.width='100%';go.onclick=()=>{R.opt=$('#bOpt').checked;confirmReq(R)};b.append(go);
+    b.append(el('div','demo-note',S.requestNote));
+  };
+  function confirmReq(R){
+    const n=$('#bName').value.trim();if(!n){$('#bName').focus();return}
+    if(!R.svc){$('#bookBody select').focus();return}
+    $('#bookBody').innerHTML=`<div class="done"><div class="tick">✓</div><h3 style="font-family:var(--head);font-weight:500;font-size:26px">Request received, ${n.split(' ')[0]}</h3>
+    <p><b>${R.svc}</b>${R.when.length?'<br>Preferred: '+R.when.join(', '):''}</p>
+    <p>The salon calls or texts you back to confirm a time. Nothing is booked until they confirm.</p>
+    ${R.opt?`<p>🔁 ${S.optInDone}</p>`:''}</div><div class="demo-note">Demo only. No request was sent and nothing was stored.</div>`;
+  }
+}
+const _ans=answer;
+answer=function(q){
+  const s=q.toLowerCase();
+  if(!hasHours&&/today|now|open|hour|time|close|when/.test(s)&&!/book|appointment/.test(s))return `I don't want to give you the wrong hours, so I'll ask the team to confirm. ${S.mode==='request'?'Send an appointment request and they will get back to you with a time.':''}`;
+  if(!S.phone&&/phone|call|number|ring|speak|human|person/.test(s))return 'Leave your name and number in an appointment request and the team will call you back.';
+  if(!S.popular.length&&/price|cost|how much|menu|list/.test(s))return 'Prices are confirmed by the salon. Colour and extensions start with a consultation. Send a request and the team will quote you when they call back.';
+  if(S.mode==='request'&&/book|appointment|availab|slot|free/.test(s)){setTimeout(()=>openBook(),700);return 'Happy to help. I\'ll open the request form: pick a service and the times that suit you, and the salon will confirm.'}
+  let a=_ans(q);
+  if(!S.phone)a=a.replace(/ Or call undefined\.|, or call undefined/g,'');
+  return a;
+};
+
+// ---- v1.2.0 illustrative imagery labels + credits ----
+if(S.illustrative){
+  const lab=()=>el('span','ill','Illustrative photo');
+  $('.hero').append(lab());
+  document.querySelectorAll('#gallery img').forEach(i=>{const w=el('div','gwrap');i.replaceWith(w);w.append(i,lab())});
+  const ab=$('#about img');if(ab){const w=el('div','gwrap');ab.replaceWith(w);w.append(ab,lab());w.firstChild.style.width='100%'}
+  $('footer .wrap').append(el('span','credits','Illustrative photos via Unsplash (Unsplash License), not the salon, its staff or its clients: '+S.credits.join(', ')+'.'));
+}
+
 $('#chatForm').onsubmit=e=>{e.preventDefault();ask($('#chatIn').value);$('#chatIn').value=''};
 </script>
 </body>

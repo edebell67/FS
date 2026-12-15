@@ -3,6 +3,8 @@
   epics/ep_006_website_rebuilds/redesigns/attractions-hair-design/index.html — Redesign concept + booking calendar + AI receptionist demo for Attractions Hair Design (https://www.attractionshairsalon.co.uk/)
 
   VERSION HISTORY
+  v1.2.0 · 2026-12-15 · Image parity: rights-cleared Unsplash imagery labelled 'Illustrative photo' with photographer credits (original salon photos not reused without permission).
+  v1.1.0 · 2026-12-15 · Request mode: callback-request booking (no invented slots), optional phone/email/hours/gallery, opt-in return prompt.
   v1.0.0 · 2026-12-15 · Initial concept built from the shared South London salon template (south-london-repeat-sales/_template). Mobile-first; booking calendar and AI receptionist are front-end demos only (no data is sent anywhere).
 -->
 <html lang="en-GB">
@@ -144,6 +146,9 @@ select,input{width:100%;min-height:48px;border:1px solid var(--line);border-radi
   .sheet.open{transform:none}
   .fab{display:grid!important}
 }
+.ill{position:absolute;right:8px;bottom:8px;font:500 10.5px/1 Inter,sans-serif;background:rgba(0,0,0,.55);color:#fff;padding:5px 8px;border-radius:999px;letter-spacing:.02em;pointer-events:none}
+.gwrap{position:relative}.hero .ill{right:14px;bottom:auto;top:14px}
+.credits{font-size:12px}
 .fab{display:none;position:fixed;right:24px;bottom:24px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--accent);color:#fff;font-size:26px;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -157,7 +162,7 @@ select,input{width:100%;min-height:48px;border:1px solid var(--line);border-radi
 </div></header>
 
 <main id="top">
-<section class="hero" style="background-image:url('https://www.attractionshairsalon.co.uk/images/hero-home-1800.webp')"><div class="wrap">
+<section class="hero" style="background-image:url('https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=1600&q=70&auto=format&fit=crop')"><div class="wrap">
   <div class="eyebrow">Honor Oak Park, SE23 · Family-run for 30+ years</div>
   <h1>Honor Oak Park&#x27;s family salon, now bookable 24/7</h1>
   <p>Cuts, colour, balayage, bridal and keratin smoothing for every age, with a consultation first so the style suits you.</p>
@@ -174,7 +179,7 @@ select,input{width:100%;min-height:48px;border:1px solid var(--line);border-radi
 </div></section>
 
 <section id="about" style="padding-top:0"><div class="wrap about">
-  <img src="https://www.attractionshairsalon.co.uk/images/about-brunette-500.webp" alt="Inside Attractions Hair Design" loading="lazy" onerror="this.remove()">
+  <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=800&q=70&auto=format&fit=crop" alt="Inside Attractions Hair Design" loading="lazy" onerror="this.remove()">
   <div>
     <h2>Over 30 years on Brockley Rise</h2>
     <p class="lede" style="margin-bottom:0">A family-run salon in the heart of Honor Oak Park, looking after all ages. Every new style starts with a consultation, so the cut, colour or treatment is made for you.</p>
@@ -182,11 +187,11 @@ select,input{width:100%;min-height:48px;border:1px solid var(--line);border-radi
   </div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap"><div class="gallery" id="gallery"></div></div></section>
+<section style="padding-top:0" id="gallerySec"><div class="wrap"><div class="gallery" id="gallery"></div></div></section>
 
 <section style="padding-top:0"><div class="wrap band">
   <div><div class="eyebrow" style="color:var(--soft)">Always easy to come back</div><h2 style="margin-top:8px">Book in seconds, day or night</h2></div>
-  <ul>
+  <ul id="bandList">
     <li><i>1</i><span>Live calendar shows real free times, so there's no phone tag.</span></li>
     <li><i>2</i><span>A text reminder the day before cuts no-shows.</span></li>
     <li><i>3</i><span>A friendly "time for your next visit?" nudge, timed to your service.</span></li>
@@ -237,7 +242,7 @@ select,input{width:100%;min-height:48px;border:1px solid var(--line);border-radi
 </div>
 
 <script>
-const S = {"slug": "attractions-hair-design", "name": "Attractions Hair Design", "phone": "020 8690 1177", "address": "110 Brockley Rise, London SE23 1NH", "directions": "We're on Brockley Rise, a short walk from Honor Oak Park station.", "hours": {"2": ["09:00", "18:00"], "3": ["09:00", "18:00"], "4": ["09:00", "18:00"], "5": ["09:00", "18:00"], "6": ["09:00", "18:00"]}, "services": [{"cat": "Cut & style", "items": [{"name": "Cut & Blow-dry", "price": "Price on consultation", "keys": ["cut", "blow", "trim"], "rebook": 6}, {"name": "Men's cut", "price": "Price on consultation", "keys": ["men", "gents"], "rebook": 4}, {"name": "Children's cut", "price": "Price on consultation", "keys": ["child", "kid"], "rebook": 6}, {"name": "Bridal hair", "price": "Price on consultation", "note": "Trial available on request", "keys": ["bridal", "wedding"]}]}, {"cat": "Colour", "items": [{"name": "Tints & Colour", "price": "Price on consultation", "keys": ["colour", "color", "tint", "roots"], "rebook": 6, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Hi-lights", "price": "Price on consultation", "keys": ["highlight", "hi-light"], "rebook": 8, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Balayage & Ombre", "price": "Price on consultation", "keys": ["balayage", "ombre"], "rebook": 10, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}]}, {"cat": "Treatments", "items": [{"name": "Brazilian Blow Dry (Nano Keratin)", "price": "from £230", "note": "Includes home care kit", "keys": ["keratin", "brazilian", "smooth"], "rebook": 12}, {"name": "Nano Keratin Express", "price": "£35", "note": "Intensive treatment", "keys": ["express"]}, {"name": "Olaplex Conditioning", "price": "£25", "note": "20 minutes", "keys": ["olaplex", "condition"]}, {"name": "Perm", "price": "Price on consultation", "keys": ["perm"], "rebook": 12}]}, {"cat": "Beauty", "items": [{"name": "Eyebrow threading", "price": "Price on consultation", "keys": ["brow", "thread"], "rebook": 4}]}], "chips": ["Walk-ins welcome", "Children's cuts", "Men's hairdressing", "Olaplex & Nano Keratin"], "facts": [["30+", "years in Honor Oak Park"], ["All ages", "adults, men & children"], ["Tue–Sat", "9am to 6pm"], ["Walk-ins", "welcome"]], "gallery": ["https://www.attractionshairsalon.co.uk/images/salon-glass-1175.webp", "https://www.attractionshairsalon.co.uk/images/salon-stations-1175.webp", "https://www.attractionshairsalon.co.uk/images/salon-mirror-1174.webp", "https://www.attractionshairsalon.co.uk/images/salon-floor-1175.webp", "https://www.attractionshairsalon.co.uk/images/card-colouring-500.webp", "https://www.attractionshairsalon.co.uk/images/card-styling-500.webp", "https://www.attractionshairsalon.co.uk/images/card-wedding-500.webp", "https://www.attractionshairsalon.co.uk/images/card-treatments-500.webp"], "popular": ["Brazilian Blow Dry (Nano Keratin)", "Nano Keratin Express", "Olaplex Conditioning"], "faq": [{"k": ["walk"], "a": "Yes, walk-ins are welcome Tuesday to Saturday, subject to availability. Booking guarantees your time."}, {"k": ["child", "kid"], "a": "Yes, we cut children's hair. Book a Children's cut in the calendar."}], "defaultRebook": 6};
+const S = {"slug": "attractions-hair-design", "name": "Attractions Hair Design", "phone": "020 8690 1177", "address": "110 Brockley Rise, London SE23 1NH", "directions": "We're on Brockley Rise, a short walk from Honor Oak Park station.", "hours": {"2": ["09:00", "18:00"], "3": ["09:00", "18:00"], "4": ["09:00", "18:00"], "5": ["09:00", "18:00"], "6": ["09:00", "18:00"]}, "services": [{"cat": "Cut & style", "items": [{"name": "Cut & Blow-dry", "price": "Price on consultation", "keys": ["cut", "blow", "trim"], "rebook": 6}, {"name": "Men's cut", "price": "Price on consultation", "keys": ["men", "gents"], "rebook": 4}, {"name": "Children's cut", "price": "Price on consultation", "keys": ["child", "kid"], "rebook": 6}, {"name": "Bridal hair", "price": "Price on consultation", "note": "Trial available on request", "keys": ["bridal", "wedding"]}]}, {"cat": "Colour", "items": [{"name": "Tints & Colour", "price": "Price on consultation", "keys": ["colour", "color", "tint", "roots"], "rebook": 6, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Hi-lights", "price": "Price on consultation", "keys": ["highlight", "hi-light"], "rebook": 8, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Balayage & Ombre", "price": "Price on consultation", "keys": ["balayage", "ombre"], "rebook": 10, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}]}, {"cat": "Treatments", "items": [{"name": "Brazilian Blow Dry (Nano Keratin)", "price": "from £230", "note": "Includes home care kit", "keys": ["keratin", "brazilian", "smooth"], "rebook": 12}, {"name": "Nano Keratin Express", "price": "£35", "note": "Intensive treatment", "keys": ["express"]}, {"name": "Olaplex Conditioning", "price": "£25", "note": "20 minutes", "keys": ["olaplex", "condition"]}, {"name": "Perm", "price": "Price on consultation", "keys": ["perm"], "rebook": 12}]}, {"cat": "Beauty", "items": [{"name": "Eyebrow threading", "price": "Price on consultation", "keys": ["brow", "thread"], "rebook": 4}]}], "chips": ["Walk-ins welcome", "Children's cuts", "Men's hairdressing", "Olaplex & Nano Keratin"], "facts": [["30+", "years in Honor Oak Park"], ["All ages", "adults, men & children"], ["Tue–Sat", "9am to 6pm"], ["Walk-ins", "welcome"]], "gallery": ["https://images.unsplash.com/photo-1633681926035-ec1ac984418a?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1774660810725-fb04e002003d?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1554519934-e32b1629d9ee?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1560869713-7d0a29430803?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1605980766335-d3a41c7332a1?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1634480257305-7f4ca3582e6a?w=600&h=600&q=65&auto=format&fit=crop", "https://images.unsplash.com/photo-1776105609708-3d8908ab4dc2?w=600&h=600&q=65&auto=format&fit=crop"], "popular": ["Brazilian Blow Dry (Nano Keratin)", "Nano Keratin Express", "Olaplex Conditioning"], "faq": [{"k": ["walk"], "a": "Yes, walk-ins are welcome Tuesday to Saturday, subject to availability. Booking guarantees your time."}, {"k": ["child", "kid"], "a": "Yes, we cut children's hair. Book a Children's cut in the calendar."}], "defaultRebook": 6, "email": "attractionshairsalon110@gmail.com", "hoursUnknown": null, "windows": ["Weekday morning", "Weekday afternoon", "Weekday evening", "Saturday", "First available"], "illustrative": true, "credits": ["Adam Winger", "Alexander Mass", "Baylee Gramling", "Benyamin Bohlouli", "FS Cut & Color", "Hair Spies", "Jessie Dee Dabrowski", "Lera Kogan", "Lindsay Cash"]};
 const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], LONG=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const fmtT=m=>{const h=Math.floor(m/60),mm=m%60;return (h>12?h-12:h)+(mm?':'+String(mm).padStart(2,'0'):'')+(h>=12?'pm':'am')};
@@ -331,7 +336,7 @@ function answer(q){
   const s=q.toLowerCase();
   if(/book|appointment|availab|slot|free/.test(s)){setTimeout(()=>openBook(),700);return 'Of course. Opening the live calendar now, where you can pick a service, day and time.'}
   const hit=allSvcs.filter(i=>i.keys&&i.keys.some(k=>s.includes(k)));
-  if(hit.length)return hit.slice(0,4).map(i=>`${i.name}: ${i.price}`).join('\n')+(hit.some(h=>h.consult)?'\n\n'+hit.find(h=>h.consult).consult:'')+'\n\nWould you like me to book that in?';
+  if(hit.length)return hit.slice(0,4).map(i=>`${i.name}: ${i.price}${i.note&&/subject|range/i.test(i.note)?" ("+i.note.toLowerCase()+")":""}`).join('\n')+(hit.some(h=>h.consult)?'\n\n'+hit.find(h=>h.consult).consult:'')+'\n\nWould you like me to book that in?';
   if(/price|cost|how much|menu|list/.test(s))return 'Some popular prices:\n'+S.popular.map(n=>{const i=allSvcs.find(x=>x.name===n);return `${i.name}: ${i.price}`}).join('\n')+'\n\nThe full list is in the Services section. Want a quote for something specific?';
   if(/today|now|open|hour|time|close|when/.test(s)){const h=S.hours[today];return (h?`Today we're open ${fmtT(toM(h[0]))}–${fmtT(toM(h[1]))}.`:`We're closed today.`)+'\n\n'+hoursText()}
   if(/where|address|find|park|location|direction/.test(s))return `${S.address}.\n${S.directions}`;
@@ -340,6 +345,65 @@ function answer(q){
   return `I'm not certain about that one, so I'll pass it to the team and they'll get back to you. Or call ${S.phone}. Can I help with prices, times or a booking meanwhile?`;
 }
 function ask(t){if(!t.trim())return;say(t,'me');const typing=el('div','msg bot','…');log.append(typing);setTimeout(()=>{typing.remove();say(answer(t))},550)}
+
+// ---- v1.1.0 request mode & optional facts ----
+if(!S.phone){document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.remove());const ab=$('.actionbar');ab.style.gridTemplateColumns='1fr 1.3fr'}
+if(!S.email)document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.remove());
+if(!S.gallery.length)$('#gallerySec').remove();
+const hasHours=Object.keys(S.hours).length>0;
+if(!hasHours){$('#hours').replaceWith(el('p','',S.hoursUnknown||'Opening hours to be confirmed with the salon.'))}
+if(S.band){$('#bandList').innerHTML=S.band.map((b,i)=>`<li><i>${i+1}</i><span>${b}</span></li>`).join('')}
+if(S.mode==='request'){
+  document.querySelectorAll('[data-open=book]').forEach(b=>{if(b.textContent.trim()==='Book online'||b.textContent.trim()==='Book an appointment')b.textContent='Request an appointment';if(b.textContent.trim()==='Book')b.textContent='Request'});
+  $('#bookT').textContent='Request an appointment';
+  const R={svc:null,when:[],opt:true};
+  renderBook=function(){
+    if(B.svc)R.svc=B.svc;
+    const b=$('#bookBody');b.innerHTML='';
+    b.append(el('div','step','1 · What would you like?'));
+    const sel=el('select');sel.innerHTML='<option value="">Select a service…</option>'+S.services.map(c=>`<optgroup label="${c.cat}">${c.items.map(i=>`<option ${i.name===R.svc?'selected':''}>${i.name}</option>`).join('')}</optgroup>`).join('');
+    sel.onchange=()=>{R.svc=B.svc=sel.value;renderBook()};b.append(sel);
+    const svc=allSvcs.find(s=>s.name===R.svc);
+    if(svc&&svc.consult)b.append(el('div','demo-note',svc.consult));
+    const st=el('div','step','2 · When suits you? (pick any)');st.style.marginTop='18px';b.append(st);
+    const w=el('div','slots');S.windows.forEach(x=>{const btn=el('button','slot',x);btn.style.fontSize='14px';if(R.when.includes(x))btn.setAttribute('aria-pressed','true');btn.onclick=()=>{R.when=R.when.includes(x)?R.when.filter(y=>y!==x):[...R.when,x];renderBook()};w.append(btn)});
+    w.style.gridTemplateColumns='1fr 1fr';b.append(w);
+    b.append(el('div','step','3 · Your details'));
+    b.append(el('div','fields','<input id="bName" placeholder="Your name" autocomplete="name"><input id="bPhone" placeholder="Mobile number" inputmode="tel" autocomplete="tel">'));
+    const lab=el('label','summary',`<input type="checkbox" id="bOpt" ${R.opt?'checked':''} style="width:20px;min-height:20px;margin-right:10px;vertical-align:middle">${S.optInText}`);lab.style.display='block';lab.style.cursor='pointer';b.append(lab);
+    const go=el('button','btn btn-primary','Send request');go.style.width='100%';go.onclick=()=>{R.opt=$('#bOpt').checked;confirmReq(R)};b.append(go);
+    b.append(el('div','demo-note',S.requestNote));
+  };
+  function confirmReq(R){
+    const n=$('#bName').value.trim();if(!n){$('#bName').focus();return}
+    if(!R.svc){$('#bookBody select').focus();return}
+    $('#bookBody').innerHTML=`<div class="done"><div class="tick">✓</div><h3 style="font-family:var(--head);font-weight:500;font-size:26px">Request received, ${n.split(' ')[0]}</h3>
+    <p><b>${R.svc}</b>${R.when.length?'<br>Preferred: '+R.when.join(', '):''}</p>
+    <p>The salon calls or texts you back to confirm a time. Nothing is booked until they confirm.</p>
+    ${R.opt?`<p>🔁 ${S.optInDone}</p>`:''}</div><div class="demo-note">Demo only. No request was sent and nothing was stored.</div>`;
+  }
+}
+const _ans=answer;
+answer=function(q){
+  const s=q.toLowerCase();
+  if(!hasHours&&/today|now|open|hour|time|close|when/.test(s)&&!/book|appointment/.test(s))return `I don't want to give you the wrong hours, so I'll ask the team to confirm. ${S.mode==='request'?'Send an appointment request and they will get back to you with a time.':''}`;
+  if(!S.phone&&/phone|call|number|ring|speak|human|person/.test(s))return 'Leave your name and number in an appointment request and the team will call you back.';
+  if(!S.popular.length&&/price|cost|how much|menu|list/.test(s))return 'Prices are confirmed by the salon. Colour and extensions start with a consultation. Send a request and the team will quote you when they call back.';
+  if(S.mode==='request'&&/book|appointment|availab|slot|free/.test(s)){setTimeout(()=>openBook(),700);return 'Happy to help. I\'ll open the request form: pick a service and the times that suit you, and the salon will confirm.'}
+  let a=_ans(q);
+  if(!S.phone)a=a.replace(/ Or call undefined\.|, or call undefined/g,'');
+  return a;
+};
+
+// ---- v1.2.0 illustrative imagery labels + credits ----
+if(S.illustrative){
+  const lab=()=>el('span','ill','Illustrative photo');
+  $('.hero').append(lab());
+  document.querySelectorAll('#gallery img').forEach(i=>{const w=el('div','gwrap');i.replaceWith(w);w.append(i,lab())});
+  const ab=$('#about img');if(ab){const w=el('div','gwrap');ab.replaceWith(w);w.append(ab,lab());w.firstChild.style.width='100%'}
+  $('footer .wrap').append(el('span','credits','Illustrative photos via Unsplash (Unsplash License), not the salon, its staff or its clients: '+S.credits.join(', ')+'.'));
+}
+
 $('#chatForm').onsubmit=e=>{e.preventDefault();ask($('#chatIn').value);$('#chatIn').value=''};
 </script>
 </body>
