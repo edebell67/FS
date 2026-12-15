@@ -3,6 +3,7 @@
   epics/ep_006_website_rebuilds/redesigns/fun-cuts/index.html — Modern editorial visual look & feel concept for Fun Cuts (https://www.funcuts.co.uk/)
 
   VERSION HISTORY
+  v1.3.0 · 2026-12-15 · Added scroll-triggered staggered editorial reveal animations and subtle hero inset scroll-parallax (respects prefers-reduced-motion).
   v1.2.0 · 2026-12-15 · Replaced hero and gallery photos with 7 cohesive stylized modern salon editorial photos in assets/ while keeping all 4 real stylist portraits (Fun, Hayley, Sam, Denise) untouched.
   v1.1.1 · 2026-12-15 · Saved into canonical epic folder epics/ep_006_website_rebuilds/redesigns/fun-cuts/ per user request.
   v1.1.0 · 2026-12-15 · Visual QA polish: aligned gallery captions with actual photos, added portrait-crop on Fun's vignette photo, replaced flaky OSM iframe with editorial Penge location card, and added scroll-spy active nav underline.
@@ -535,6 +536,52 @@
         window.addEventListener('scroll', () => {
           if (window.scrollY < 260) setActive('#top');
         }, { passive: true });
+      }
+
+      // Editorial scroll-triggered staggered reveals & subtle hero inset parallax
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealTargets = document.querySelectorAll(
+        '.menu-intro, .price-sheet, .lookbook__item, .stylist-card, .story-block, .quote-feature, .quote-mini, .visit-panel'
+      );
+
+      if (!reducedMotion && 'IntersectionObserver' in window) {
+        revealTargets.forEach((el) => {
+          el.classList.add('reveal');
+          const parent = el.parentElement;
+          if (parent && (parent.classList.contains('lookbook') || parent.classList.contains('stylists-grid') || parent.classList.contains('quote-mini-list'))) {
+            const idx = Array.from(parent.children).indexOf(el);
+            el.style.setProperty('--stagger', String(idx));
+          }
+        });
+
+        const revealObs = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealTargets.forEach((el) => revealObs.observe(el));
+
+        // Gentle parallax drift on overlapping hero inset frame
+        const inset = document.querySelector('.hero__frame-inset');
+        if (inset) {
+          let ticking = false;
+          window.addEventListener('scroll', () => {
+            if (!ticking) {
+              window.requestAnimationFrame(() => {
+                const offset = Math.min(window.scrollY * 0.08, 28);
+                inset.style.transform = `translate3d(0, ${-offset}px, 0)`;
+                ticking = false;
+              });
+              ticking = true;
+            }
+          }, { passive: true });
+        }
       }
     })();
   </script>

@@ -2,6 +2,7 @@
  * epics/ep_006_website_rebuilds/redesigns/fun-cuts/css/styles.css — Warm editorial visual look & feel stylesheet for Fun Cuts (Penge, SE20)
  *
  * VERSION HISTORY
+ * v1.3.0 · 2026-12-15 · Added luxury editorial motion to Option 1 (Warm Editorial): orchestrated hero stagger, gentle floating badge, subtle Ken Burns hero image settle, scroll-triggered staggered reveals, CTA sheen sweep, and prefers-reduced-motion accessibility support.
  * v1.1.1 · 2026-12-15 · Saved into canonical epic folder epics/ep_006_website_rebuilds/redesigns/fun-cuts/ per user request.
  * v1.1.0 · 2026-12-15 · Visual QA polish: cropped vignette corners on Fun's portrait, hid secondary promo meta on mobile for clean single-line wrap, and replaced iframe map with an editorial Penge location card.
  * v1.0.0 · 2026-12-15 · Initial visual look & feel concept (V20261215_1116): warm linen & espresso palette, Cormorant Garamond + Plus Jakarta Sans typography, asymmetric editorial hero, lookbook gallery, 4-stylist portraits, and mobile-first responsive layout.
@@ -341,11 +342,27 @@ p {
   background: var(--accent);
   color: #ffffff;
   box-shadow: 0 8px 24px rgba(164, 90, 61, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--accent::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.24) 50%, transparent 80%);
+  transform: translateX(-130%);
+  transition: transform 650ms var(--ease-out);
+  pointer-events: none;
+}
+
+.btn--accent:hover::after {
+  transform: translateX(130%);
 }
 
 .btn--accent:hover {
   background: var(--accent-hover);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .btn--text {
@@ -1180,15 +1197,81 @@ p {
   display: none;
 }
 
-/* Keyframes */
+/* Keyframes & Editorial Motion */
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(22px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes heroScaleSettle {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes softFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Orchestrated Hero Entrance */
+.hero__content > * {
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease-out) forwards;
+}
+.hero__content > *:nth-child(1) { animation-delay: 0.05s; }
+.hero__content > *:nth-child(2) { animation-delay: 0.16s; }
+.hero__content > *:nth-child(3) { animation-delay: 0.28s; }
+.hero__content > *:nth-child(4) { animation-delay: 0.38s; }
+.hero__content > *:nth-child(5) { animation-delay: 0.48s; }
+
+.hero__frame-main img {
+  animation: heroScaleSettle 1.4s var(--ease-out) both;
+}
+
+.hero__badge {
+  animation: fadeUp 0.85s var(--ease-out) 0.45s both, softFloat 5.5s ease-in-out 1.4s infinite;
+}
+
+/* Scroll-Triggered Staggered Reveals */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.75s var(--ease-out), transform 0.8s var(--ease-out);
+  transition-delay: calc(var(--stagger, 0) * 90ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__content > *,
+  .hero__frame-main img,
+  .hero__badge {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 
