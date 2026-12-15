@@ -1,0 +1,346 @@
+<!doctype html>
+<!--
+  epics/ep_006_website_rebuilds/redesigns/jaxs-hair-salon/index.html — Redesign concept + booking calendar + AI receptionist demo for Jaxs Hair Salon (https://jaxshairsalon.co.uk/)
+
+  VERSION HISTORY
+  v1.0.0 · 2026-12-15 · Initial concept built from the shared South London salon template (south-london-repeat-sales/_template). Mobile-first; booking calendar and AI receptionist are front-end demos only (no data is sent anywhere).
+-->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jaxs Hair Salon — concept preview</title>
+<meta name="description" content="Concept redesign for Jaxs Hair Salon, Shirley, Croydon CR0: online booking calendar and AI receptionist demo.">
+<meta name="theme-color" content="#1b1b1f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1b1f;--accent:#a8326e;--soft:#f4dfe9;--paper:#fbfaf8;--line:#e6e1da;--muted:#6b665f;--r:14px;--head:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);padding-bottom:76px}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.demo-flag{background:var(--ink);color:#fff;font-size:12.5px;text-align:center;padding:7px 14px;line-height:1.4}
+.demo-flag b{color:var(--soft)}
+header.nav{position:sticky;top:0;z-index:40;background:rgba(251,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.brand{font-family:var(--head);font-size:21px;font-weight:600;text-decoration:none;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav ul{display:none;list-style:none;gap:26px;font-size:14.5px}
+.nav ul a{text-decoration:none;color:var(--muted)} .nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-ghost{border:1.5px solid currentColor}
+.nav .btn{display:none;min-height:40px;padding:0 18px;font-size:14px}
+.hero{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;color:#fff;background:var(--ink) center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.65) 85%)}
+.hero .wrap{position:relative;padding:56px 0 40px}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:600;opacity:.9}
+.hero h1{font-family:var(--head);font-weight:500;font-size:clamp(34px,8.5vw,64px);line-height:1.05;margin:12px 0 14px;max-width:14ch}
+.hero p{max-width:46ch;opacity:.92;font-size:17px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero .btn-ghost{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px)}
+section{padding:64px 0}
+h2{font-family:var(--head);font-weight:500;font-size:clamp(28px,6vw,42px);line-height:1.1;margin-bottom:10px}
+.lede{color:var(--muted);max-width:58ch;margin-bottom:28px}
+/* services */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;padding:10px 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;background:#fff}
+.tab[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.svc-list{display:grid;gap:10px}
+.svc{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.svc .n{flex:1;min-width:0}
+.svc .n b{display:block;font-weight:600}
+.svc .n small{color:var(--muted);font-size:13px}
+.svc .p{font-weight:600;white-space:nowrap;font-size:15px}
+.svc .bk{flex:none;width:42px;height:42px;border-radius:50%;background:var(--soft);color:var(--ink);font-size:20px;display:grid;place-items:center}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+/* about + gallery */
+.about{display:grid;gap:28px;align-items:center}
+.about img{border-radius:var(--r);aspect-ratio:4/5;object-fit:cover;width:100%;background:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.fact{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.fact b{font-family:var(--head);font-size:24px;display:block;font-weight:500}
+.fact span{font-size:13px;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.gallery img{aspect-ratio:1;object-fit:cover;border-radius:10px;width:100%;background:var(--soft)}
+/* return visits band */
+.band{background:var(--ink);color:#fff;border-radius:22px;padding:34px 24px;display:grid;gap:18px}
+.band h2{color:#fff}
+.band ul{list-style:none;display:grid;gap:12px}
+.band li{display:flex;gap:12px;align-items:flex-start;font-size:15px;opacity:.95}
+.band li i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-style:normal;font-size:14px}
+/* visit */
+.visit{display:grid;gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:7px 0;border-bottom:1px dashed var(--line)}
+.hours td:last-child{text-align:right}
+.hours tr.today td{font-weight:600;color:var(--accent)}
+.contact-lines{display:grid;gap:10px;margin-top:6px}
+.contact-lines a{text-decoration:none;display:flex;gap:10px;align-items:center;min-height:44px}
+footer{padding:36px 0 28px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+footer .wrap{display:grid;gap:8px}
+/* mobile action bar */
+.actionbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(251,250,248,.97);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
+.actionbar .btn{min-height:48px;padding:0 10px;font-size:14.5px}
+.actionbar .btn-ghost{color:var(--ink)}
+/* sheets */
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
+.sheet-bg.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:90;left:0;right:0;bottom:0;max-height:92dvh;background:var(--paper);border-radius:20px 20px 0 0;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.sheet.open{transform:none}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.sheet-h h3{font-family:var(--head);font-weight:500;font-size:22px}
+.x{width:44px;height:44px;border-radius:50%;font-size:22px;display:grid;place-items:center;background:#fff;border:1px solid var(--line)}
+.sheet-b{overflow-y:auto;padding:18px;-webkit-overflow-scrolling:touch;flex:1}
+.step{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:4px 0 10px;font-weight:600}
+select,input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:62px;padding:10px 0;border-radius:12px;border:1px solid var(--line);background:#fff;text-align:center;line-height:1.25}
+.day small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase}
+.day b{font-size:19px;font-weight:600}
+.day[disabled]{opacity:.35;cursor:not-allowed}
+.day[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)} .day[aria-pressed=true] small{color:#ddd}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.slot{min-height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:15px}
+.slot[disabled]{text-decoration:line-through;opacity:.35;cursor:not-allowed}
+.slot[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.fields{display:grid;gap:10px;margin-bottom:16px}
+.summary{background:var(--soft);border-radius:12px;padding:14px;font-size:14.5px;margin-bottom:16px}
+.done{text-align:center;padding:20px 6px}
+.done .tick{width:64px;height:64px;border-radius:50%;background:var(--accent);color:#fff;font-size:30px;display:grid;place-items:center;margin:0 auto 14px}
+.done p{color:var(--muted);font-size:14.5px;margin-top:8px}
+.demo-note{font-size:12.5px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:14px}
+/* chat */
+.chat-b{display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.45;white-space:pre-line}
+.msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--ink);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:10px 18px 0}
+.quick button{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13.5px;min-height:38px}
+.chat-in{display:flex;gap:8px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.chat-in button{flex:none;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;font-size:18px}
+.ai-strip{display:grid;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 22px}
+.ai-strip .ic{width:52px;height:52px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:24px}
+@media (min-width:760px){
+  body{padding-bottom:0}
+  .actionbar{display:none}
+  .nav ul{display:flex}.nav .btn{display:inline-flex}
+  .about{grid-template-columns:5fr 6fr;gap:56px}
+  .gallery{grid-template-columns:repeat(4,1fr)}
+  .svc-list{grid-template-columns:1fr 1fr}
+  .band{grid-template-columns:1fr 1fr;padding:48px;gap:40px;align-items:center}
+  .visit{grid-template-columns:1fr 1fr}
+  .ai-strip{grid-template-columns:auto 1fr auto;padding:28px 32px}
+  .sheet{left:auto;right:24px;bottom:24px;top:24px;width:420px;max-height:none;border-radius:20px;transform:translateX(120%)}
+  .sheet.open{transform:none}
+  .fab{display:grid!important}
+}
+.fab{display:none;position:fixed;right:24px;bottom:24px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--accent);color:#fff;font-size:26px;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo-flag">Concept preview by <b>The Tech Principle</b> for Jaxs Hair Salon. Not the official website. Booking and chat are demos and send nothing.</div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top">Jaxs Hair Salon</a>
+  <ul><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#visit">Visit</a></li></ul>
+  <button class="btn btn-primary" data-open="book">Book online</button>
+</div></header>
+
+<main id="top">
+<section class="hero" style="background-image:url('https://jaxshairsalon.co.uk/wp-content/uploads/2026/09/Jax-Hair-Extensions-August-26-1.jpeg')"><div class="wrap">
+  <div class="eyebrow">Shirley, Croydon CR0 · 20 years in Shirley</div>
+  <h1>Extensions &amp; colour specialists, book any time</h1>
+  <p>Nano bonds, tapes and wefts, balayage and Nano Keratin from a Shirley team trusted for 20 years.</p>
+  <div class="ctas"><button class="btn btn-primary" data-open="book">Book an appointment</button><a class="btn btn-ghost" href="tel:+442086560101">Call 020 8656 0101</a></div>
+  <div class="chips" id="chips"></div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2>Services &amp; prices</h2>
+  <p class="lede">Prices as published by the salon. Ranges depend on hair length and thickness.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="svc-list" id="svcs"></div>
+  <p class="note">Prices from the salon&#x27;s published price list. Extensions and Nano Keratin are confirmed at consultation.</p>
+</div></section>
+
+<section id="about" style="padding-top:0"><div class="wrap about">
+  <img src="https://jaxshairsalon.co.uk/wp-content/uploads/2023/05/WhatsApp-Image-2023-05-30-at-12.49.08-4-768x1024.jpeg" alt="Inside Jaxs Hair Salon" loading="lazy" onerror="this.remove()">
+  <div>
+    <h2>Twenty years of great hair in Shirley</h2>
+    <p class="lede" style="margin-bottom:0">Professional hairdressers specialising in hair extensions and colour, with Olaplex, Kérastase, L&#x27;Oréal and Beauty Works. Colour and extensions always start with a consultation.</p>
+    <div class="facts" id="facts"></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="gallery" id="gallery"></div></div></section>
+
+<section style="padding-top:0"><div class="wrap band">
+  <div><div class="eyebrow" style="color:var(--soft)">Always easy to come back</div><h2 style="margin-top:8px">Book in seconds, day or night</h2></div>
+  <ul>
+    <li><i>1</i><span>Live calendar shows real free times, so there's no phone tag.</span></li>
+    <li><i>2</i><span>A text reminder the day before cuts no-shows.</span></li>
+    <li><i>3</i><span>A friendly "time for your next visit?" nudge, timed to your service.</span></li>
+  </ul>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap ai-strip">
+  <div class="ic">☎</div>
+  <div><h2 style="font-size:24px;margin-bottom:4px">Never miss a call</h2><p style="color:var(--muted);font-size:15px">When the team is busy with clients, an AI receptionist answers questions about prices, times and availability, and takes the booking. Try it here.</p></div>
+  <button class="btn btn-primary" data-open="chat">Ask the receptionist</button>
+</div></section>
+
+<section id="visit" style="padding-top:0"><div class="wrap visit">
+  <div class="card"><h2 style="font-size:26px">Opening hours</h2><table class="hours" id="hours"></table><p class="note">Late opening every Thursday until 9pm.</p></div>
+  <div class="card"><h2 style="font-size:26px">Find us</h2>
+    <div class="contact-lines">
+      <a href="https://www.google.com/maps/search/?api=1&query=Jaxs%20Hair%20Salon%20135%20Wickham%20Rd%2C%20Shirley%2C%20Croydon%20CR0%208TE" target="_blank" rel="noopener">📍 135 Wickham Rd, Shirley, Croydon CR0 8TE</a>
+      <a href="tel:+442086560101">📞 020 8656 0101</a>
+      <a href="mailto:jaxsshirley@gmail.com">✉️ jaxsshirley@gmail.com</a>
+      <a href="https://instagram.com/jaxsshirley" target="_blank" rel="noopener">↗ Instagram</a><a href="https://facebook.com/Jaxs-Shirley-233475970937790" target="_blank" rel="noopener">↗ Facebook</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© Jaxs Hair Salon · 135 Wickham Rd, Shirley, Croydon CR0 8TE</span>
+  <span>Concept redesign by The Tech Principle · thetechprinciple.com. Current official site: <a href="https://jaxshairsalon.co.uk/" target="_blank" rel="noopener">jaxshairsalon.co.uk</a></span>
+</div></footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn-ghost" href="tel:+442086560101">Call</a>
+  <button class="btn btn-ghost" data-open="chat">Ask</button>
+  <button class="btn btn-primary" data-open="book">Book</button>
+</nav>
+<button class="fab" data-open="chat" aria-label="Open AI receptionist">💬</button>
+
+<div class="sheet-bg" id="bg"></div>
+<div class="sheet" id="book" role="dialog" aria-modal="true" aria-labelledby="bookT">
+  <div class="sheet-h"><h3 id="bookT">Book online</h3><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="sheet-b" id="bookBody"></div>
+</div>
+<div class="sheet" id="chat" role="dialog" aria-modal="true" aria-labelledby="chatT">
+  <div class="sheet-h"><h3 id="chatT">AI receptionist</h3><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="sheet-b"><div class="chat-b" id="log"></div></div>
+  <div class="quick" id="quick"></div>
+  <form class="chat-in" id="chatForm"><input id="chatIn" placeholder="Ask about prices, times, booking…" autocomplete="off" aria-label="Message"><button aria-label="Send">➤</button></form>
+</div>
+
+<script>
+const S = {"slug": "jaxs-hair-salon", "name": "Jaxs Hair Salon", "phone": "020 8656 0101", "address": "135 Wickham Rd, Shirley, Croydon CR0 8TE", "directions": "We're on Wickham Road in Shirley, serving Croydon, West Wickham, Beckenham and Bromley.", "hours": {"2": ["10:00", "18:00"], "3": ["09:00", "18:00"], "4": ["09:30", "21:00"], "5": ["09:00", "18:00"], "6": ["09:00", "18:00"]}, "services": [{"cat": "Cut & finish", "items": [{"name": "Ladies Cut & Finish", "price": "£55–£75", "keys": ["cut", "trim", "ladies"], "rebook": 6}, {"name": "Wet Cut", "price": "£45–£55", "keys": ["wet"], "rebook": 6}, {"name": "Men's Cut & Finish", "price": "£35–£50", "keys": ["men", "gents"], "rebook": 4}]}, {"cat": "Styling", "items": [{"name": "Blow Dry", "price": "£35–£45", "keys": ["blow"]}, {"name": "Bouncy Blow Dry", "price": "£45–£55", "keys": ["bouncy"]}, {"name": "Pin Curls", "price": "£45–£55", "note": "Pre-washed hair", "keys": ["pin", "curl"]}, {"name": "Hair Up", "price": "£50–£65", "keys": ["hair up", "updo", "wedding"]}]}, {"cat": "Colour", "items": [{"name": "Full Head Highlights / Balayage", "price": "£120–£150", "keys": ["balayage", "highlight"], "rebook": 10, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Half Head Highlights / Balayage", "price": "£90–£105", "keys": ["half head"], "rebook": 8, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Majilights (short)", "price": "£75–£95", "keys": ["majilight"], "rebook": 8, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Majilights (long)", "price": "£85–£105", "rebook": 8, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Full Head Tint / Glossing", "price": "£65–£75", "keys": ["tint", "gloss", "colour", "color"], "rebook": 6, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Regrowth", "price": "£55", "keys": ["regrowth", "roots"], "rebook": 5, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "T Sections", "price": "£65–£80", "keys": ["t section"], "rebook": 8, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Parting Highlights", "price": "£55–£70", "rebook": 8, "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}, {"name": "Toner", "price": "£30", "keys": ["toner", "tone"]}, {"name": "Scalp Bleach", "price": "£65–£85", "keys": ["bleach"], "consult": "First colour appointment needs a quick skin test at least 48 hours before. We'll arrange it when you book."}]}, {"cat": "Extensions & keratin", "items": [{"name": "Hair extensions", "price": "from £200", "note": "Nano Bonds, Tapes, Wefts, Mesh Integration", "keys": ["extension", "nano bond", "tape", "weft", "mesh"], "rebook": 8, "consult": "Extensions start with a free consultation to match colour and method. Book a consultation slot."}, {"name": "Nano Keratin", "price": "£135–£250", "keys": ["keratin", "smooth"], "rebook": 12}]}, {"cat": "Treatments", "items": [{"name": "Olaplex / Metal Detox / Kérastase Fusion Dose", "price": "£25–£30", "keys": ["olaplex", "detox", "kerastase", "treatment"]}]}], "chips": ["Hair extension specialists", "Late night Thursday", "Kérastase & Olaplex", "Free consultations"], "facts": [["20", "years in Shirley"], ["4+", "extension methods"], ["Thu", "open until 9pm"], ["5", "premium brands"]], "gallery": ["https://jaxshairsalon.co.uk/wp-content/uploads/2026/09/Jax-Hair-Extensions-August-26-1-963x1024.jpeg", "https://jaxshairsalon.co.uk/wp-content/uploads/2021/09/image-3-726x1024.jpeg", "https://jaxshairsalon.co.uk/wp-content/uploads/2023/05/WhatsApp-Image-2023-05-30-at-12.49.08-4-768x1024.jpeg", "https://jaxshairsalon.co.uk/wp-content/uploads/2026/11/Jax-20-year-pop-up-banner.jpg"], "popular": ["Ladies Cut & Finish", "Full Head Highlights / Balayage", "Blow Dry", "Hair extensions"], "faq": [{"k": ["late", "evening", "thursday"], "a": "Yes, we're open until 9pm every Thursday."}, {"k": ["beauty works", "sway", "easilocks"], "a": "We fit Beauty Works, SWAY and Easilocks extensions. Book a free consultation to choose the right method."}], "defaultRebook": 6};
+const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], LONG=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const fmtT=m=>{const h=Math.floor(m/60),mm=m%60;return (h>12?h-12:h)+(mm?':'+String(mm).padStart(2,'0'):'')+(h>=12?'pm':'am')};
+const toM=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};
+const allSvcs=S.services.flatMap(c=>c.items.map(i=>({...i,cat:c.cat})));
+
+// chips, facts, gallery
+S.chips.forEach(c=>$('#chips').append(el('span','chip',c)));
+S.facts.forEach(f=>$('#facts').append(el('div','fact',`<b>${f[0]}</b><span>${f[1]}</span>`)));
+S.gallery.forEach(u=>{const i=el('img');i.src=u;i.alt='';i.loading='lazy';i.onerror=()=>i.remove();$('#gallery').append(i)});
+
+// services tabs
+function showCat(ix){
+  [...$('#tabs').children].forEach((t,j)=>t.setAttribute('aria-selected',j===ix));
+  const box=$('#svcs');box.innerHTML='';
+  S.services[ix].items.forEach(it=>{
+    const r=el('div','svc',`<div class="n"><b>${it.name}</b>${it.note?`<small>${it.note}</small>`:''}</div><div class="p">${it.price}</div>`);
+    const b=el('button','bk','+');b.setAttribute('aria-label','Book '+it.name);b.onclick=()=>openBook(it.name);r.append(b);box.append(r);
+  });
+}
+S.services.forEach((c,i)=>{const t=el('button','tab',c.cat);t.setAttribute('role','tab');t.onclick=()=>showCat(i);$('#tabs').append(t)});
+showCat(0);
+
+// hours
+const today=new Date().getDay();
+[1,2,3,4,5,6,0].forEach(d=>{const h=S.hours[d];const tr=el('tr',d===today?'today':'',`<td>${LONG[d]}</td><td>${h?fmtT(toM(h[0]))+' – '+fmtT(toM(h[1])):'Closed'}</td>`);$('#hours').append(tr)});
+
+// sheets
+const bg=$('#bg');let openId=null;
+function open(id){close();openId=id;$('#'+id).classList.add('open');bg.classList.add('open');document.body.style.overflow='hidden';if(id==='chat'&&!$('#log').children.length)chatStart()}
+function close(){document.querySelectorAll('.sheet.open').forEach(s=>s.classList.remove('open'));bg.classList.remove('open');document.body.style.overflow='';openId=null}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){if(o.dataset.open==='book')openBook();else open(o.dataset.open)}if(e.target.closest('[data-close]'))close()});
+bg.onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+// booking (demo) — deterministic pseudo-availability
+function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+const B={svc:null,date:null,time:null};
+function openBook(pre){B.svc=pre||B.svc;B.time=null;renderBook();open('book')}
+function nextDays(n){const out=[];const d=new Date();d.setHours(0,0,0,0);for(let i=0;i<n;i++){const x=new Date(d);x.setDate(d.getDate()+i);out.push(x)}return out}
+function slotsFor(date){
+  const h=S.hours[date.getDay()];if(!h)return[];
+  const now=new Date(),out=[];
+  for(let m=toM(h[0]);m<=toM(h[1])-60;m+=30){
+    const t=new Date(date);t.setMinutes(m);if(t<=now)continue;
+    out.push({m,taken:hash(date.toDateString()+m+S.slug)%100<38});
+  }return out;
+}
+function renderBook(){
+  const b=$('#bookBody');b.innerHTML='';
+  b.append(el('div','step','1 · Choose a service'));
+  const sel=el('select');sel.innerHTML='<option value="">Select a service…</option>'+S.services.map(c=>`<optgroup label="${c.cat}">${c.items.map(i=>`<option ${i.name===B.svc?'selected':''}>${i.name}</option>`).join('')}</optgroup>`).join('');
+  sel.onchange=()=>{B.svc=sel.value;renderBook()};b.append(sel);
+  const svc=allSvcs.find(s=>s.name===B.svc);
+  if(svc&&svc.consult)b.append(el('div','demo-note',svc.consult));
+  b.append(el('div','step','2 · Pick a day'));b.lastChild.style.marginTop='18px';
+  const days=el('div','days');
+  nextDays(21).forEach(d=>{const open=S.hours[d.getDay()]&&slotsFor(d).length;const x=el('button','day',`<small>${DAYS[d.getDay()]}</small><b>${d.getDate()}</b><small>${d.toLocaleString('en-GB',{month:'short'})}</small>`);
+    if(!open)x.disabled=true;if(B.date&&+B.date===+d)x.setAttribute('aria-pressed','true');x.onclick=()=>{B.date=d;B.time=null;renderBook()};days.append(x)});
+  b.append(days);
+  if(!B.date||!slotsFor(B.date).length){const f=nextDays(21).find(d=>slotsFor(d).length);if(f&&!B.date){B.date=f;return renderBook()}}
+  if(B.date){
+    b.append(el('div','step',`3 · Choose a time · ${B.date.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}`));
+    const sl=el('div','slots');slotsFor(B.date).forEach(s=>{const x=el('button','slot',fmtT(s.m));if(s.taken)x.disabled=true;if(B.time===s.m)x.setAttribute('aria-pressed','true');x.onclick=()=>{B.time=s.m;renderBook();setTimeout(()=>$('#bName')?.scrollIntoView({behavior:'smooth',block:'center'}),50)};sl.append(x)});b.append(sl);
+  }
+  if(B.svc&&B.date&&B.time!=null){
+    b.append(el('div','step','4 · Your details'));
+    const f=el('div','fields','<input id="bName" placeholder="Your name" autocomplete="name"><input id="bPhone" placeholder="Mobile number (for your reminder)" inputmode="tel" autocomplete="tel">');b.append(f);
+    b.append(el('div','summary',`<b>${B.svc}</b>${svc?' · '+svc.price:''}<br>${B.date.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})} at ${fmtT(B.time)}`));
+    const go=el('button','btn btn-primary','Confirm booking');go.style.width='100%';go.onclick=confirmBook;b.append(go);
+  }
+  b.append(el('div','demo-note','Demo calendar: availability is illustrative and nothing is sent. In the live version, times sync with the salon diary and the salon is notified instantly.'));
+}
+function confirmBook(){
+  const n=$('#bName').value.trim();if(!n){$('#bName').focus();return}
+  const svc=allSvcs.find(s=>s.name===B.svc)||{};const wk=svc.rebook||S.defaultRebook;
+  const nx=new Date(B.date);nx.setDate(nx.getDate()+wk*7);
+  $('#bookBody').innerHTML=`<div class="done"><div class="tick">✓</div><h3 style="font-family:var(--head);font-weight:500;font-size:26px">You're booked in, ${n.split(' ')[0]}</h3>
+  <p><b>${B.svc}</b><br>${B.date.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})} at ${fmtT(B.time)}<br>${S.name}, ${S.address}</p>
+  <p>📱 Text reminder the day before.<br>🔁 We'll suggest your next visit around <b>${nx.toLocaleDateString('en-GB',{day:'numeric',month:'long'})}</b> (${wk} weeks).</p></div>
+  <div class="demo-note">Demo only. No booking was made and nothing was sent.</div>`;
+  B.time=null;
+}
+
+// AI receptionist (scripted demo, answers only from the salon's own published info)
+const log=$('#log');
+function say(t,who='bot'){const m=el('div','msg '+who);m.textContent=t;log.append(m);log.parentElement.scrollTop=1e6}
+function quick(list){const q=$('#quick');q.innerHTML='';list.forEach(t=>{const b=el('button','',t);b.type='button';b.onclick=()=>ask(t);q.append(b)})}
+function chatStart(){say(`Hi, you're through to ${S.name}'s receptionist. I can help with prices, opening times, finding us, or booking you in.`);quick(['Prices','Are you open today?','Where are you?','Book an appointment'])}
+function hoursText(){return [1,2,3,4,5,6,0].map(d=>{const h=S.hours[d];return `${DAYS[d]}: ${h?fmtT(toM(h[0]))+'–'+fmtT(toM(h[1])):'closed'}`}).join('\n')}
+function answer(q){
+  const s=q.toLowerCase();
+  if(/book|appointment|availab|slot|free/.test(s)){setTimeout(()=>openBook(),700);return 'Of course. Opening the live calendar now, where you can pick a service, day and time.'}
+  const hit=allSvcs.filter(i=>i.keys&&i.keys.some(k=>s.includes(k)));
+  if(hit.length)return hit.slice(0,4).map(i=>`${i.name}: ${i.price}`).join('\n')+(hit.some(h=>h.consult)?'\n\n'+hit.find(h=>h.consult).consult:'')+'\n\nWould you like me to book that in?';
+  if(/price|cost|how much|menu|list/.test(s))return 'Some popular prices:\n'+S.popular.map(n=>{const i=allSvcs.find(x=>x.name===n);return `${i.name}: ${i.price}`}).join('\n')+'\n\nThe full list is in the Services section. Want a quote for something specific?';
+  if(/today|now|open|hour|time|close|when/.test(s)){const h=S.hours[today];return (h?`Today we're open ${fmtT(toM(h[0]))}–${fmtT(toM(h[1]))}.`:`We're closed today.`)+'\n\n'+hoursText()}
+  if(/where|address|find|park|location|direction/.test(s))return `${S.address}.\n${S.directions}`;
+  if(/phone|call|number|ring|speak|human|person/.test(s))return `You can call the team on ${S.phone}. When they're busy with clients, I'll take a message and they'll call you back.`;
+  for(const f of S.faq)if(f.k.some(k=>s.includes(k)))return f.a;
+  return `I'm not certain about that one, so I'll pass it to the team and they'll get back to you. Or call ${S.phone}. Can I help with prices, times or a booking meanwhile?`;
+}
+function ask(t){if(!t.trim())return;say(t,'me');const typing=el('div','msg bot','…');log.append(typing);setTimeout(()=>{typing.remove();say(answer(t))},550)}
+$('#chatForm').onsubmit=e=>{e.preventDefault();ask($('#chatIn').value);$('#chatIn').value=''};
+</script>
+</body>
+</html>
