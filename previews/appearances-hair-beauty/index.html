@@ -1,272 +1,1160 @@
 <!doctype html>
 <!--
-  epics/ep_006_website_rebuilds/redesigns/appearances-hair-beauty/index.html — Private 75% pilot-ready preview for Appearances Hair & Beauty
+  epics/ep_006_website_rebuilds/redesigns/appearances-hair-beauty/index.html
+  Private Preview for Appearances Hair and Beauty Ltd (Oldbury, B68 8DB)
+  Template / Design: Editorial Split-Atelier (Appearances v2.0 — bespoke dark-plum & champagne beauty editorial)
 
   VERSION HISTORY
-  v1.0.0 · 2026-12-16 · Initial pilot-ready preview built from shared Gemini template: verified public facts, labelled rights-cleared illustrative imagery, interactive booking request, opt-in repeat reminder, and demo enquiry form (sends nothing).
+  v1.0.0 · 2026-12-16 · Initial pilot-ready preview built from shared Gemini template.
+  v2.0.0 · 2026-12-16 · Complete bespoke visual redesign (Editorial Split-Atelier) & parity overhaul per eddot/Claude review:
+                        - Retains official Versum online booking & prices route (https://appearanceshairandbeauty.versum.com/) — no duplicate booking calendar.
+                        - Retains 5% Loyalty Program Scheme & Tue/Wed 15% OAP / 10% Student savings.
+                        - Separates Kully from Klear Skin (independent Laser Hair Removal & Hydra Facials) with direct phone route (07930 578775).
+                        - Adds exact street address (682 Wolverhampton Rd, Oldbury, B68 8DB), verified Mon-Sun opening hours, Google Maps directions, official gallery/testimonials/policy links, and collapsible official service page references.
+                        - Replaces generic booking pitch with evidenced add-on: Post-Colour & Treatment Maintenance Reminder (preview-only, no SMS sent) + Consultation/Callback Enquiry Form (preview mode default; isolated ?test=1 route only) + Scripted Receptionist (DEMO MODE, empty-send feedback, honest handoff).
+                        - Every visible control produces a clear on-page reaction; sticky-header safe scroll-margin-top on all anchors.
 -->
 <html lang="en-GB">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Appearances Hair &amp; Beauty — Oldbury (Private Preview)</title>
+  <title>Appearances Hair &amp; Beauty — Oldbury (Private Preview v2.0)</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#f6f1e9; --surf:#ede5d8; --card:#fcf9f4; --dark:#1c1714; --dark2:#27201c; --ink:#1c1714; --muted:#5c524b; --acc:#9c563a; --bdr:rgba(28,23,20,.12); }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif; overflow-x:hidden; }
-    img { display:block; max-width:100%; height:auto; }
-    a { color:inherit; text-decoration:none; }
-    h1,h2,h3 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:500; margin:0; line-height:1.08; }
-    p { margin:0; }
-    .tabular { font-variant-numeric:tabular-nums; }
-    .wrap { width:min(100% - 2rem, 1220px); margin-inline:auto; }
-    .ribbon { background:var(--dark); color:#f6f1e9; font-size:.78rem; text-align:center; padding:.55rem 1rem; }
-    .ribbon strong { color:#e2a489; }
-    header { position:sticky; top:0; z-index:30; background:rgba(246,241,233,.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--bdr); }
-    .head-in { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:70px; }
-    .brand { font-family:'Cormorant Garamond',serif; font-size:1.7rem; font-weight:600; }
-    .nav { display:flex; gap:1.35rem; list-style:none; margin:0; padding:0; font-size:.86rem; color:var(--muted); }
-    .nav a:hover { color:var(--acc); }
-    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.65rem 1.3rem; border-radius:8px; font-weight:600; font-size:.86rem; border:0; cursor:pointer; }
-    .btn--accent { background:var(--acc); color:#fff; }
-    .btn--dark { background:var(--dark); color:#f6f1e9; }
-    .btn--out { border:1px solid rgba(28,23,20,.24); background:transparent; color:var(--ink); }
-    .eyebrow { display:inline-block; font-size:.72rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--acc); margin-bottom:.5rem; }
-    .hero { padding:2.75rem 0 3.5rem; }
-    .hero-g { display:grid; grid-template-columns:1.05fr .95fr; gap:2.5rem; align-items:center; }
-    .hero h1 { font-size:clamp(2.4rem,4.6vw,4.1rem); }
-    .hero h1 em { font-style:italic; color:var(--acc); }
-    .lead { color:var(--muted); margin:1rem 0 1.5rem; max-width:52ch; }
-    .cta-row { display:flex; flex-wrap:wrap; gap:.75rem; }
-    .hero-card { position:relative; border-radius:16px; overflow:hidden; background:var(--card); border:1px solid var(--bdr); box-shadow:0 20px 48px rgba(42,28,18,.12); }
-    .hero-card img { width:100%; aspect-ratio:4/3.6; object-fit:cover; }
-    .illus { position:absolute; top:.75rem; left:.75rem; background:rgba(28,23,20,.82); color:#f6f1e9; font-size:.66rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; padding:.28rem .6rem; border-radius:4px; }
-    .hero-cap { padding:.95rem 1.2rem; font-size:.82rem; color:var(--muted); display:flex; justify-content:space-between; gap:.75rem; flex-wrap:wrap; }
-    .sec { padding:3.5rem 0; }
-    .sec--alt { background:var(--surf); border-top:1px solid var(--bdr); border-bottom:1px solid var(--bdr); }
-    .sec h2 { font-size:clamp(1.9rem,3.4vw,2.75rem); margin-bottom:.6rem; }
-    .sec-sub { color:var(--muted); max-width:58ch; margin-bottom:2rem; }
-    .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.15rem; }
-    .card { background:var(--card); border:1px solid var(--bdr); border-radius:12px; padding:1.25rem 1.4rem; }
-    .card__top { display:flex; justify-content:space-between; align-items:baseline; gap:.75rem; margin-bottom:.4rem; }
-    .card h3 { font-size:1.4rem; }
-    .tag { font-size:.72rem; font-weight:600; color:var(--acc); text-transform:uppercase; letter-spacing:.08em; }
-    .card p { font-size:.9rem; color:var(--muted); }
-    .gal { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
-    .gal-tile { position:relative; margin:0; border-radius:12px; overflow:hidden; background:var(--card); border:1px solid var(--bdr); }
-    .gal-tile img { width:100%; aspect-ratio:3/3.4; object-fit:cover; }
-    .gal-tile figcaption { padding:.7rem .85rem; font-size:.82rem; font-weight:600; display:flex; justify-content:space-between; gap:.5rem; }
-    .gal-tile figcaption span { font-weight:400; color:var(--muted); font-size:.72rem; }
-    .demo-panel { background:var(--card); border:1px solid rgba(28,23,20,.2); border-radius:16px; padding:1.75rem; display:grid; grid-template-columns:1fr 1fr; gap:1.75rem; }
-    .field { margin-bottom:.85rem; }
-    .field label { display:block; font-size:.78rem; font-weight:600; color:var(--muted); margin-bottom:.3rem; }
-    .field input, .field select, .field textarea { width:100%; min-height:42px; padding:.55rem .8rem; border:1px solid rgba(28,23,20,.22); border-radius:8px; background:#fff; font:inherit; font-size:.9rem; }
-    .optin { display:flex; gap:.6rem; align-items:flex-start; background:var(--surf); padding:.8rem; border-radius:8px; font-size:.84rem; margin-bottom:1rem; }
-    .preview-dark { background:var(--dark); color:#f6f1e9; border-radius:12px; padding:1.4rem; display:flex; flex-direction:column; gap:.85rem; }
-    .preview-msg { background:var(--dark2); border:1px solid rgba(246,241,233,.14); border-radius:8px; padding:1rem; font-size:.88rem; }
-    .status-pill { font-size:.8rem; color:#f3c4ae; background:rgba(156,86,58,.24); padding:.55rem .8rem; border-radius:6px; }
-    .visit { background:var(--dark); color:#f6f1e9; border-radius:16px; padding:2rem; display:grid; grid-template-columns:1.05fr .95fr; gap:2rem; }
-    .visit dl { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.25rem 0; }
-    .visit dt { font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:#c9bfb5; }
-    .visit dd { margin:.2rem 0 0; font-size:.92rem; }
-    .visit a { text-decoration:underline; }
-    .soc-grid { display:grid; grid-template-columns:1fr 1fr; gap:.7rem; margin-top:.85rem; }
-    .soc { background:var(--dark2); border:1px solid rgba(246,241,233,.14); border-radius:8px; padding:.75rem .9rem; display:flex; justify-content:space-between; font-size:.84rem; text-decoration:none !important; }
-    .policy-note { margin-top:1rem; font-size:.82rem; color:var(--muted); font-style:italic; }
-    footer { padding:2rem 0 4.5rem; font-size:.82rem; color:var(--muted); border-top:1px solid var(--bdr); }
-    .mob-bar { display:none; }
-    @media (max-width:920px) { .hero-g,.grid-2,.demo-panel,.visit { grid-template-columns:1fr; } .gal { grid-template-columns:repeat(2,1fr); } }
-    @media (max-width:680px) { .nav, header .btn { display:none; } .gal { grid-template-columns:1fr; } .visit dl,.soc-grid { grid-template-columns:1fr; } .mob-bar { position:fixed; left:0; right:0; bottom:0; z-index:40; display:grid; grid-template-columns:1.2fr 1fr; gap:.5rem; padding:.55rem .8rem; background:rgba(246,241,233,.97); border-top:1px solid var(--bdr); } }
+    :root {
+      --plum: #1b1419;
+      --plum-soft: #271d24;
+      --plum-card: #30242c;
+      --alabaster: #faf6f2;
+      --blush: #f1e7e1;
+      --paper: #ffffff;
+      --ink: #1e171b;
+      --muted: #5c5157;
+      --rose: #b86c57;
+      --rose-dark: #944f3d;
+      --champagne: #e8c3b2;
+      --sage: #2e594d;
+      --sage-bg: #e8f2ee;
+      --bdr: rgba(27, 20, 25, 0.12);
+      --bdr-dark: rgba(250, 246, 242, 0.16);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--alabaster);
+      color: var(--ink);
+      font: 16px/1.6 'DM Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; margin: 0; line-height: 1.12; }
+    p { margin: 0; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .wrap { width: min(100% - 2rem, 1200px); margin-inline: auto; }
+
+    /* Sticky-header safe anchor offset */
+    section[id], article[id], div[id="payments"], div[id="klear-skin"] {
+      scroll-margin-top: 96px;
+    }
+    :target {
+      outline: 2px solid var(--rose);
+      outline-offset: 4px;
+    }
+
+    /* Preview disclosure bar */
+    .preview-bar {
+      background: #120d11;
+      color: #f4ebe6;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      padding: 0.55rem 1rem;
+      text-align: center;
+      border-bottom: 1px solid var(--bdr-dark);
+    }
+    .preview-bar strong { color: var(--champagne); }
+
+    /* Sticky navigation header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 246, 242, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--bdr);
+    }
+    .head-in {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      min-height: 72px;
+      padding: 0.45rem 0;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.08rem;
+      min-width: 0;
+    }
+    .brand__name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--plum);
+      line-height: 1.05;
+    }
+    .brand__sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--rose-dark);
+      font-weight: 600;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav a:hover, .nav a:focus-visible { color: var(--rose-dark); text-decoration: underline; }
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.6rem 1.15rem;
+      border-radius: 999px;
+      font: 600 0.86rem/1.2 'DM Sans', system-ui, sans-serif;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      text-align: center;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn--rose { background: var(--rose); color: #fff; }
+    .btn--rose:hover { background: var(--rose-dark); }
+    .btn--plum { background: var(--plum); color: var(--alabaster); }
+    .btn--plum:hover { background: #31242d; }
+    .btn--outline-dark { border-color: rgba(27, 20, 25, 0.28); color: var(--ink); background: transparent; }
+    .btn--outline-dark:hover { background: rgba(27, 20, 25, 0.06); }
+    .btn--outline-light { border-color: rgba(250, 246, 242, 0.35); color: #fff; background: rgba(255, 255, 255, 0.06); }
+    .btn--outline-light:hover { background: rgba(255, 255, 255, 0.14); }
+    .btn--sage { background: var(--sage); color: #fff; }
+    .btn--sage:hover { background: #23463c; }
+
+    /* Split Editorial Hero (Dark Plum Left + Framed Visual Right) */
+    .hero {
+      background: var(--plum);
+      color: var(--alabaster);
+      border-bottom: 1px solid var(--bdr-dark);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 2.5rem;
+      align-items: center;
+      padding: 3rem 0 3.25rem;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 0.7rem;
+    }
+    .eyebrow--dark { color: var(--rose-dark); }
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.3vw, 3.65rem);
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--champagne);
+    }
+    .hero-lead {
+      color: #ddd2d8;
+      font-size: 1rem;
+      max-width: 54ch;
+      margin-bottom: 1.5rem;
+    }
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.35rem;
+    }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--bdr-dark);
+    }
+    .pill-info {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #efe5e0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--champagne);
+      background: rgba(184, 108, 87, 0.22);
+      border: 1px solid rgba(232, 195, 178, 0.4);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+    }
+    .pill-link:hover { background: rgba(184, 108, 87, 0.36); }
+
+    .hero-frame {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--plum-soft);
+      border: 1px solid var(--bdr-dark);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.34);
+    }
+    .hero-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 4.2;
+      object-fit: cover;
+    }
+    .illus-tag {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background: rgba(18, 13, 17, 0.86);
+      color: #fff;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .hero-cap {
+      padding: 0.9rem 1.15rem;
+      font-size: 0.8rem;
+      color: #d7cbd1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      background: var(--plum-soft);
+    }
+    .hero-cap a { color: var(--champagne); text-decoration: underline; font-weight: 600; }
+
+    /* Retained Benefits Band */
+    .benefits-band {
+      background: var(--blush);
+      border-bottom: 1px solid var(--bdr);
+      padding: 1.25rem 0;
+    }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .benefit-item {
+      background: var(--paper);
+      border: 1px solid var(--bdr);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+    }
+    .benefit-item strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--plum);
+      margin-bottom: 0.25rem;
+    }
+    .benefit-item p { font-size: 0.84rem; color: var(--muted); }
+
+    /* Sections */
+    .sec { padding: 3.5rem 0; }
+    .sec--tinted { background: var(--blush); border-top: 1px solid var(--bdr); border-bottom: 1px solid var(--bdr); }
+    .sec-head { margin-bottom: 1.75rem; max-width: 68ch; }
+    .sec h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); color: var(--plum); margin-bottom: 0.55rem; }
+    .sec-sub { color: var(--muted); font-size: 0.96rem; }
+
+    /* Interactive Service Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.5rem;
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: 0.6rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid rgba(27, 20, 25, 0.22);
+      background: var(--paper);
+      color: var(--ink);
+      font: 600 0.86rem/1.2 'DM Sans', sans-serif;
+      cursor: pointer;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--plum);
+      color: #fff;
+      border-color: var(--plum);
+    }
+    .tab-panel[hidden] { display: none; }
+
+    .svc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .svc-card {
+      background: var(--paper);
+      border: 1px solid var(--bdr);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+    .svc-card h3 { font-size: 1.28rem; color: var(--plum); margin-bottom: 0.35rem; }
+    .svc-card p { font-size: 0.88rem; color: var(--muted); }
+    .svc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--bdr);
+      font-size: 0.8rem;
+    }
+    .svc-meta a { color: var(--rose-dark); font-weight: 600; text-decoration: underline; }
+    .cycle-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--sage);
+      background: var(--sage-bg);
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    /* Separate Independent Treatment Box — Kully from Klear Skin */
+    .klear-box {
+      background: #172723;
+      color: #eef5f2;
+      border-radius: 16px;
+      padding: 1.75rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.75rem;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .klear-box h3 { color: #fff; font-size: 1.7rem; margin-bottom: 0.55rem; }
+    .klear-box p { color: #cfe0da; font-size: 0.93rem; margin-bottom: 0.75rem; }
+    .klear-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+    .klear-card strong { display: block; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: #a7d7c5; margin-bottom: 0.35rem; }
+
+    /* Official Service Pages Collapsible */
+    details.ref-details {
+      margin-top: 1.5rem;
+      background: var(--paper);
+      border: 1px solid var(--bdr);
+      border-radius: 12px;
+      padding: 0.9rem 1.15rem;
+    }
+    details.ref-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--plum);
+    }
+    .ref-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1rem;
+      margin-top: 0.85rem;
+      font-size: 0.84rem;
+    }
+    .ref-links a { color: var(--rose-dark); text-decoration: underline; }
+
+    /* Add-on Post-Colour Maintenance Panel */
+    .addon-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--bdr);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+    .panel--dark {
+      background: var(--plum);
+      color: var(--alabaster);
+      border-color: var(--bdr-dark);
+    }
+    .field { margin-bottom: 0.9rem; }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: var(--muted);
+    }
+    .panel--dark .field label { color: #d8ccd2; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.6rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid rgba(27, 20, 25, 0.24);
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.92rem;
+    }
+    .panel--dark .field select {
+      background: var(--plum-card);
+      color: #fff;
+      border-color: rgba(250, 246, 242, 0.24);
+    }
+    .optin-row {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      background: var(--plum-card);
+      border: 1px solid var(--bdr-dark);
+      border-radius: 10px;
+      padding: 0.85rem;
+      font-size: 0.85rem;
+      margin-bottom: 0.95rem;
+      cursor: pointer;
+    }
+    .optin-row input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--rose); flex-shrink: 0; }
+    .msg-preview {
+      background: var(--plum-soft);
+      border: 1px solid var(--bdr-dark);
+      border-radius: 10px;
+      padding: 0.95rem;
+      font-size: 0.88rem;
+      color: #f4ebe6;
+      margin-bottom: 0.75rem;
+    }
+    .notice-pill {
+      font-size: 0.8rem;
+      color: var(--champagne);
+      background: rgba(184, 108, 87, 0.2);
+      border: 1px solid rgba(232, 195, 178, 0.35);
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+    }
+    .form-status {
+      margin-top: 0.75rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      min-height: 1.4em;
+    }
+    .form-status--ok {
+      background: var(--sage-bg);
+      color: var(--sage);
+      border: 1px solid rgba(46, 89, 77, 0.25);
+      padding: 0.7rem 0.85rem;
+      border-radius: 8px;
+    }
+    .form-status--err {
+      color: #9e2a2b;
+    }
+
+    /* Illustrative Gallery */
+    .gal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .gal-item {
+      position: relative;
+      margin: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid var(--bdr);
+    }
+    .gal-item img {
+      width: 100%;
+      aspect-ratio: 3 / 3.4;
+      object-fit: cover;
+    }
+    .gal-item figcaption {
+      padding: 0.7rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .gal-item figcaption span { font-weight: 400; color: var(--muted); font-size: 0.74rem; }
+
+    /* Visit & Hours */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.5rem;
+    }
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+    }
+    .hours-table td {
+      padding: 0.48rem 0;
+      border-bottom: 1px solid var(--bdr);
+    }
+    .hours-table td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+    .links-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+    .ext-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.6rem 0.85rem;
+      border-radius: 10px;
+      background: var(--alabaster);
+      border: 1px solid var(--bdr);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--plum);
+    }
+    .ext-link:hover { border-color: var(--rose); color: var(--rose-dark); }
+
+    /* Payments info box */
+    .payments-box {
+      margin-top: 1.25rem;
+      background: var(--paper);
+      border: 1px solid var(--bdr);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+    }
+    .payments-box h3 { font-size: 1.25rem; color: var(--plum); margin-bottom: 0.35rem; }
+    .payments-box p { font-size: 0.88rem; color: var(--muted); }
+
+    footer {
+      background: var(--plum);
+      color: #d6c9d0;
+      padding: 2rem 0 5.5rem;
+      font-size: 0.82rem;
+    }
+    .foot-in {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .foot-links a { text-decoration: underline; color: var(--champagne); }
+
+    /* Scripted Receptionist (DEMO MODE) */
+    #chatbtn {
+      position: fixed;
+      right: 16px;
+      bottom: 72px;
+      z-index: 60;
+      background: var(--plum);
+      color: #fff;
+      border: 2px solid var(--champagne);
+      border-radius: 999px;
+      padding: 0.65rem 1.1rem;
+      min-height: 44px;
+      font: 600 0.86rem/1 'DM Sans', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(27, 20, 25, 0.32);
+    }
+    #chatbox {
+      position: fixed;
+      right: 16px;
+      bottom: 126px;
+      z-index: 65;
+      width: min(350px, calc(100vw - 24px));
+      background: #fff;
+      border: 1px solid rgba(27, 20, 25, 0.22);
+      border-radius: 16px;
+      box-shadow: 0 20px 48px rgba(27, 20, 25, 0.28);
+      overflow: hidden;
+      display: none;
+    }
+    #chatbox.open { display: block; }
+    .chat-head {
+      background: var(--plum);
+      color: #fff;
+      padding: 0.8rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .chat-head strong { font-size: 0.88rem; display: block; }
+    .chat-head small { font-size: 0.72rem; color: var(--champagne); }
+    .chat-close {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      border-radius: 6px;
+      min-width: 32px;
+      min-height: 32px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .chat-log {
+      max-height: 230px;
+      overflow-y: auto;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      background: var(--alabaster);
+      font-size: 0.85rem;
+    }
+    .chat-msg {
+      padding: 0.6rem 0.8rem;
+      border-radius: 10px;
+      max-width: 92%;
+    }
+    .chat-msg--bot { background: #fff; border: 1px solid var(--bdr); align-self: flex-start; }
+    .chat-msg--user { background: var(--plum); color: #fff; align-self: flex-end; }
+    .chat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      padding: 0.55rem 0.85rem;
+      background: #fff;
+      border-top: 1px solid var(--bdr);
+    }
+    .chip-btn {
+      font: 600 0.74rem/1.2 'DM Sans', sans-serif;
+      padding: 0.35rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(27, 20, 25, 0.22);
+      background: var(--alabaster);
+      color: var(--plum);
+      cursor: pointer;
+    }
+    #chat-feedback {
+      font-size: 0.78rem;
+      color: #9e2a2b;
+      padding: 0 0.85rem 0.35rem;
+      background: #fff;
+      min-height: 0;
+    }
+    .chat-form {
+      display: flex;
+      gap: 0.4rem;
+      padding: 0.6rem 0.75rem;
+      background: #fff;
+      border-top: 1px solid var(--bdr);
+    }
+    .chat-form input {
+      flex: 1;
+      min-width: 0;
+      min-height: 40px;
+      padding: 0.45rem 0.7rem;
+      border: 1px solid rgba(27, 20, 25, 0.24);
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.86rem;
+    }
+    .chat-form button {
+      min-height: 40px;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 0;
+      background: var(--rose);
+      color: #fff;
+      font: 600 0.84rem/1 'DM Sans', sans-serif;
+      cursor: pointer;
+    }
+
+    /* Mobile bottom action bar */
+    .mob-bar { display: none; }
+
+    @media (max-width: 980px) {
+      .hero-grid, .klear-box, .addon-grid, .visit-grid { grid-template-columns: 1fr; }
+      .benefits-grid, .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav { display: none; }
+    }
+    @media (max-width: 640px) {
+      .head-actions .btn--outline-dark { display: none; }
+      .benefits-grid, .svc-grid, .gal-grid, .links-grid { grid-template-columns: 1fr; }
+      .hero-grid { padding: 2rem 0 2.25rem; gap: 1.5rem; }
+      .mob-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+        padding: 0.5rem 0.75rem;
+        background: rgba(250, 246, 242, 0.98);
+        border-top: 1px solid var(--bdr);
+      }
+      .mob-bar .btn { width: 100%; font-size: 0.82rem; padding: 0.55rem 0.6rem; }
+      #chatbtn { bottom: 68px; right: 12px; }
+      #chatbox { bottom: 120px; right: 12px; }
+    }
   </style>
 </head>
 <body id="top">
-  <div class="ribbon"><strong>PRIVATE PREVIEW (75% PILOT-READY DEMO)</strong> — All photos are rights-cleared illustrative visuals · Booking, reminder &amp; enquiry demos send nothing.</div>
+  <div class="preview-bar">
+    <strong>PRIVATE PREVIEW v2.0 (ADD-ON CONCEPT)</strong> — Preserves official Versum booking, 5% loyalty &amp; Kully's separate Klear Skin line · Illustrative photos labelled · Reminder &amp; receptionist are preview-only (no texts sent; no prospect contacted).
+  </div>
 
   <header>
     <div class="wrap head-in">
-      <a class="brand" href="#top">Appearances Hair &amp; Beauty</a>
+      <a class="brand" href="#top">
+        <span class="brand__name">Appearances Hair &amp; Beauty</span>
+        <span class="brand__sub">Oldbury · B68 8DB · 25+ Years</span>
+      </a>
       <ul class="nav">
         <li><a href="#services">Services</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#booking-demo">Booking &amp; Repeat Demo</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#klear-skin">Klear Skin</a></li>
+        <li><a href="#followup-addon">Loyalty &amp; Follow-Up</a></li>
+        <li><a href="#visit">Hours &amp; Visit</a></li>
       </ul>
-      <a class="btn btn--accent tabular" href="tel:+441215444715">Call 0121 544 4715</a>
+      <div class="head-actions">
+        <a class="btn btn--outline-dark tabular" href="tel:+441215444715">Call 0121 544 4715</a>
+        <a class="btn btn--rose" href="https://appearanceshairandbeauty.versum.com/" target="_blank" rel="noopener">Book via Versum ↗</a>
+      </div>
     </div>
   </header>
 
   <main>
+    <!-- Asymmetric Split Hero -->
     <section class="hero">
-      <div class="wrap hero-g">
+      <div class="wrap hero-grid">
         <div>
-          <span class="eyebrow">Oldbury · Independent Hair &amp; Beauty</span>
-          <h1>Appearances Hair &amp; Beauty, <em>effortless repeat care.</em></h1>
-          <p class="lead">Private mobile-friendly concept for Appearances Hair &amp; Beauty (Oldbury). Keeps your direct phone consultation workflow while adding simple mobile booking requests and opt-in return reminders — zero invented prices or live slots.</p>
-          <div class="cta-row">
-            <a class="btn btn--accent tabular" href="tel:+441215444715">Call 0121 544 4715</a>
-            <a class="btn btn--out" href="#booking-demo">Try booking &amp; rebook demo ↓</a>
+          <span class="eyebrow">682 Wolverhampton Road · Oldbury · Independent Unisex Salon</span>
+          <h1>Oldbury's trusted hair &amp; beauty team, <em>built for effortless return visits.</em></h1>
+          <p class="hero-lead">
+            With 25+ years of experience, Donna, Toni, Roman, Sam, Izzy, Tora-Jai and Kully deliver hair, beauty, nails, waxing, and specialist skin treatments under one roof. Book hair &amp; beauty directly through your existing <strong>Versum</strong> platform, or call Kully directly for Laser &amp; Hydra Facials.
+          </p>
+          <div class="cta-group">
+            <a class="btn btn--rose" href="https://appearanceshairandbeauty.versum.com/" target="_blank" rel="noopener">Book Online &amp; Prices (Versum) ↗</a>
+            <a class="btn btn--outline-light tabular" href="tel:+441215444715">Call Salon 0121 544 4715</a>
+            <a class="btn btn--outline-light" href="#klear-skin">Laser &amp; Hydra Facials ↓</a>
           </div>
-          
+          <div class="trust-strip">
+            <span class="pill-info">5% Loyalty Scheme (in-salon)</span>
+            <span class="pill-info">Tue &amp; Wed: 15% OAP / 10% Student</span>
+            <a class="pill-link" href="#payments">Cards, contactless &amp; cash ↘</a>
+          </div>
         </div>
-        <figure class="hero-card">
-          <span class="illus">Illustrative photo</span>
-          <img src="assets/hero.jpg" alt="Illustrative modern hair salon styling photograph for Appearances Hair &amp; Beauty" />
+
+        <figure class="hero-frame">
+          <span class="illus-tag">Illustrative photo</span>
+          <img src="assets/hero.jpg" alt="Illustrative hair salon styling photograph for Appearances Hair and Beauty preview" />
           <figcaption class="hero-cap">
-            <span>Illustrative visual — not actual Appearances Hair &amp; Beauty premises or clients</span>
-            <a href="https://www.appearanceshairandbeauty.co.uk/" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--acc);">Current site ↗</a>
+            <span>Illustrative visual — not actual premises or clients</span>
+            <a href="https://www.appearanceshairandbeauty.co.uk/" target="_blank" rel="noopener">Current Official Site ↗</a>
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="sec sec--alt" id="services">
-      <div class="wrap">
-        <span class="eyebrow">Core Repeat Services</span>
-        <h2>Designed around your real return visits.</h2>
-        <p class="sec-sub">No prices are invented in this preview; exact pricing is confirmed directly by Appearances Hair &amp; Beauty on consultation.</p>
-        <div class="grid-2">
-          <article class="card">
-            <div class="card__top"><h3>Cut &amp; Blow Dry</h3><span class="tag">~4-6 weeks</span></div>
-            <p>Consultation-led precision cutting and tailored finish.</p>
-          </article>
-          <article class="card">
-            <div class="card__top"><h3>Colour Refresh / Roots</h3><span class="tag">~6 weeks</span></div>
-            <p>Bespoke colour maintenance (consultation &amp; patch test where required).</p>
-          </article>
-          <article class="card">
-            <div class="card__top"><h3>Highlights / Balayage</h3><span class="tag">~8-10 weeks</span></div>
-            <p>Dimensional colour with toner &amp; gloss maintenance.</p>
-          </article>
-          <article class="card">
-            <div class="card__top"><h3>Conditioning Treatment</h3><span class="tag">~4-6 weeks</span></div>
-            <p>Restorative in-salon hair care add-on.</p>
-          </article>
+    <!-- Preserved Salon Benefits (Retained, Never Replaced) -->
+    <div class="benefits-band" aria-label="Preserved salon benefits">
+      <div class="wrap benefits-grid">
+        <div class="benefit-item">
+          <strong>Existing Versum Booking Retained</strong>
+          <p>All live hair &amp; beauty appointment slots and exact published prices remain on <a href="https://appearanceshairandbeauty.versum.com/" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--rose-dark);font-weight:600;">appearanceshairandbeauty.versum.com ↗</a>.</p>
+        </div>
+        <div class="benefit-item">
+          <strong>5% Loyalty + Midweek Savings Preserved</strong>
+          <p>Existing 5% back Loyalty Program Scheme (enquire in-salon) plus Tuesday &amp; Wednesday 15% OAP and 10% student savings.</p>
+        </div>
+        <div class="benefit-item">
+          <strong>Separate Klear Skin Route Preserved</strong>
+          <p>Laser Hair Removal &amp; Hydra Facials are booked directly with independent specialist Kully on <a class="tabular" href="tel:+447930578775" style="text-decoration:underline;color:var(--sage);font-weight:600;">07930 578775</a>.</p>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section class="sec" id="gallery">
+    <!-- Real Service Directory with Interactive Tabs -->
+    <section class="sec" id="services">
       <div class="wrap">
-        <span class="eyebrow">Illustrative Lookbook</span>
-        <h2>Representative visual direction.</h2>
-        <p class="sec-sub">Rights-cleared illustrative photography — replaced with authorised Appearances Hair &amp; Beauty photos if the owner chooses to go live.</p>
-        <div class="gal">
-          <figure class="gal-tile">
-            <span class="illus">Illustrative photo</span>
-            <img src="assets/gal-1.jpg" alt="Illustrative modern salon atmosphere photo" loading="lazy" />
-            <figcaption>Modern Salon Atmosphere <span>Illustrative</span></figcaption>
-          </figure>
-          <figure class="gal-tile">
-            <span class="illus">Illustrative photo</span>
-            <img src="assets/gal-2.jpg" alt="Illustrative bespoke colour &amp; gloss photo" loading="lazy" />
-            <figcaption>Bespoke Colour &amp; Gloss <span>Illustrative</span></figcaption>
-          </figure>
-          <figure class="gal-tile">
-            <span class="illus">Illustrative photo</span>
-            <img src="assets/gal-3.jpg" alt="Illustrative precision cutting photo" loading="lazy" />
-            <figcaption>Precision Cutting <span>Illustrative</span></figcaption>
-          </figure>
-          <figure class="gal-tile">
-            <span class="illus">Illustrative photo</span>
-            <img src="assets/gal-4.jpg" alt="Illustrative salon care &amp; finish photo" loading="lazy" />
-            <figcaption>Salon Care &amp; Finish <span>Illustrative</span></figcaption>
-          </figure>
+        <div class="sec-head">
+          <span class="eyebrow eyebrow--dark">Verified Salon Menu</span>
+          <h2>Hair, beauty &amp; specialist skin treatments under one roof.</h2>
+          <p class="sec-sub">Exact service categories from Appearances Hair &amp; Beauty's live site. No prices are invented here — view live pricing and book hair or beauty via Versum, or call Kully directly for Laser &amp; Hydra Facials.</p>
         </div>
-      </div>
-    </section>
 
-    <section class="sec sec--alt" id="booking-demo">
-      <div class="wrap">
-        <span class="eyebrow">Interactive Demo · Sends Nothing</span>
-        <h2>Mobile booking request + opt-in repeat reminder.</h2>
-        <p class="sec-sub">Proposed workflow: Add hair and beauty booking capture alongside calls; keep existing Facebook link. Repeat trigger: Trigger paid repeat visits across hair maintenance and beauty treatments with opt-in reminders.</p>
+        <div class="tabs" role="tablist" aria-label="Service categories">
+          <button type="button" class="tab-btn" role="tab" id="tab-hair" aria-selected="true" aria-controls="panel-hair">Hair Services (6)</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-beauty" aria-selected="false" aria-controls="panel-beauty">Beauty, Eyes &amp; Nails (3)</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-klear" aria-selected="false" aria-controls="panel-klear">Laser &amp; Hydra Facials (Kully)</button>
+        </div>
 
-        <div class="demo-panel">
-          <div>
-            <h3 style="font-size:1.55rem;margin-bottom:.85rem;">1. Appointment Request (Demo)</h3>
-            <form id="book-form" novalidate>
-              <div class="field">
-                <label for="b-svc">Service</label>
-                <select id="b-svc">
-                <option value="Cut &amp; Blow Dry">Cut &amp; Blow Dry</option>
-                <option value="Colour Refresh / Roots">Colour Refresh / Roots</option>
-                <option value="Highlights / Balayage">Highlights / Balayage</option>
-                <option value="Conditioning Treatment">Conditioning Treatment</option>
-                </select>
+        <div id="panel-hair" class="tab-panel" role="tabpanel" aria-labelledby="tab-hair">
+          <div class="svc-grid">
+            <article class="svc-card">
+              <div>
+                <h3>Cutting &amp; Styling</h3>
+                <p>Precision unisex cuts, blow dries, restyles, plus Children's &amp; Men's Cuts tailored to your hair type.</p>
               </div>
-              <div class="field">
-                <label for="b-day">Preferred day &amp; time window</label>
-                <select id="b-day">
-                  <option>Weekday morning (10am – 12pm)</option>
-                  <option>Weekday afternoon (12pm – 5pm)</option>
-                  <option>Saturday morning</option>
-                </select>
+              <div class="svc-meta">
+                <span class="cycle-tag">Typical repeat: 4–6 wks</span>
+                <a href="https://appearanceshairandbeauty.versum.com/" target="_blank" rel="noopener">Book via Versum ↗</a>
               </div>
-              <div class="field">
-                <label for="b-name">Your name (demo)</label>
-                <input id="b-name" type="text" placeholder="e.g. Alex" />
+            </article>
+            <article class="svc-card">
+              <div>
+                <h3>Hair Colouring</h3>
+                <p>Root touch-ups, full-head colour, and tonal refreshes with professional consultation.</p>
               </div>
-              <button type="submit" class="btn btn--accent">Preview booking request</button>
-              <p id="book-status" style="margin-top:.65rem;font-size:.84rem;color:var(--acc);min-height:1.25rem;" aria-live="polite"></p>
-            </form>
+              <div class="svc-meta">
+                <span class="cycle-tag">Typical repeat: 6 wks</span>
+                <a href="https://appearanceshairandbeauty.versum.com/" target="_blank" rel="noopener">Book via Versum ↗</a>
+              </div>
+            </article>
+            <article class="svc-card">
+              <div>
+                <h3>Balayage &amp; Highlights</h3>
+                <p>Dimensional lived-in balayage, foil highlights, and gloss maintenance.</p>
+              </div>
+              <div class="svc-meta">
+                <span class="cycle-tag">Typical repeat: 8–10 wks</span>
+                <a href="https://appearanceshairandbeauty.versum.com/" target="_blank" rel="noopener">Book via Versum ↗</a>
+              </div>
+            </article>
+            <article class="svc-card">
+              <div>
+                <h3>Conditioning, Olaplex &amp; Keratin</h3>
+                <p>Restorative in-salon conditioning, nano keratin treatments, and Olaplex aftercare essentials.</p>
+              </div>
+              <div class="svc-meta">
+                <span class="cycle-tag">Typical repeat: 4–6 wks</span>
+                <a href="https://appearanceshairandbeauty.versum.com/" target="_blank" rel="noopener">Book via Versum ↗</a>
+              </div>
+            </article>
+            <article class="svc-card">
+              <div>
+                <h3>Party Hair &amp; Updos</h3>
+                <p>Occasion styling, bridal/event hair, and lasting polished finishes.</p>
+              </div>
+              <div class="svc-meta">
+                <span class="cycle-tag">Occasion booking</span>
+                <a href="https://appearanceshairandbeauty.versum.com/" target="_blank" rel="noopener">Book via Versum ↗</a>
+              </div>
+            </article>
+            <article class="svc-card">
+              <div>
+                <h3>Children's &amp; Men's Cuts</h3>
+                <p>Friendly, affordable cuts for the whole family in our welcoming Oldbury salon.</p>
+              </div>
+              <div class="svc-meta">
+                <span class="cycle-tag">Typical repeat: 4–6 wks</span>
+                <a href="https://appearanceshairandbeauty.versum.com/" target="_blank" rel="noopener">Book via Versum ↗</a>
+              </div>
+            </article>
           </div>
+        </div>
 
-          <div class="preview-dark">
-            <span class="eyebrow" style="color:#e2a489;">2. Opt-In Repeat Reminder (Demo)</span>
+        <div id="panel-beauty" class="tab-panel" role="tabpanel" aria-labelledby="tab-beauty" hidden>
+          <div class="svc-grid">
+            <article class="svc-card">
+              <div>
+                <h3>Eyes, Brows &amp; Threading</h3>
+                <p>Expert eye treatments, brow shaping, and threading carried out in a relaxed beauty room.</p>
+              </div>
+              <div class="svc-meta">
+                <span class="cycle-tag">Typical repeat: 3–4 wks</span>
+                <a href="https://appearanceshairandbeauty.versum.com/" target="_blank" rel="noopener">Book via Versum ↗</a>
+              </div>
+            </article>
+            <article class="svc-card">
+              <div>
+                <h3>Nails — Manicures, Pedicures &amp; Gel</h3>
+                <p>Comprehensive nail menu including classic manicures, pedicures, and long-wear gel finishes.</p>
+              </div>
+              <div class="svc-meta">
+                <span class="cycle-tag">Typical repeat: 3–4 wks</span>
+                <a href="https://appearanceshairandbeauty.versum.com/" target="_blank" rel="noopener">Book via Versum ↗</a>
+              </div>
+            </article>
+            <article class="svc-card">
+              <div>
+                <h3>Waxing Services</h3>
+                <p>Gentle, thorough waxing treatments tailored for comfort and smooth results.</p>
+              </div>
+              <div class="svc-meta">
+                <span class="cycle-tag">Typical repeat: 4 wks</span>
+                <a href="https://appearanceshairandbeauty.versum.com/" target="_blank" rel="noopener">Book via Versum ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div id="panel-klear" class="tab-panel" role="tabpanel" aria-labelledby="tab-klear" hidden>
+          <div class="klear-box">
+            <div>
+              <span class="eyebrow" style="color:#a7d7c5;">Independent Specialist · Direct Booking Only</span>
+              <h3>Laser Hair Removal &amp; Hydra Facials with Kully (Klear Skin)</h3>
+              <p>Kully from Klear Skin offers Laser Hair Removal and Hydra Facials inside Appearances Hair &amp; Beauty to cleanse, exfoliate, hydrate, and smooth the skin.</p>
+              <p><strong>Important:</strong> Kully is an independent specialist — her appointments are booked directly with her rather than through Versum.</p>
+            </div>
+            <div class="klear-card">
+              <strong>Direct Booking Line (Kully)</strong>
+              <p style="font-size:1.35rem;font-weight:700;color:#fff;margin-bottom:0.8rem;" class="tabular">07930 578775</p>
+              <a class="btn btn--sage" href="tel:+447930578775" style="width:100%;">Call Kully Direct: 07930 578775</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Always-visible Klear Skin anchor block so direct jumps work regardless of active tab -->
+        <div id="klear-skin" class="klear-box" style="margin-top:1.5rem;">
+          <div>
+            <span class="eyebrow" style="color:#a7d7c5;">Separate Treatment Contact · Preserved</span>
+            <h3>Booking Laser Hair Removal or a Hydra Facial?</h3>
+            <p>Kully from <strong>Klear Skin</strong> operates independently at 682 Wolverhampton Road. Please book laser hair removal and hydra facial appointments directly with Kully — do not use the main hair &amp; beauty Versum calendar for Klear Skin bookings.</p>
+          </div>
+          <div class="klear-card">
+            <strong>Kully (Klear Skin) Direct Phone</strong>
+            <p class="tabular" style="font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:0.75rem;">07930 578775</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+              <a class="btn btn--sage tabular" href="tel:+447930578775">Call Kully 07930 578775</a>
+              <a class="btn btn--outline-light" href="https://www.appearanceshairandbeauty.co.uk/laser-hair-removal-hydra-facials-for-a-smoother-radiant-complexion/" target="_blank" rel="noopener">Official Klear Skin Info ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <details class="ref-details">
+          <summary>Original official service pages (external references on appearanceshairandbeauty.co.uk)</summary>
+          <div class="ref-links">
+            <a href="https://www.appearanceshairandbeauty.co.uk/our-full-range-of-expert-hair-services-in-oldbury/" target="_blank" rel="noopener">Hair Services ↗</a>
+            <a href="https://www.appearanceshairandbeauty.co.uk/affordable-hair-colouring-in-oldbury/" target="_blank" rel="noopener">Colouring ↗</a>
+            <a href="https://www.appearanceshairandbeauty.co.uk/experienced-experts-in-balayage/" target="_blank" rel="noopener">Balayage ↗</a>
+            <a href="https://www.appearanceshairandbeauty.co.uk/look-your-best-with-professional-highlights/" target="_blank" rel="noopener">Highlights ↗</a>
+            <a href="https://www.appearanceshairandbeauty.co.uk/repair-and-restore-your-hair-with-our-conditioning-treatments/" target="_blank" rel="noopener">Conditioning ↗</a>
+            <a href="https://www.appearanceshairandbeauty.co.uk/our-professional-hair-products-olaplex-keratin-and-aftercare-essentials-to-maintain-your-salon-look/" target="_blank" rel="noopener">Olaplex &amp; Keratin Products ↗</a>
+            <a href="https://www.appearanceshairandbeauty.co.uk/specialist-beauty-treatments-at-our-oldbury-salon/" target="_blank" rel="noopener">Beauty Treatments ↗</a>
+            <a href="https://www.appearanceshairandbeauty.co.uk/enhance-your-natural-beauty-with-expert-eye-treatments/" target="_blank" rel="noopener">Eyes ↗</a>
+            <a href="https://www.appearanceshairandbeauty.co.uk/comprehensive-nail-services-menu-manicures-pedicures-and-gel/" target="_blank" rel="noopener">Nails ↗</a>
+            <a href="https://www.appearanceshairandbeauty.co.uk/say-goodbye-to-unwanted-hair-with-our-expert-waxing-services/" target="_blank" rel="noopener">Waxing ↗</a>
+            <a href="https://appearanceshairandbeauty.versum.com/" target="_blank" rel="noopener">Live Prices &amp; Booking (Versum) ↗</a>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Proposed Add-On: Post-Colour Repeat Follow-Up + Consultation Enquiry -->
+    <section class="sec sec--tinted" id="followup-addon">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow eyebrow--dark">Proposed Add-On · Preserves Versum &amp; 5% Loyalty</span>
+          <h2>Post-colour follow-up &amp; consultation enquiry (preview).</h2>
+          <p class="sec-sub">
+            <strong>Why this add-on (not a replacement calendar):</strong> Appearances already handles live bookings on Versum and rewards regulars with a 5% loyalty scheme. This optional add-on tests an opt-in post-colour / maintenance reminder that links returning clients straight back into Versum — plus a simple consultation callback form for colour advice or patch tests.
+          </p>
+        </div>
+
+        <div class="addon-grid">
+          <!-- Left: Post-Colour / Maintenance Reminder Preview -->
+          <div class="panel panel--dark">
+            <span class="eyebrow">1. Post-Visit Repeat Reminder (Preview Only)</span>
+            <h3 style="color:#fff;font-size:1.55rem;margin-bottom:0.75rem;">Gentle return nudge back to Versum</h3>
             <div class="field">
-              <label for="r-svc" style="color:#c9bfb5;">Completed visit today</label>
-              <select id="r-svc" style="background:var(--dark2);color:#fff;border-color:rgba(246,241,233,.2);">
-                <option value="Cut &amp; Blow Dry|5">Cut &amp; Blow Dry (typical interval: 5 weeks)</option>
-                <option value="Colour Refresh / Roots|6">Colour Refresh / Roots (typical interval: 6 weeks)</option>
-                <option value="Highlights / Balayage|8">Highlights / Balayage (typical interval: 8 weeks)</option>
-                <option value="Conditioning Treatment|4">Conditioning Treatment (typical interval: 4 weeks)</option>
+              <label for="rem-service">Treatment completed today</label>
+              <select id="rem-service">
+                <option value="Colour Refresh / Roots|6">Colour Refresh / Roots (typical cycle: 6 weeks)</option>
+                <option value="Balayage / Highlights|9">Balayage / Highlights (typical cycle: 9 weeks)</option>
+                <option value="Cut &amp; Blow Dry|5">Cut &amp; Blow Dry (typical cycle: 5 weeks)</option>
+                <option value="Nails / Gel / Brows|4">Nails, Gel or Brows (typical cycle: 4 weeks)</option>
               </select>
             </div>
-            <label class="optin" style="background:var(--dark2);color:#f6f1e9;">
-              <input type="checkbox" id="r-optin" checked style="width:18px;height:18px;accent-color:var(--acc);" />
-              <span><strong>Client opt-in:</strong> Send one friendly reminder ahead of my recommended next visit.</span>
+            <label class="optin-row" for="rem-optin">
+              <input type="checkbox" id="rem-optin" />
+              <span><strong>Opt in to a maintenance reminder (preview):</strong> tick to see how an opt-in Versum rebook nudge would look.</span>
             </label>
-            <div class="preview-msg" id="r-msg"></div>
-            <div class="status-pill" id="r-pill"></div>
+            <div class="msg-preview" id="rem-preview"></div>
+            <div class="notice-pill" id="rem-notice">
+              Preview only: no texts or emails are sent from this page. On a live site, reminders only run after Appearances approves it and connects an opt-in messaging provider (reply STOP to opt out).
+            </div>
+          </div>
+
+          <!-- Right: Consultation / Callback Enquiry Form -->
+          <div class="panel" id="enquiry">
+            <span class="eyebrow eyebrow--dark">2. Colour Consultation &amp; Enquiry</span>
+            <h3 style="font-size:1.55rem;color:var(--plum);margin-bottom:0.35rem;">Ask about colour, patch tests or loyalty</h3>
+            <p style="font-size:0.86rem;color:var(--muted);margin-bottom:1rem;">
+              For instant hair &amp; beauty bookings use <a href="https://appearanceshairandbeauty.versum.com/" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--rose-dark);font-weight:600;">Versum ↗</a>. For Laser or Hydra Facials, call Kully direct on <a class="tabular" href="tel:+447930578775" style="text-decoration:underline;color:var(--sage);font-weight:600;">07930 578775</a>.
+            </p>
+            <form id="enquiry-form" novalidate>
+              <div class="field">
+                <label for="q-route">Enquiry type *</label>
+                <select id="q-route" name="enquiry_type" required>
+                  <option value="">Choose enquiry type…</option>
+                  <option value="Hair colour consultation / patch test">Hair colour consultation / patch test</option>
+                  <option value="5% Loyalty Scheme or Tue/Wed OAP &amp; Student savings">5% Loyalty Scheme or Tue/Wed OAP &amp; Student savings</option>
+                  <option value="Beauty, nails, brows or waxing question">Beauty, nails, brows or waxing question</option>
+                  <option value="Laser / Hydra Facial (Kully — Klear Skin)">Laser / Hydra Facial (Kully — direct call 07930 578775 recommended)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="q-name">Your name *</label>
+                <input id="q-name" name="name" type="text" placeholder="e.g. Alex Smith" required />
+              </div>
+              <div class="field">
+                <label for="q-phone">Phone or email *</label>
+                <input id="q-phone" name="contact" type="text" placeholder="e.g. 07700 900123" required />
+              </div>
+              <div class="field">
+                <label for="q-notes">Question or preferred callback time *</label>
+                <textarea id="q-notes" name="message" rows="2" placeholder="e.g. Asking about balayage patch test next Thursday" required></textarea>
+              </div>
+              <button type="submit" class="btn btn--rose" id="q-submit" style="width:100%;">Send consultation enquiry</button>
+              <p style="font-size:0.78rem;color:var(--muted);margin-top:0.55rem;" id="q-mode-note">
+                Preview mode: nothing is sent or stored. This is an enquiry request, not a confirmed Versum booking slot.
+              </p>
+              <div id="q-status" class="form-status" role="status" aria-live="polite"></div>
+            </form>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="sec" id="contact">
+    <!-- Illustrative Gallery + Official Gallery Link -->
+    <section class="sec" id="gallery">
       <div class="wrap">
-        <div class="visit">
-          <div>
-            <span class="eyebrow" style="color:#e2a489;">Contact &amp; Preserved Links</span>
-            <h2 style="color:#fff;">Appearances Hair &amp; Beauty</h2>
-            <dl>
-              <div><dt>Area</dt><dd>Oldbury · B68 8DB</dd></div>
-              <div><dt>Telephone</dt><dd class="tabular"><a href="tel:+441215444715">0121 544 4715</a></dd></div>
-              <div><dt>Email</dt><dd><a href="mailto:info@appearanceshairandbeauty.co.uk">info@appearanceshairandbeauty.co.uk</a></dd></div>
-            </dl>
-            <div class="soc-grid">
-              <a class="soc" href="http://www.facebook.com/tantonehair" target="_blank" rel="noopener"><span>Facebook</span><span>↗</span></a>
-<a class="soc" href="http://www.instagram.com/appearances_hair_and_beauty" target="_blank" rel="noopener"><span>Instagram</span><span>↗</span></a>
-<a class="soc" href="https://www.appearanceshairandbeauty.co.uk/" target="_blank" rel="noopener"><span>Current Official Site</span><span>↗</span></a>
-<a class="soc" href="https://www.appearanceshairandbeauty.co.uk/" target="_blank" rel="noopener"><span>Official Contact Page</span><span>↗</span></a>
+        <div class="sec-head">
+          <span class="eyebrow eyebrow--dark">Visual Direction · Illustrative Only</span>
+          <h2>Editorial lookbook preview.</h2>
+          <p class="sec-sub">
+            All photos below are rights-cleared illustrative visuals — replaced with Appearances Hair &amp; Beauty's own authorised photography if approved. View real salon work on the <a href="https://www.appearanceshairandbeauty.co.uk/gallery/" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--rose-dark);font-weight:600;">official gallery ↗</a> or <a href="https://www.instagram.com/appearances_hair_and_beauty" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--rose-dark);font-weight:600;">Instagram ↗</a>.
+          </p>
+        </div>
+        <div class="gal-grid">
+          <figure class="gal-item">
+            <span class="illus-tag">Illustrative photo</span>
+            <img src="assets/gal-1.jpg" alt="Illustrative modern salon interior atmosphere" loading="lazy" />
+            <figcaption>Salon Atmosphere <span>Illustrative</span></figcaption>
+          </figure>
+          <figure class="gal-item">
+            <span class="illus-tag">Illustrative photo</span>
+            <img src="assets/gal-2.jpg" alt="Illustrative bespoke hair colour and gloss finish" loading="lazy" />
+            <figcaption>Colour &amp; Balayage <span>Illustrative</span></figcaption>
+          </figure>
+          <figure class="gal-item">
+            <span class="illus-tag">Illustrative photo</span>
+            <img src="assets/gal-3.jpg" alt="Illustrative precision hair cutting finish" loading="lazy" />
+            <figcaption>Cutting &amp; Styling <span>Illustrative</span></figcaption>
+          </figure>
+          <figure class="gal-item">
+            <span class="illus-tag">Illustrative photo</span>
+            <img src="assets/gal-4.jpg" alt="Illustrative conditioning and aftercare finish" loading="lazy" />
+            <figcaption>Care &amp; Finish <span>Illustrative</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit, Exact Address, Verified Opening Hours, Payments & Preserved Official Links -->
+    <section class="sec sec--tinted" id="visit">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow eyebrow--dark">Find Us in Oldbury</span>
+          <h2>Hours, address &amp; verified official links.</h2>
+        </div>
+
+        <div class="visit-grid">
+          <div class="panel">
+            <h3 style="font-size:1.5rem;color:var(--plum);margin-bottom:0.5rem;">Appearances Hair and Beauty Ltd</h3>
+            <p style="font-size:0.95rem;color:var(--ink);margin-bottom:0.8rem;">
+              <strong>Address:</strong> 682 Wolverhampton Rd, Oldbury, B68 8DB<br />
+              <strong>Salon Telephone:</strong> <a class="tabular" href="tel:+441215444715" style="text-decoration:underline;color:var(--rose-dark);font-weight:600;">0121 544 4715</a><br />
+              <strong>Salon Email:</strong> <a href="mailto:info@appearanceshairandbeauty.co.uk" style="text-decoration:underline;color:var(--rose-dark);font-weight:600;">info@appearanceshairandbeauty.co.uk</a><br />
+              <strong>Kully (Laser &amp; Hydra Facials):</strong> <a class="tabular" href="tel:+447930578775" style="text-decoration:underline;color:var(--sage);font-weight:600;">07930 578775</a>
+            </p>
+            <div class="links-grid">
+              <a class="ext-link" href="https://appearanceshairandbeauty.versum.com/" target="_blank" rel="noopener"><span>Versum Booking &amp; Prices</span><span>↗</span></a>
+              <a class="ext-link" href="https://www.google.com/maps/search/?api=1&amp;query=Appearances+Hair+and+Beauty+Ltd+682+Wolverhampton+Rd+Oldbury+B68+8DB" target="_blank" rel="noopener"><span>Open in Google Maps</span><span>↗</span></a>
+              <a class="ext-link" href="https://www.appearanceshairandbeauty.co.uk/gallery/" target="_blank" rel="noopener"><span>Official Salon Gallery</span><span>↗</span></a>
+              <a class="ext-link" href="https://www.appearanceshairandbeauty.co.uk/testimonials/" target="_blank" rel="noopener"><span>Google Testimonials</span><span>↗</span></a>
+              <a class="ext-link" href="https://www.facebook.com/tantonehair" target="_blank" rel="noopener"><span>Facebook</span><span>↗</span></a>
+              <a class="ext-link" href="https://www.instagram.com/appearances_hair_and_beauty" target="_blank" rel="noopener"><span>Instagram</span><span>↗</span></a>
+              <a class="ext-link" href="https://www.appearanceshairandbeauty.co.uk/feedback/" target="_blank" rel="noopener"><span>Review Us</span><span>↗</span></a>
+              <a class="ext-link" href="https://www.appearanceshairandbeauty.co.uk/contact-us/" target="_blank" rel="noopener"><span>Official Contact Page</span><span>↗</span></a>
             </div>
           </div>
-          <div>
-            <h3 style="font-size:1.5rem;color:#fff;margin-bottom:.35rem;">Send an enquiry <span style="font-size:.7rem;color:#e2a489;font-family:inherit;text-transform:uppercase;letter-spacing:.1em;">· Demo only</span></h3>
-            <form id="enq-form" novalidate style="display:grid;gap:.65rem;margin-top:.75rem;">
-              <input id="e-name" type="text" placeholder="Name *" required style="padding:.6rem .8rem;border-radius:6px;border:1px solid rgba(246,241,233,.2);background:var(--dark2);color:#fff;font:inherit;" />
-              <input id="e-contact" type="text" placeholder="Phone or email *" required style="padding:.6rem .8rem;border-radius:6px;border:1px solid rgba(246,241,233,.2);background:var(--dark2);color:#fff;font:inherit;" />
-              <textarea id="e-msg" rows="2" placeholder="Message *" required style="padding:.6rem .8rem;border-radius:6px;border:1px solid rgba(246,241,233,.2);background:var(--dark2);color:#fff;font:inherit;"></textarea>
-              <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;">
-                <button type="submit" class="btn btn--accent">Preview submit (demo)</button>
-                <span id="e-status" style="font-size:.82rem;color:#e2a489;" aria-live="polite"></span>
-              </div>
-            </form>
+
+          <div class="panel">
+            <h3 style="font-size:1.5rem;color:var(--plum);">Opening Times</h3>
+            <p style="font-size:0.84rem;color:var(--muted);margin-top:0.2rem;">Verified from appearanceshairandbeauty.co.uk/contact-us/</p>
+            <table class="hours-table" aria-label="Salon opening times">
+              <tbody>
+                <tr><td>Monday</td><td>Closed</td></tr>
+                <tr><td>Tuesday</td><td>10:00am – 5:00pm</td></tr>
+                <tr><td>Wednesday</td><td>10:00am – 5:00pm</td></tr>
+                <tr><td>Thursday</td><td>11:00am – 7:00pm</td></tr>
+                <tr><td>Friday</td><td>10:00am – 6:00pm</td></tr>
+                <tr><td>Saturday</td><td>9:00am – 5:00pm</td></tr>
+                <tr><td>Sunday</td><td>Closed</td></tr>
+              </tbody>
+            </table>
+
+            <div class="payments-box" id="payments">
+              <h3>Payment Methods &amp; Preview Notice</h3>
+              <p><strong>At the salon:</strong> Appearances accepts major debit/credit cards, contactless methods, and cash.</p>
+              <p style="margin-top:0.35rem;"><strong>Online payments:</strong> Not active in this preview. This preview does not ask for card details or take payments.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -274,31 +1162,205 @@
   </main>
 
   <footer>
-    <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;">
-      <span>Private preview for Appearances Hair &amp; Beauty (Oldbury) · All imagery is illustrative, not actual staff, premises, or clients.</span>
-      <a href="#top">Back to top ↑</a>
+    <div class="wrap foot-in">
+      <span>Private preview v2.0 for Appearances Hair and Beauty Ltd (682 Wolverhampton Rd, Oldbury, B68 8DB). Illustrative photos only — not actual staff, premises, or clients.</span>
+      <div class="foot-links">
+        <a href="https://www.appearanceshairandbeauty.co.uk/website-terms-of-use/" target="_blank" rel="noopener">Terms of Use ↗</a>
+        <a href="https://www.appearanceshairandbeauty.co.uk/website-terms-of-use/privacy-policy/" target="_blank" rel="noopener">Privacy Policy ↗</a>
+        <a href="https://www.appearanceshairandbeauty.co.uk/website-terms-of-use/cookie-policy/" target="_blank" rel="noopener">Cookie Policy ↗</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
     </div>
   </footer>
 
+  <!-- Mobile Bottom Bar -->
   <div class="mob-bar">
-    <a class="btn btn--accent tabular" href="tel:+441215444715">Call 0121 544 4715</a>
-    <a class="btn btn--dark" href="#booking-demo">Booking Demo</a>
+    <a class="btn btn--plum tabular" href="tel:+441215444715">Call 0121 544 4715</a>
+    <a class="btn btn--rose" href="https://appearanceshairandbeauty.versum.com/" target="_blank" rel="noopener">Book Versum ↗</a>
   </div>
 
+  <!-- Scripted Receptionist (DEMO MODE — Not Live AI) -->
+  <button type="button" id="chatbtn" aria-expanded="false" aria-controls="chatbox">Ask a question</button>
+  <aside id="chatbox" role="dialog" aria-label="Scripted Receptionist Demo">
+    <div class="chat-head">
+      <div>
+        <strong>Receptionist · DEMO MODE</strong>
+        <small>Scripted preview — verified salon facts only</small>
+      </div>
+      <button type="button" class="chat-close" id="chat-close" aria-label="Close receptionist">✕</button>
+    </div>
+    <div class="chat-log" id="chat-log" aria-live="polite">
+      <div class="chat-msg chat-msg--bot">
+        Hello! I'm a scripted preview receptionist for Appearances Hair &amp; Beauty (Oldbury). Ask about opening hours, Versum booking, 5% loyalty, Tue/Wed discounts, or Kully's Laser &amp; Hydra Facial line.
+      </div>
+    </div>
+    <div class="chat-chips">
+      <button type="button" class="chip-btn" data-q="What are your opening hours?">Opening hours</button>
+      <button type="button" class="chip-btn" data-q="How do I book Laser or Hydra Facials?">Laser / Kully</button>
+      <button type="button" class="chip-btn" data-q="Tell me about loyalty and discounts">5% Loyalty</button>
+    </div>
+    <div id="chat-feedback" role="status" aria-live="polite"></div>
+    <form class="chat-form" id="chat-form" novalidate>
+      <label for="chat-input" style="position:absolute;width:1px;height:1px;overflow:hidden;">Question</label>
+      <input id="chat-input" type="text" placeholder="Ask about hours, booking, Kully…" />
+      <button type="submit">Send</button>
+    </form>
+  </aside>
+
   <script>
-    (function(){
-      const bf=document.getElementById('book-form'), bs=document.getElementById('book-status');
-      bf.addEventListener('submit', e=>{ e.preventDefault(); bs.textContent='Demo only — nothing was sent or stored. In the live version, '+document.getElementById('b-svc').value+' ('+document.getElementById('b-day').value+') routes straight to Appearances Hair &amp; Beauty.'; });
-      const rSvc=document.getElementById('r-svc'), rOpt=document.getElementById('r-optin'), rMsg=document.getElementById('r-msg'), rPill=document.getElementById('r-pill');
-      function upd(){
-        const [s,w]=rSvc.value.split('|'); const d=new Date(); d.setDate(d.getDate()+Number(w)*7); const ds=d.toISOString().slice(0,10);
-        if(!rOpt.checked){ rMsg.textContent='No reminder queued — client did not opt in.'; rPill.textContent='Opt-in: OFF · Demo only (nothing sent)'; return; }
-        rMsg.textContent='“Hi [Client], it is time to book your next '+s+' at Appearances Hair &amp; Beauty around '+ds+'. Reply or call to confirm your slot.”';
-        rPill.textContent='Opt-in: ON · Target '+ds+' · Demo only (nothing sent)';
+    (function () {
+      // 1. Interactive Service Tabs
+      const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+      const panels = Array.from(document.querySelectorAll('.tab-panel'));
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('aria-controls');
+          tabs.forEach((t) => t.setAttribute('aria-selected', String(t === btn)));
+          panels.forEach((p) => { p.hidden = p.id !== targetId; });
+        });
+      });
+
+      // 2. Post-Colour / Maintenance Reminder Preview (never sends SMS/email)
+      const remSvc = document.getElementById('rem-service');
+      const remOpt = document.getElementById('rem-optin');
+      const remPreview = document.getElementById('rem-preview');
+      function updateReminder() {
+        const [name, weeks] = remSvc.value.split('|');
+        const dt = new Date();
+        dt.setDate(dt.getDate() + Number(weeks) * 7);
+        const dateStr = dt.toISOString().slice(0, 10);
+        if (!remOpt.checked) {
+          remPreview.textContent = 'Opt-in is currently OFF. Tick the box above to preview a friendly ' + weeks + '-week Versum rebook reminder for ' + name + ' (no texts are sent).';
+          return;
+        }
+        remPreview.textContent = 'Example preview message (~' + dateStr + '): "Hi [Client], it has been ' + weeks + ' weeks since your ' + name + ' at Appearances Hair & Beauty (Oldbury). Book your next slot on Versum or call 0121 544 4715. Reply STOP to opt out."';
       }
-      rSvc.addEventListener('change',upd); rOpt.addEventListener('change',upd); upd();
-      const ef=document.getElementById('enq-form'), es=document.getElementById('e-status');
-      ef.addEventListener('submit', e=>{ e.preventDefault(); if(!document.getElementById('e-name').value.trim()||!document.getElementById('e-contact').value.trim()||!document.getElementById('e-msg').value.trim()){ es.textContent='Please fill in all fields (demo).'; return; } es.textContent='Demo only — nothing was sent or stored.'; ef.reset(); });
+      remSvc.addEventListener('change', updateReminder);
+      remOpt.addEventListener('change', updateReminder);
+      updateReminder();
+
+      // 3. Consultation Enquiry Form (Preview mode default; isolated ?test=1 sandbox only)
+      const params = new URLSearchParams(window.location.search);
+      const isTestMode = params.get('test') === '1';
+      const eqForm = document.getElementById('enquiry-form');
+      const eqStatus = document.getElementById('q-status');
+      const eqModeNote = document.getElementById('q-mode-note');
+      if (isTestMode) {
+        eqModeNote.textContent = 'Isolated test mode (?test=1): submitting delivers a synthetic test enquiry to the internal test inbox only (never Appearances).';
+      }
+      eqForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const route = document.getElementById('q-route').value.trim();
+        const name = document.getElementById('q-name').value.trim();
+        const phone = document.getElementById('q-phone').value.trim();
+        const notes = document.getElementById('q-notes').value.trim();
+        eqStatus.className = 'form-status';
+        if (!route || !name || !phone || !notes) {
+          eqStatus.classList.add('form-status--err');
+          eqStatus.textContent = 'Please complete all required fields above before sending.';
+          return;
+        }
+        if (!isTestMode) {
+          eqStatus.classList.add('form-status--ok');
+          eqStatus.textContent = 'Preview mode: nothing was sent or stored. Enquiry captured visually for "' + route + '". For live bookings use Versum or call 0121 544 4715 (Kully: 07930 578775).';
+          return;
+        }
+        eqStatus.textContent = 'Sending isolated test enquiry…';
+        try {
+          const resp = await fetch('https://formsubmit.co/ajax/edebell@gmail.com', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              _subject: '[TEST] Appearances Hair & Beauty Consultation Preview',
+              enquiry_type: route,
+              name: name,
+              contact: phone,
+              message: notes
+            })
+          });
+          if (resp.ok) {
+            eqStatus.classList.add('form-status--ok');
+            eqStatus.textContent = 'Test inbox delivery sent (isolated ?test=1 mode). Check the internal test inbox to confirm receipt.';
+            eqForm.reset();
+          } else {
+            eqStatus.classList.add('form-status--err');
+            eqStatus.textContent = 'Test delivery returned HTTP ' + resp.status + '. Please verify test endpoint activation.';
+          }
+        } catch (err) {
+          eqStatus.classList.add('form-status--err');
+          eqStatus.textContent = 'Could not reach the isolated test inbox endpoint from this browser.';
+        }
+      });
+
+      // 4. Scripted Receptionist (DEMO MODE) with empty-input feedback & honest handoff
+      const chatBtn = document.getElementById('chatbtn');
+      const chatBox = document.getElementById('chatbox');
+      const chatClose = document.getElementById('chat-close');
+      const chatLog = document.getElementById('chat-log');
+      const chatForm = document.getElementById('chat-form');
+      const chatInput = document.getElementById('chat-input');
+      const chatFeedback = document.getElementById('chat-feedback');
+
+      function toggleChat(forceOpen) {
+        const open = typeof forceOpen === 'boolean' ? forceOpen : !chatBox.classList.contains('open');
+        chatBox.classList.toggle('open', open);
+        chatBtn.setAttribute('aria-expanded', String(open));
+        if (open) chatInput.focus();
+      }
+      chatBtn.addEventListener('click', () => toggleChat());
+      chatClose.addEventListener('click', () => toggleChat(false));
+
+      function appendMsg(text, who) {
+        const div = document.createElement('div');
+        div.className = 'chat-msg chat-msg--' + who;
+        div.textContent = text;
+        chatLog.appendChild(div);
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+
+      function scriptedReply(q) {
+        const s = q.toLowerCase();
+        if (s.includes('hour') || s.includes('open') || s.includes('time') || s.includes('closed')) {
+          return 'Opening times: Mon Closed · Tue 10am–5pm · Wed 10am–5pm · Thu 11am–7pm · Fri 10am–6pm · Sat 9am–5pm · Sun Closed.';
+        }
+        if (s.includes('laser') || s.includes('hydra') || s.includes('kully') || s.includes('klear') || s.includes('facial')) {
+          return 'Laser Hair Removal & Hydra Facials are provided by Kully (Klear Skin, independent specialist). Please book directly with Kully on 07930 578775.';
+        }
+        if (s.includes('loyalty') || s.includes('discount') || s.includes('oap') || s.includes('student') || s.includes('5%')) {
+          return 'Appearances offers a 5% back Loyalty Program Scheme (enquire in-salon) plus Tuesday & Wednesday savings of 15% off for OAPs and 10% off for students on hair & beauty.';
+        }
+        if (s.includes('book') || s.includes('versum') || s.includes('price') || s.includes('cost') || s.includes('appointment')) {
+          return 'Hair & beauty appointments and exact live prices are on Versum (appearanceshairandbeauty.versum.com), or call the salon on 0121 544 4715.';
+        }
+        if (s.includes('address') || s.includes('where') || s.includes('location') || s.includes('map') || s.includes('find')) {
+          return 'We are at 682 Wolverhampton Rd, Oldbury, B68 8DB. Use the Google Maps link in the Visit section for directions.';
+        }
+        if (s.includes('pay') || s.includes('card') || s.includes('cash')) {
+          return 'At the salon we accept major debit/credit cards, contactless methods, and cash. This preview does not take online payments.';
+        }
+        return 'Demo mode cannot answer custom questions automatically. Please call Appearances on 0121 544 4715, email info@appearanceshairandbeauty.co.uk, or use the consultation form on this page (Kully direct: 07930 578775).';
+      }
+
+      function handleQuestion(raw) {
+        const q = raw.trim();
+        if (!q) {
+          chatFeedback.textContent = 'Type a question first.';
+          chatInput.focus();
+          return;
+        }
+        chatFeedback.textContent = '';
+        appendMsg(q, 'user');
+        appendMsg(scriptedReply(q), 'bot');
+        chatInput.value = '';
+      }
+
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleQuestion(chatInput.value);
+      });
+      document.querySelectorAll('.chip-btn').forEach((chip) => {
+        chip.addEventListener('click', () => handleQuestion(chip.getAttribute('data-q') || ''));
+      });
     })();
   </script>
 </body>
