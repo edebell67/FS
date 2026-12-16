@@ -45,7 +45,8 @@ label{display:block;font-weight:600;margin:10px 0 4px}input,select,textarea{widt
 <button id="chatbtn" class="btn y">Ask a question</button>
 <div id="chatbox"><div style="padding:10px 12px;background:#13202b;color:#fff;border-radius:14px 14px 0 0;display:flex;justify-content:space-between"><b>Receptionist · DEMO MODE</b><a href="#" id="cx" style="color:#ffd23f">close</a></div>
 <div id="chatlog"><div class="a">Hi! I can answer questions on opening times, location, services and booking. (Scripted demo: when live, an AI receptionist answers here and on the phone.)</div></div>
-<form id="cf" style="display:flex;gap:6px;padding:10px"><input id="ci" placeholder="Type a question" aria-label="Question"><button class="btn y" style="padding:8px 12px">Send</button></form></div>
+<div id="chat-feedback" role="status" style="padding:0 10px;color:#fff;background:#13202b"></div>
+<form id="cf" style="display:flex;gap:6px;padding:10px"><input id="ci" placeholder="Type a question" aria-label="Question" aria-describedby="chat-feedback"><button class="btn y" style="padding:8px 12px">Send</button></form></div>
 <footer>Private concept for Pantbach AutoMOTive (Pantbach Automotive Ltd (Co. 10910679)). Prepared by The Tech Principle. All details taken from the business's own website; nothing on this page is live. <a href="https://www.pantbachautomotive.co.uk/">Current site</a></footer>
 <script>const F={"name": "Pantbach AutoMOTive", "phone": "029 2061 9209", "address": "The Garage, 1 St Davids Road, Whitchurch, Cardiff CF14 1DS", "hours": "Monday\u2013Friday: 08:30\u201317:00; Saturday & Sunday: Closed", "services": ["MOT Testing", "Car Servicing (oil change & major service)", "Car Repairs", "Electrical & Engine Diagnostics", "Tyres \u2013 supplied & fitted", "Air-Conditioning Recharge"], "email": "info@pantbachautomotive.co.uk", "payment": "Card payments only."};
 const TEST_TO="edebell@gmail.com",BIZ="Pantbach AutoMOTive";
@@ -69,5 +70,5 @@ if(/pay|card|cash/.test(q))return F.payment||'Please ask the garage about paymen
 if(/email|contact|phone|call/.test(q))return 'Call '+F.phone+(F.email?(' or email '+F.email):'')+'.';
 for(const s of F.services){if(q.includes(s.toLowerCase().split(' ')[0].toLowerCase()))return 'Yes, '+s+' is one of our services. Request a booking or call '+F.phone+'.'}
 return "I can't answer that one here. Please call "+F.phone+' or use the booking request form.';}
-document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('ci');if(!i.value.trim())return;add(i.value,'u');add(ans(i.value),'a');i.value=''});
+document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('ci');const feedback=document.getElementById('chat-feedback');if(!i.value.trim()){feedback.textContent='Type a question first.';i.focus();return;}feedback.textContent='';add(i.value,'u');add(ans(i.value),'a');i.value=''});
 </script></body></html>
