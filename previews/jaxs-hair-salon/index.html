@@ -154,6 +154,20 @@ select,input{width:100%;min-height:48px;border:1px solid var(--line);border-radi
 .fab{display:none;position:fixed;right:24px;bottom:24px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--accent);color:#fff;font-size:26px;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<style>
+.jx-holiday-launch{color:#6a4720;background:#fff7e8;border:1px solid #a47d44;border-radius:.4rem;padding:.6rem .9rem;font:inherit;cursor:pointer}
+#jx-holiday{padding:0;width:min(34rem,calc(100% - 2rem));max-height:calc(100dvh - 2rem);border:1px solid #ad8648;border-radius:.85rem;background:#fff8e8;color:#211a13;overflow:auto;box-shadow:0 18px 90px #0008;overscroll-behavior:contain}
+#jx-holiday::backdrop{background:#130e09bb}
+body:has(#jx-holiday[open]){overflow:hidden}
+.jx-holiday-head{position:relative;padding:1.3rem 3rem 1.25rem 1.35rem;background:radial-gradient(ellipse at 80% 4%,#61451e,transparent 58%),#20180e;color:#fff4da}
+.jx-holiday-kicker{display:block;margin-bottom:.25rem;color:#f1ce88;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+#jx-holiday-title{color:inherit;font-size:clamp(1.6rem,6vw,2.5rem);line-height:1.05;margin:0}
+.jx-holiday-close{position:absolute;top:.65rem;right:.65rem;min-width:44px;min-height:44px;border:1px solid #e8c47f;border-radius:50%;background:transparent;color:#fff4da;cursor:pointer;font:inherit;font-size:1.4rem}
+.jx-holiday-body{padding:1rem 1.35rem}.jx-holiday-body p{margin:0}.jx-holiday-dates{margin:.55rem 0}
+.jx-holiday-dates>div{display:grid;grid-template-columns:4.6rem 1fr;gap:.65rem;padding:.55rem 0;border-bottom:1px solid #e3d2b4}
+.jx-holiday-dates dt{font-weight:750;font-size:.77rem;text-transform:uppercase;letter-spacing:.06em;color:#70461b}
+.jx-holiday-dates dd{margin:0;font-size:.94rem}.jx-holiday-launch:focus-visible,.jx-holiday-close:focus-visible{outline:3px solid #b88439;outline-offset:3px}
+</style>
 </head>
 <body>
 <div class="demo-flag">Concept preview by <b>The Tech Principle</b> for Jaxs Hair Salon. Not the official website. Booking and chat are demos and send nothing.</div>
@@ -214,7 +228,7 @@ select,input{width:100%;min-height:48px;border:1px solid var(--line);border-radi
 </div></div></section>
 
 <section id="visit" style="padding-top:0"><div class="wrap visit">
-  <div class="card"><h2 style="font-size:26px">Opening hours</h2><table class="hours" id="hours"></table><p class="note">Late opening every Thursday until 9pm.</p></div>
+  <div class="card"><h2 style="font-size:26px">Opening hours</h2><table class="hours" id="hours"></table><p class="note">Late opening every Thursday until 9pm.</p><button type="button" class="jx-holiday-launch" id="jx-holiday-launch" hidden>Christmas opening hours</button></div>
   <div class="card"><h2 style="font-size:26px">Find us</h2>
     <div class="contact-lines">
       <a href="https://www.google.com/maps/search/?api=1&query=Jaxs%20Hair%20Salon%20135%20Wickham%20Rd%2C%20Shirley%2C%20Croydon%20CR0%208TE" target="_blank" rel="noopener">📍 135 Wickham Rd, Shirley, Croydon CR0 8TE</a>
@@ -435,6 +449,29 @@ if(S.externalBooking){
 })();
 
 $('#chatForm').onsubmit=e=>{e.preventDefault();ask($('#chatIn').value);$('#chatIn').value=''};
+</script>
+<dialog id="jx-holiday" aria-labelledby="jx-holiday-title">
+<div class="jx-holiday-head"><span class="jx-holiday-kicker">Jaxs · Extra opening day</span><h2 id="jx-holiday-title">Christmas opening hours</h2>
+<form method="dialog"><button class="jx-holiday-close" aria-label="Close Christmas opening hours" autofocus>×</button></form></div>
+<div class="jx-holiday-body"><dl class="jx-holiday-dates">
+<div><dt>Open</dt><dd>Mon 21 to Thu 24 Dec 2026</dd></div>
+<div><dt>Closed</dt><dd>Fri 25 to Tue 29 Dec 2026</dd></div>
+<div><dt>Open</dt><dd>Wed 30 to Thu 31 Dec 2026</dd></div>
+<div><dt>Closed</dt><dd>Fri 1 to Mon 4 Jan 2027</dd></div>
+</dl><p><strong>Reopening Tue 5 Jan 2027.</strong></p></div>
+</dialog>
+<script>
+(() => {
+ const dialog=document.getElementById('jx-holiday'), button=document.getElementById('jx-holiday-launch');
+ const key='jaxs-holiday-hours-2026-seen', cutoff=Date.parse('2027-01-06T00:00:00Z');
+ if(Date.now()>=cutoff||!dialog.showModal)return;
+ button.hidden=false;
+ const show=()=>{if(Date.now()>=cutoff){button.hidden=true;return}if(!dialog.open)dialog.showModal();};
+ button.addEventListener('click',show);
+ dialog.addEventListener('close',()=>button.focus({preventScroll:true}));
+ let seen=false;try{seen=sessionStorage.getItem(key)==='1';if(!seen)sessionStorage.setItem(key,'1')}catch{}
+ if(!seen)show();
+})();
 </script>
 </body>
 </html>
