@@ -3,6 +3,8 @@
   epics/ep_006_website_rebuilds/redesigns/fun-cuts/option-2-atelier.html — Option 2 (Mayfair Dark Atelier) visual look & feel for Fun Cuts (https://www.funcuts.co.uk/)
 
   VERSION HISTORY
+  v1.1.1 · 2026-12-16 · Added explicit illustrative-imagery disclaimer on lookbook gallery for EP006 parity sign-off.
+  v1.1.0 · 2026-12-15 · Added clearly labelled demo-only enquiry form (Name, Email, Message — sends nothing) inside Find Us section for EP006 feature parity with funcuts.co.uk/contact-us/.
   v1.0.0 · 2026-12-15 · Initial Option 2 (Dark Atelier) visual concept for owner review: obsidian & champagne-gold palette, stylized salon imagery, and all 4 authentic Fun Cuts stylist portraits & salon details.
 -->
 <html lang="en-GB">
@@ -147,7 +149,7 @@
             <span class="eyebrow">Lookbook</span>
             <h2 class="section__title">Craft, colour &amp; calm atmosphere.</h2>
           </div>
-          <p class="section__sub">A modern visual showcase of cutting, bespoke colour, gents grooming, and salon care.</p>
+          <p class="section__sub">Illustrative modern salon photography (not actual Fun Cuts premises or clients; replaced with authorised salon photos if approved).</p>
         </div>
 
         <div class="lookbook">
@@ -250,8 +252,21 @@
           </dl>
           <div style="display:flex;flex-wrap:wrap;gap:0.85rem;">
             <a class="btn btn--gold tabular" href="tel:+442086760226">Call 020 8676 0226</a>
-            <a class="btn btn--ghost" href="https://www.funcuts.co.uk/contact-us/" target="_blank" rel="noopener">Contact Form</a>
+            <a class="btn btn--ghost" href="https://www.funcuts.co.uk/contact-us/" target="_blank" rel="noopener">Official Contact Page ↗</a>
           </div>
+          <form id="fc-demo-form" novalidate style="margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid var(--border-hairline);display:grid;gap:0.75rem;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;">
+              <strong style="font-family:var(--font-display);font-size:1.35rem;">Send an enquiry</strong>
+              <span style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);">Demo only · Sends nothing</span>
+            </div>
+            <input id="fc-name" type="text" placeholder="Name *" required style="padding:0.65rem 0.85rem;background:var(--bg-elevated);border:1px solid var(--border-hairline);color:var(--ink-primary);border-radius:4px;" />
+            <input id="fc-email" type="email" placeholder="E-mail address *" required style="padding:0.65rem 0.85rem;background:var(--bg-elevated);border:1px solid var(--border-hairline);color:var(--ink-primary);border-radius:4px;" />
+            <textarea id="fc-msg" rows="3" placeholder="Message *" required style="padding:0.65rem 0.85rem;background:var(--bg-elevated);border:1px solid var(--border-hairline);color:var(--ink-primary);border-radius:4px;font:inherit;"></textarea>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+              <button type="submit" class="btn btn--ghost">Preview submit (demo)</button>
+              <span id="fc-form-status" style="font-size:0.82rem;color:var(--gold);" aria-live="polite"></span>
+            </div>
+          </form>
         </div>
         <div style="display:flex;flex-direction:column;justify-content:space-between;">
           <div class="location-card" style="flex:1;">
@@ -301,6 +316,14 @@
       closeBtn.addEventListener('click', () => toggle(false));
       drawer.addEventListener('click', (e) => { if (e.target === drawer) toggle(false); });
       document.querySelectorAll('.d-link').forEach((a) => a.addEventListener('click', () => toggle(false)));
+      const f = document.getElementById('fc-demo-form'), st = document.getElementById('fc-form-status');
+      if (f && st) f.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!document.getElementById('fc-name').value.trim() || !document.getElementById('fc-email').value.trim() || !document.getElementById('fc-msg').value.trim()) {
+          st.textContent = 'Please complete Name, E-mail, and Message (demo preview).'; return;
+        }
+        st.textContent = 'Demo only — nothing was sent or stored.'; f.reset();
+      });
     })();
   </script>
 </body>

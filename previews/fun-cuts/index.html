@@ -3,6 +3,8 @@
   epics/ep_006_website_rebuilds/redesigns/fun-cuts/index.html — Modern editorial visual look & feel concept for Fun Cuts (https://www.funcuts.co.uk/)
 
   VERSION HISTORY
+  v1.4.1 · 2026-12-16 · Added explicit illustrative-imagery disclaimer on hero & lookbook gallery (noting stylist portraits are from funcuts.co.uk pending owner clearance) for EP006 parity sign-off.
+  v1.4.0 · 2026-12-15 · Added clearly labelled demo-only enquiry form (Name, Email, Message — sends nothing) inside Find Us section for EP006 visual feature parity with funcuts.co.uk/contact-us/.
   v1.3.0 · 2026-12-15 · Added scroll-triggered staggered editorial reveal animations and subtle hero inset scroll-parallax (respects prefers-reduced-motion).
   v1.2.0 · 2026-12-15 · Replaced hero and gallery photos with 7 cohesive stylized modern salon editorial photos in assets/ while keeping all 4 real stylist portraits (Fun, Hayley, Sam, Denise) untouched.
   v1.1.1 · 2026-12-15 · Saved into canonical epic folder epics/ep_006_website_rebuilds/redesigns/fun-cuts/ per user request.
@@ -130,7 +132,7 @@
             <img src="assets/hero-inset.jpg" alt="Close-up of glossy honey-caramel blow-dried waves with natural movement" />
           </figure>
           <div class="hero__badge">
-            <span class="hero__badge-label">Local Favourite</span>
+            <span class="hero__badge-label">Illustrative Preview</span>
             <span class="hero__badge-text">20+ years cutting for all hair types</span>
           </div>
         </div>
@@ -233,7 +235,7 @@
             <h2 class="section__title" id="gallery-heading">Recent cuts, colour &amp; finishes.</h2>
           </div>
           <p class="section__sub">
-            Real work from our chairs in Penge. Tap any look to view in full detail, or browse the complete archive on our gallery page.
+            Illustrative modern salon lookbook imagery (not actual Fun Cuts premises or clients; swapped for authorised salon photos if approved). Tap any look to view in full detail.
           </p>
         </div>
 
@@ -400,7 +402,34 @@
             <div class="visit-actions">
               <a class="btn btn--accent tabular" href="tel:+442086760226">Call 020 8676 0226</a>
               <a class="btn btn--light" href="https://www.google.com/maps/search/?api=1&query=51.415733,-0.053638" target="_blank" rel="noopener">Get directions</a>
-              <a class="btn btn--outline-dark" href="https://www.funcuts.co.uk/contact-us/" target="_blank" rel="noopener">Contact form</a>
+              <a class="btn btn--outline-dark" href="https://www.funcuts.co.uk/contact-us/" target="_blank" rel="noopener">Official contact page ↗</a>
+            </div>
+
+            <div class="enquiry-box" id="enquiry-form">
+              <div class="enquiry-box__head">
+                <span class="enquiry-box__title">Send an enquiry</span>
+                <span class="enquiry-box__badge">Demo only · Sends nothing</span>
+              </div>
+              <form class="enquiry-form" id="fc-demo-form" novalidate>
+                <div class="enquiry-form__row">
+                  <div>
+                    <label for="fc-name">Name *</label>
+                    <input id="fc-name" name="name" type="text" placeholder="Your name" required />
+                  </div>
+                  <div>
+                    <label for="fc-email">E-mail address *</label>
+                    <input id="fc-email" name="email" type="email" placeholder="you@example.com" required />
+                  </div>
+                </div>
+                <div>
+                  <label for="fc-msg">Message *</label>
+                  <textarea id="fc-msg" name="message" placeholder="Preferred day, stylist, or service enquiry..." required></textarea>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.85rem;">
+                  <button type="submit" class="btn btn--light">Preview submit (demo)</button>
+                  <span class="enquiry-form__status" id="fc-form-status" role="status" aria-live="polite"></span>
+                </div>
+              </form>
             </div>
           </div>
 
@@ -582,6 +611,23 @@
             }
           }, { passive: true });
         }
+      }
+      // Demo-only enquiry form handler (sends nothing, stores nothing)
+      const fcForm = document.getElementById('fc-demo-form');
+      const fcStatus = document.getElementById('fc-form-status');
+      if (fcForm && fcStatus) {
+        fcForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const n = document.getElementById('fc-name').value.trim();
+          const em = document.getElementById('fc-email').value.trim();
+          const m = document.getElementById('fc-msg').value.trim();
+          if (!n || !em || !m) {
+            fcStatus.textContent = 'Please fill in Name, E-mail address, and Message (demo preview).';
+            return;
+          }
+          fcStatus.textContent = 'Demo only — nothing was sent or stored. Call 020 8676 0226 to contact Fun Cuts directly.';
+          fcForm.reset();
+        });
       }
     })();
   </script>

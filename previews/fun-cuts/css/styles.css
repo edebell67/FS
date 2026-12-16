@@ -2,6 +2,7 @@
  * epics/ep_006_website_rebuilds/redesigns/fun-cuts/css/styles.css — Warm editorial visual look & feel stylesheet for Fun Cuts (Penge, SE20)
  *
  * VERSION HISTORY
+ * v1.4.0 · 2026-12-15 · Added styling for labelled demo-only enquiry form inside Find Us section (EP006 feature parity with funcuts.co.uk/contact-us/).
  * v1.3.0 · 2026-12-15 · Added luxury editorial motion to Option 1 (Warm Editorial): orchestrated hero stagger, gentle floating badge, subtle Ken Burns hero image settle, scroll-triggered staggered reveals, CTA sheen sweep, and prefers-reduced-motion accessibility support.
  * v1.1.1 · 2026-12-15 · Saved into canonical epic folder epics/ep_006_website_rebuilds/redesigns/fun-cuts/ per user request.
  * v1.1.0 · 2026-12-15 · Visual QA polish: cropped vignette corners on Fun's portrait, hid secondary promo meta on mobile for clean single-line wrap, and replaced iframe map with an editorial Penge location card.
@@ -1122,6 +1123,37 @@ p {
   display: block;
   font-size: 0.78rem;
   color: var(--ink-on-dark-muted);
+}
+
+/* Demo-Only Enquiry Form (Feature Parity with funcuts.co.uk/contact-us/) */
+.enquiry-box {
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border-on-dark);
+}
+.enquiry-box__head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.enquiry-box__title { font-family: var(--font-display); font-size: 1.55rem; color: #ffffff; }
+.enquiry-box__badge {
+  font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: #f3c4ae; background: rgba(164, 90, 61, 0.22); padding: 0.25rem 0.6rem; border-radius: 4px;
+}
+.enquiry-form { display: grid; gap: 0.85rem; }
+.enquiry-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+.enquiry-form label { display: block; font-size: 0.76rem; color: var(--ink-on-dark-muted); margin-bottom: 0.3rem; }
+.enquiry-form input, .enquiry-form textarea {
+  width: 100%; padding: 0.65rem 0.85rem; border-radius: var(--radius-xs);
+  border: 1px solid var(--border-on-dark); background: var(--bg-dark-elevated);
+  color: #ffffff; font: inherit; font-size: 0.9rem;
+}
+.enquiry-form textarea { min-height: 82px; resize: vertical; }
+.enquiry-form__status {
+  font-size: 0.84rem; color: #f3c4ae; min-height: 1.25rem;
+}
+@media (max-width: 640px) {
+  .enquiry-form__row { grid-template-columns: 1fr; }
 }
 
 /* Footer */
