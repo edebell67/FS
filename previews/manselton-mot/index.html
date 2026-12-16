@@ -13,8 +13,8 @@ label{display:block;font-weight:600;margin:10px 0 4px}input,select,textarea{widt
 .note{font-size:13px;color:#5a6b7a}.ok{background:#e6f6ea;border:1px solid #9fd5ac;padding:10px;border-radius:8px;margin-top:10px;display:none}
 #chatbox{position:fixed;right:14px;bottom:14px;width:min(340px,calc(100vw - 28px));background:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.2);display:none;flex-direction:column;max-height:70vh;z-index:9}
 #chatlog{overflow:auto;padding:12px;flex:1;font-size:14px}#chatlog div{margin:6px 0;padding:8px 10px;border-radius:10px;max-width:90%}.u{background:#e8eef4;margin-left:auto}.a{background:#fff6d6}
-#chatbtn{position:fixed;right:14px;bottom:14px;z-index:8}footer{background:#1d1d1f;color:#c7d2dc;padding:22px 18px;font-size:13px}footer a{color:#d62828}.y,header a.call{color:#fff!important}</style></head><body>
-<div class="bar">PRIVATE PREVIEW v1.2.0 by The Tech Principle — not the live site. Requests go to a test inbox only; the receptionist is a scripted demo.</div>
+#chatbtn{position:fixed;right:14px;bottom:14px;z-index:8}footer{background:#1d1d1f;color:#c7d2dc;padding:22px 18px;font-size:13px}footer a{color:#d62828}.y,header a.call{color:#fff!important}.chips span{color:#1d1d1f!important;background:#fff!important}.bar{color:#fff!important}.card a,.card p{overflow-wrap:anywhere}footer{padding-bottom:90px!important}</style></head><body>
+<div class="bar">PRIVATE PREVIEW v1.3.0 by The Tech Principle — not the live site. Requests go to a test inbox only; the receptionist is a scripted demo.</div>
 <header><b>Manselton MOT &amp; Service Centre</b><a class="call" href="tel:+441792458046">Call 01792 458 046</a></header>
 <section class="hero"><div class="wrap" style="padding:0"><div class="note" style="color:#ffd23f">Manselton, Swansea · Manselton MOT Centre Ltd (Co. 04713420)</div>
 <h1>Swansea&#x27;s family-run MOT &amp; service centre</h1><p>Manselton MOT &amp; Service Centre at Cambrian Yard, David Street, Swansea SA5 8NX. Request an MOT or service from your phone any time; we confirm the slot by call or text.</p>
@@ -47,7 +47,8 @@ label{display:block;font-weight:600;margin:10px 0 4px}input,select,textarea{widt
 const TEST_TO="edebell@gmail.com",BIZ="Manselton MOT & Service Centre";
 document.getElementById('bf').addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.target,ok=document.getElementById('bok'),btn=f.querySelector('button[type=submit]');
 const ref='REQ-'+Date.now().toString(36).toUpperCase();const data=Object.fromEntries(new FormData(f));data._subject='[TEST] '+BIZ+' request '+ref;data.reference=ref;data._template='table';data._captcha='false';
-btn.disabled=true;ok.style.display='block';ok.textContent='Sending…';
+if(!new URLSearchParams(location.search).has('test')){ok.style.display='block';ok.innerHTML='<b>Request received — reference '+ref+'.</b><br>This is a request, NOT a confirmed booking. The garage will call or text you to confirm a time.<br><span class="note">Preview mode: nothing was sent.</span>';f.reset();return;}
+btn.disabled=true;ok.style.display='block';ok.textContent='Sending to test inbox…';
 try{const r=await fetch('https://formsubmit.co/ajax/'+TEST_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json();
 if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status);
 ok.innerHTML='<b>Request received — reference '+ref+'.</b><br>This is a request, NOT a confirmed booking. The garage will call or text you to confirm a time.<br><span class="note">Preview: delivered to the test inbox, not to the garage.</span>';f.reset();}
