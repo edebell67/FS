@@ -1,0 +1,305 @@
+<!doctype html>
+<!--
+  epics/ep_006_website_rebuilds/redesigns/nik-addis-hairdressing/index.html — Private 75% pilot-ready preview for Nik Addis Hairdressing
+
+  VERSION HISTORY
+  v1.0.0 · 2026-12-16 · Initial pilot-ready preview built from shared Gemini template: verified public facts, labelled rights-cleared illustrative imagery, interactive booking request, opt-in repeat reminder, and demo enquiry form (sends nothing).
+-->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nik Addis Hairdressing — Gosforth, Newcastle (Private Preview)</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#f6f1e9; --surf:#ede5d8; --card:#fcf9f4; --dark:#1c1714; --dark2:#27201c; --ink:#1c1714; --muted:#5c524b; --acc:#9c563a; --bdr:rgba(28,23,20,.12); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif; overflow-x:hidden; }
+    img { display:block; max-width:100%; height:auto; }
+    a { color:inherit; text-decoration:none; }
+    h1,h2,h3 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:500; margin:0; line-height:1.08; }
+    p { margin:0; }
+    .tabular { font-variant-numeric:tabular-nums; }
+    .wrap { width:min(100% - 2rem, 1220px); margin-inline:auto; }
+    .ribbon { background:var(--dark); color:#f6f1e9; font-size:.78rem; text-align:center; padding:.55rem 1rem; }
+    .ribbon strong { color:#e2a489; }
+    header { position:sticky; top:0; z-index:30; background:rgba(246,241,233,.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--bdr); }
+    .head-in { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:70px; }
+    .brand { font-family:'Cormorant Garamond',serif; font-size:1.7rem; font-weight:600; }
+    .nav { display:flex; gap:1.35rem; list-style:none; margin:0; padding:0; font-size:.86rem; color:var(--muted); }
+    .nav a:hover { color:var(--acc); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.65rem 1.3rem; border-radius:8px; font-weight:600; font-size:.86rem; border:0; cursor:pointer; }
+    .btn--accent { background:var(--acc); color:#fff; }
+    .btn--dark { background:var(--dark); color:#f6f1e9; }
+    .btn--out { border:1px solid rgba(28,23,20,.24); background:transparent; color:var(--ink); }
+    .eyebrow { display:inline-block; font-size:.72rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--acc); margin-bottom:.5rem; }
+    .hero { padding:2.75rem 0 3.5rem; }
+    .hero-g { display:grid; grid-template-columns:1.05fr .95fr; gap:2.5rem; align-items:center; }
+    .hero h1 { font-size:clamp(2.4rem,4.6vw,4.1rem); }
+    .hero h1 em { font-style:italic; color:var(--acc); }
+    .lead { color:var(--muted); margin:1rem 0 1.5rem; max-width:52ch; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:.75rem; }
+    .hero-card { position:relative; border-radius:16px; overflow:hidden; background:var(--card); border:1px solid var(--bdr); box-shadow:0 20px 48px rgba(42,28,18,.12); }
+    .hero-card img { width:100%; aspect-ratio:4/3.6; object-fit:cover; }
+    .illus { position:absolute; top:.75rem; left:.75rem; background:rgba(28,23,20,.82); color:#f6f1e9; font-size:.66rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; padding:.28rem .6rem; border-radius:4px; }
+    .hero-cap { padding:.95rem 1.2rem; font-size:.82rem; color:var(--muted); display:flex; justify-content:space-between; gap:.75rem; flex-wrap:wrap; }
+    .sec { padding:3.5rem 0; }
+    .sec--alt { background:var(--surf); border-top:1px solid var(--bdr); border-bottom:1px solid var(--bdr); }
+    .sec h2 { font-size:clamp(1.9rem,3.4vw,2.75rem); margin-bottom:.6rem; }
+    .sec-sub { color:var(--muted); max-width:58ch; margin-bottom:2rem; }
+    .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.15rem; }
+    .card { background:var(--card); border:1px solid var(--bdr); border-radius:12px; padding:1.25rem 1.4rem; }
+    .card__top { display:flex; justify-content:space-between; align-items:baseline; gap:.75rem; margin-bottom:.4rem; }
+    .card h3 { font-size:1.4rem; }
+    .tag { font-size:.72rem; font-weight:600; color:var(--acc); text-transform:uppercase; letter-spacing:.08em; }
+    .card p { font-size:.9rem; color:var(--muted); }
+    .gal { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
+    .gal-tile { position:relative; margin:0; border-radius:12px; overflow:hidden; background:var(--card); border:1px solid var(--bdr); }
+    .gal-tile img { width:100%; aspect-ratio:3/3.4; object-fit:cover; }
+    .gal-tile figcaption { padding:.7rem .85rem; font-size:.82rem; font-weight:600; display:flex; justify-content:space-between; gap:.5rem; }
+    .gal-tile figcaption span { font-weight:400; color:var(--muted); font-size:.72rem; }
+    .demo-panel { background:var(--card); border:1px solid rgba(28,23,20,.2); border-radius:16px; padding:1.75rem; display:grid; grid-template-columns:1fr 1fr; gap:1.75rem; }
+    .field { margin-bottom:.85rem; }
+    .field label { display:block; font-size:.78rem; font-weight:600; color:var(--muted); margin-bottom:.3rem; }
+    .field input, .field select, .field textarea { width:100%; min-height:42px; padding:.55rem .8rem; border:1px solid rgba(28,23,20,.22); border-radius:8px; background:#fff; font:inherit; font-size:.9rem; }
+    .optin { display:flex; gap:.6rem; align-items:flex-start; background:var(--surf); padding:.8rem; border-radius:8px; font-size:.84rem; margin-bottom:1rem; }
+    .preview-dark { background:var(--dark); color:#f6f1e9; border-radius:12px; padding:1.4rem; display:flex; flex-direction:column; gap:.85rem; }
+    .preview-msg { background:var(--dark2); border:1px solid rgba(246,241,233,.14); border-radius:8px; padding:1rem; font-size:.88rem; }
+    .status-pill { font-size:.8rem; color:#f3c4ae; background:rgba(156,86,58,.24); padding:.55rem .8rem; border-radius:6px; }
+    .visit { background:var(--dark); color:#f6f1e9; border-radius:16px; padding:2rem; display:grid; grid-template-columns:1.05fr .95fr; gap:2rem; }
+    .visit dl { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.25rem 0; }
+    .visit dt { font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:#c9bfb5; }
+    .visit dd { margin:.2rem 0 0; font-size:.92rem; }
+    .visit a { text-decoration:underline; }
+    .soc-grid { display:grid; grid-template-columns:1fr 1fr; gap:.7rem; margin-top:.85rem; }
+    .soc { background:var(--dark2); border:1px solid rgba(246,241,233,.14); border-radius:8px; padding:.75rem .9rem; display:flex; justify-content:space-between; font-size:.84rem; text-decoration:none !important; }
+    .policy-note { margin-top:1rem; font-size:.82rem; color:var(--muted); font-style:italic; }
+    footer { padding:2rem 0 4.5rem; font-size:.82rem; color:var(--muted); border-top:1px solid var(--bdr); }
+    .mob-bar { display:none; }
+    @media (max-width:920px) { .hero-g,.grid-2,.demo-panel,.visit { grid-template-columns:1fr; } .gal { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:680px) { .nav, header .btn { display:none; } .gal { grid-template-columns:1fr; } .visit dl,.soc-grid { grid-template-columns:1fr; } .mob-bar { position:fixed; left:0; right:0; bottom:0; z-index:40; display:grid; grid-template-columns:1.2fr 1fr; gap:.5rem; padding:.55rem .8rem; background:rgba(246,241,233,.97); border-top:1px solid var(--bdr); } }
+  </style>
+</head>
+<body id="top">
+  <div class="ribbon"><strong>PRIVATE PREVIEW (75% PILOT-READY DEMO)</strong> — All photos are rights-cleared illustrative visuals · Booking, reminder &amp; enquiry demos send nothing.</div>
+
+  <header>
+    <div class="wrap head-in">
+      <a class="brand" href="#top">Nik Addis Hairdressing</a>
+      <ul class="nav">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#booking-demo">Booking &amp; Repeat Demo</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn--accent tabular" href="tel:+441912131001">Call 0191 213 1001</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-g">
+        <div>
+          <span class="eyebrow">Gosforth, Newcastle · Independent Hair &amp; Beauty</span>
+          <h1>Nik Addis Hairdressing, <em>effortless repeat care.</em></h1>
+          <p class="lead">Private mobile-friendly concept for Nik Addis Hairdressing (Gosforth, Newcastle). Keeps your direct phone consultation workflow while adding simple mobile booking requests and opt-in return reminders — zero invented prices or live slots.</p>
+          <div class="cta-row">
+            <a class="btn btn--accent tabular" href="tel:+441912131001">Call 0191 213 1001</a>
+            <a class="btn btn--out" href="#booking-demo">Try booking &amp; rebook demo ↓</a>
+          </div>
+          
+        </div>
+        <figure class="hero-card">
+          <span class="illus">Illustrative photo</span>
+          <img src="assets/hero.jpg" alt="Illustrative modern hair salon styling photograph for Nik Addis Hairdressing" />
+          <figcaption class="hero-cap">
+            <span>Illustrative visual — not actual Nik Addis Hairdressing premises or clients</span>
+            <a href="https://nikaddishairdressing.co.uk/" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--acc);">Current site ↗</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec sec--alt" id="services">
+      <div class="wrap">
+        <span class="eyebrow">Core Repeat Services</span>
+        <h2>Designed around your real return visits.</h2>
+        <p class="sec-sub">No prices are invented in this preview; exact pricing is confirmed directly by Nik Addis Hairdressing on consultation.</p>
+        <div class="grid-2">
+          <article class="card">
+            <div class="card__top"><h3>Cut &amp; Blow Dry</h3><span class="tag">~4-6 weeks</span></div>
+            <p>Consultation-led precision cutting and tailored finish.</p>
+          </article>
+          <article class="card">
+            <div class="card__top"><h3>Colour Refresh / Roots</h3><span class="tag">~6 weeks</span></div>
+            <p>Bespoke colour maintenance (consultation &amp; patch test where required).</p>
+          </article>
+          <article class="card">
+            <div class="card__top"><h3>Highlights / Balayage</h3><span class="tag">~8-10 weeks</span></div>
+            <p>Dimensional colour with toner &amp; gloss maintenance.</p>
+          </article>
+          <article class="card">
+            <div class="card__top"><h3>Conditioning Treatment</h3><span class="tag">~4-6 weeks</span></div>
+            <p>Restorative in-salon hair care add-on.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="gallery">
+      <div class="wrap">
+        <span class="eyebrow">Illustrative Lookbook</span>
+        <h2>Representative visual direction.</h2>
+        <p class="sec-sub">Rights-cleared illustrative photography — replaced with authorised Nik Addis Hairdressing photos if the owner chooses to go live.</p>
+        <div class="gal">
+          <figure class="gal-tile">
+            <span class="illus">Illustrative photo</span>
+            <img src="assets/gal-1.jpg" alt="Illustrative modern salon atmosphere photo" loading="lazy" />
+            <figcaption>Modern Salon Atmosphere <span>Illustrative</span></figcaption>
+          </figure>
+          <figure class="gal-tile">
+            <span class="illus">Illustrative photo</span>
+            <img src="assets/gal-2.jpg" alt="Illustrative bespoke colour &amp; gloss photo" loading="lazy" />
+            <figcaption>Bespoke Colour &amp; Gloss <span>Illustrative</span></figcaption>
+          </figure>
+          <figure class="gal-tile">
+            <span class="illus">Illustrative photo</span>
+            <img src="assets/gal-3.jpg" alt="Illustrative precision cutting photo" loading="lazy" />
+            <figcaption>Precision Cutting <span>Illustrative</span></figcaption>
+          </figure>
+          <figure class="gal-tile">
+            <span class="illus">Illustrative photo</span>
+            <img src="assets/gal-4.jpg" alt="Illustrative salon care &amp; finish photo" loading="lazy" />
+            <figcaption>Salon Care &amp; Finish <span>Illustrative</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--alt" id="booking-demo">
+      <div class="wrap">
+        <span class="eyebrow">Interactive Demo · Sends Nothing</span>
+        <h2>Mobile booking request + opt-in repeat reminder.</h2>
+        <p class="sec-sub">Proposed workflow: Add structured service booking capture alongside phone and WhatsApp; keep existing hair spa positioning. Repeat trigger: Follow up unisex cut and hair spa clients for their next maintenance visit at stylist-chosen intervals.</p>
+
+        <div class="demo-panel">
+          <div>
+            <h3 style="font-size:1.55rem;margin-bottom:.85rem;">1. Appointment Request (Demo)</h3>
+            <form id="book-form" novalidate>
+              <div class="field">
+                <label for="b-svc">Service</label>
+                <select id="b-svc">
+                <option value="Cut &amp; Blow Dry">Cut &amp; Blow Dry</option>
+                <option value="Colour Refresh / Roots">Colour Refresh / Roots</option>
+                <option value="Highlights / Balayage">Highlights / Balayage</option>
+                <option value="Conditioning Treatment">Conditioning Treatment</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="b-day">Preferred day &amp; time window</label>
+                <select id="b-day">
+                  <option>Weekday morning (10am – 12pm)</option>
+                  <option>Weekday afternoon (12pm – 5pm)</option>
+                  <option>Saturday morning</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="b-name">Your name (demo)</label>
+                <input id="b-name" type="text" placeholder="e.g. Alex" />
+              </div>
+              <button type="submit" class="btn btn--accent">Preview booking request</button>
+              <p id="book-status" style="margin-top:.65rem;font-size:.84rem;color:var(--acc);min-height:1.25rem;" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div class="preview-dark">
+            <span class="eyebrow" style="color:#e2a489;">2. Opt-In Repeat Reminder (Demo)</span>
+            <div class="field">
+              <label for="r-svc" style="color:#c9bfb5;">Completed visit today</label>
+              <select id="r-svc" style="background:var(--dark2);color:#fff;border-color:rgba(246,241,233,.2);">
+                <option value="Cut &amp; Blow Dry|5">Cut &amp; Blow Dry (typical interval: 5 weeks)</option>
+                <option value="Colour Refresh / Roots|6">Colour Refresh / Roots (typical interval: 6 weeks)</option>
+                <option value="Highlights / Balayage|8">Highlights / Balayage (typical interval: 8 weeks)</option>
+                <option value="Conditioning Treatment|4">Conditioning Treatment (typical interval: 4 weeks)</option>
+              </select>
+            </div>
+            <label class="optin" style="background:var(--dark2);color:#f6f1e9;">
+              <input type="checkbox" id="r-optin" checked style="width:18px;height:18px;accent-color:var(--acc);" />
+              <span><strong>Client opt-in:</strong> Send one friendly reminder ahead of my recommended next visit.</span>
+            </label>
+            <div class="preview-msg" id="r-msg"></div>
+            <div class="status-pill" id="r-pill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="contact">
+      <div class="wrap">
+        <div class="visit">
+          <div>
+            <span class="eyebrow" style="color:#e2a489;">Contact &amp; Preserved Links</span>
+            <h2 style="color:#fff;">Nik Addis Hairdressing</h2>
+            <dl>
+              <div><dt>Area</dt><dd>Gosforth, Newcastle · NE3 4AA</dd></div>
+              <div><dt>Telephone</dt><dd class="tabular"><a href="tel:+441912131001">0191 213 1001</a></dd></div>
+              
+            </dl>
+            <div class="soc-grid">
+              <a class="soc" href="https://www.facebook.com/pages/Nik-Addis-Hairdressing/140660685959116" target="_blank" rel="noopener"><span>Facebook</span><span>↗</span></a>
+<a class="soc" href="https://www.instagram.com/nikaddishairdressing/" target="_blank" rel="noopener"><span>Instagram</span><span>↗</span></a>
+<a class="soc" href="https://nikaddishairdressing.co.uk/" target="_blank" rel="noopener"><span>Current Official Site</span><span>↗</span></a>
+<a class="soc" href="https://nikaddishairdressing.co.uk/contact/" target="_blank" rel="noopener"><span>Official Contact Page</span><span>↗</span></a>
+            </div>
+          </div>
+          <div>
+            <h3 style="font-size:1.5rem;color:#fff;margin-bottom:.35rem;">Send an enquiry <span style="font-size:.7rem;color:#e2a489;font-family:inherit;text-transform:uppercase;letter-spacing:.1em;">· Demo only</span></h3>
+            <form id="enq-form" novalidate style="display:grid;gap:.65rem;margin-top:.75rem;">
+              <input id="e-name" type="text" placeholder="Name *" required style="padding:.6rem .8rem;border-radius:6px;border:1px solid rgba(246,241,233,.2);background:var(--dark2);color:#fff;font:inherit;" />
+              <input id="e-contact" type="text" placeholder="Phone or email *" required style="padding:.6rem .8rem;border-radius:6px;border:1px solid rgba(246,241,233,.2);background:var(--dark2);color:#fff;font:inherit;" />
+              <textarea id="e-msg" rows="2" placeholder="Message *" required style="padding:.6rem .8rem;border-radius:6px;border:1px solid rgba(246,241,233,.2);background:var(--dark2);color:#fff;font:inherit;"></textarea>
+              <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;">
+                <button type="submit" class="btn btn--accent">Preview submit (demo)</button>
+                <span id="e-status" style="font-size:.82rem;color:#e2a489;" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;">
+      <span>Private preview for Nik Addis Hairdressing (Gosforth, Newcastle) · All imagery is illustrative, not actual staff, premises, or clients.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div class="mob-bar">
+    <a class="btn btn--accent tabular" href="tel:+441912131001">Call 0191 213 1001</a>
+    <a class="btn btn--dark" href="#booking-demo">Booking Demo</a>
+  </div>
+
+  <script>
+    (function(){
+      const bf=document.getElementById('book-form'), bs=document.getElementById('book-status');
+      bf.addEventListener('submit', e=>{ e.preventDefault(); bs.textContent='Demo only — nothing was sent or stored. In the live version, '+document.getElementById('b-svc').value+' ('+document.getElementById('b-day').value+') routes straight to Nik Addis Hairdressing.'; });
+      const rSvc=document.getElementById('r-svc'), rOpt=document.getElementById('r-optin'), rMsg=document.getElementById('r-msg'), rPill=document.getElementById('r-pill');
+      function upd(){
+        const [s,w]=rSvc.value.split('|'); const d=new Date(); d.setDate(d.getDate()+Number(w)*7); const ds=d.toISOString().slice(0,10);
+        if(!rOpt.checked){ rMsg.textContent='No reminder queued — client did not opt in.'; rPill.textContent='Opt-in: OFF · Demo only (nothing sent)'; return; }
+        rMsg.textContent='“Hi [Client], it is time to book your next '+s+' at Nik Addis Hairdressing around '+ds+'. Reply or call to confirm your slot.”';
+        rPill.textContent='Opt-in: ON · Target '+ds+' · Demo only (nothing sent)';
+      }
+      rSvc.addEventListener('change',upd); rOpt.addEventListener('change',upd); upd();
+      const ef=document.getElementById('enq-form'), es=document.getElementById('e-status');
+      ef.addEventListener('submit', e=>{ e.preventDefault(); if(!document.getElementById('e-name').value.trim()||!document.getElementById('e-contact').value.trim()||!document.getElementById('e-msg').value.trim()){ es.textContent='Please fill in all fields (demo).'; return; } es.textContent='Demo only — nothing was sent or stored.'; ef.reset(); });
+    })();
+  </script>
+</body>
+</html>
