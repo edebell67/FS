@@ -16,6 +16,13 @@ label{display:block;font-weight:600;margin:10px 0 4px}input,select,textarea{widt
 #chatbtn{position:fixed;right:14px;bottom:14px;z-index:8}footer{background:#0f2a1d;color:#c7d2dc;padding:22px 18px;font-size:13px}footer a{color:#1f7a4d}.y,header a.call{color:#fff!important}.chips span{color:#0f2a1d!important;background:#fff!important}.bar{color:#fff!important}.card a,.card p{overflow-wrap:anywhere}footer{padding-bottom:90px!important}.pantbach-brand{display:block;min-width:0;width:clamp(112px,34vw,215px);flex:0 1 auto}.pantbach-brand img{display:block;width:100%;height:auto;max-height:56px;object-fit:contain;object-position:left center}.pantbach-brand + .call{flex-shrink:0}
 .service-jumps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.service-jumps a{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border:1px solid #c7d2dc;border-radius:8px;color:#13202b;background:#fff;font-weight:650;text-decoration:none}.service-jumps a:hover,.service-jumps a:focus-visible{border-color:#1f7a4d;text-decoration:underline}.service-detail{scroll-margin-top:18px}.service-detail:target{outline:2px solid #1f7a4d;outline-offset:3px}.service-detail h3{margin:0 0 8px}.service-detail p{margin:0 0 12px}.service-cta{display:inline-flex;align-items:center;min-height:44px}.service-sources summary{cursor:pointer;padding:10px 0}.service-sources{margin-top:10px}#find-us{scroll-margin-top:18px}
 .chips a.preview-feature-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;background:#fff;color:#13202b;font-weight:700;text-decoration:underline;text-underline-offset:3px}.chips a.preview-feature-link span{padding:0;background:transparent;color:inherit}#payments{scroll-margin-top:18px}#payments:target .card{outline:2px solid #1f7a4d;outline-offset:3px}.payment-preview-note{padding:12px;background:#eef5f0;border-radius:8px}
+/* Pantbach: keep controls separated when the hero badges wrap. */
+.hero .chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.hero .chips>span{margin:0}
+.hero .chips>a.preview-feature-link{margin:0;max-width:100%}
+.hero .chips>a.preview-feature-link>span{margin:0;padding:0;line-height:1}
+#payments{scroll-margin-top:100px}
+@media(max-width:390px){#payments{scroll-margin-top:144px}}
 </style></head><body>
 <div class="bar">PRIVATE PREVIEW v1.3.0 by The Tech Principle — not the live site. Requests go to a test inbox only; the receptionist is a scripted demo.</div>
 <header><span class="pantbach-brand"><img src="./pantbach-logo.png" alt="Pantbach AutoMOTive" decoding="async"></span><a class="call" href="tel:+442920619209">Call 029 2061 9209</a></header>
