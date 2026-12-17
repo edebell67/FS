@@ -9,7 +9,7 @@
   v2.0.0 · 2026-12-17 · Bespoke Ashton Branch-First Split redesign (distinct from Sale): official logo (assets/official-logo.jpg), RETAINS Salonized online booking route prominently, Ashton Village phone 0161 962 5765, verified Ashton hours (Thu until 8pm, Sat 9-4:30pm), native lightbox gallery, Receptionist DEMO MODE.
 -->
 <html lang="en-GB">
-<head>
+<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Hair Icon Ashton upon Mersey — Village Salon (Private Preview v2.0)</title>
@@ -146,7 +146,7 @@
         <div class="box">
           <h3 style="font-size:1.4rem;margin-bottom:.65rem;">Ashton Consultation Question (Preview)</h3>
           <p style="font-size:.86rem;color:var(--muted);margin-bottom:.85rem;">For standard appointments use <strong>Salonized</strong> above. Use this form for colour advice or patch-test questions.</p>
-          <form id="enq-form" novalidate>
+          <p><strong>Demo only.</strong> Use made-up details; nothing is sent or stored.</p><form id="enq-form" novalidate>
             <div class="field"><label for="f-name">Name *</label><input id="f-name" type="text" placeholder="e.g. Sophie Grant" required /></div>
             <div class="field"><label for="f-contact">Phone or email *</label><input id="f-contact" type="text" placeholder="e.g. 07700 900123" required /></div>
             <div class="field"><label for="f-msg">Question *</label><textarea id="f-msg" rows="2" placeholder="e.g. Patch test before Thursday evening colour" required></textarea></div>
@@ -245,14 +245,11 @@
       }
       if (rSel && rOpt) { rSel.addEventListener('change', updRem); rOpt.addEventListener('change', updRem); updRem(); }
 
-      // Validated Enquiry Form (Preview default; isolated ?test=1 only)
-      const isTest = new URLSearchParams(window.location.search).get('test') === '1';
       const form = document.getElementById('enq-form');
       const st = document.getElementById('enq-status');
       const note = document.getElementById('enq-mode-note');
-      if (isTest && note) note.textContent = 'Isolated test mode (?test=1): delivers synthetic test to internal test inbox only (never Hair Icon Ashton).';
       if (form) {
-        form.addEventListener('submit', async (e) => {
+        form.addEventListener('submit', (e) => {
           e.preventDefault();
           const name = document.getElementById('f-name').value.trim();
           const contact = document.getElementById('f-contact').value.trim();
@@ -261,21 +258,11 @@
           if (!name) { st.classList.add('is-err'); st.textContent = 'Please enter your name.'; return; }
           if (!contact) { st.classList.add('is-err'); st.textContent = 'Please enter a phone number or email.'; return; }
           if (!msg) { st.classList.add('is-err'); st.textContent = 'Please enter your enquiry or preferred day.'; return; }
-          if (!isTest) {
             st.classList.add('is-ok');
-            st.textContent = 'Preview mode: nothing was sent or stored. To book directly, call 0161 962 5765.';
-            return;
-          }
-          st.textContent = 'Sending isolated test enquiry…';
-          try {
-            const resp = await fetch('https://formsubmit.co/ajax/edebell@gmail.com', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-              body: JSON.stringify({ _subject: '[TEST] Hair Icon Ashton Preview Enquiry', name, contact, message: msg })
+            st.textContent = 'Demo only: nothing was sent or stored. To book directly, call 0161 962 5765.';
             });
             if (resp.ok) {
               st.classList.add('is-ok');
-              st.textContent = 'Test inbox delivery sent (?test=1 isolated mode). Check internal test inbox.';
               form.reset();
             } else {
               st.classList.add('is-err');

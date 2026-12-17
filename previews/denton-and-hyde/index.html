@@ -9,7 +9,7 @@
   v2.0.0 · 2026-12-17 · Bespoke Hoole Neighbourhood Storefront redesign (FIRST SITE / RESTORE candidate — listed domain dentonandhyde.co.uk has broken self-signed SSL): storefront-first hero, practical Hoole location & phone booking up front (01244 316161), native lightbox gallery, validated callback form, preview reminder, Receptionist DEMO MODE.
 -->
 <html lang="en-GB">
-<head>
+<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Denton and Hyde — Hoole, Chester (Private Preview v2.0)</title>
@@ -153,7 +153,7 @@
       <div class="wrap two" style="margin-top:0;">
         <div class="box">
           <h3 style="font-size:1.35rem;margin-bottom:.75rem;">Callback Request (Preview)</h3>
-          <form id="enq-form" novalidate>
+          <p><strong>Demo only.</strong> Use made-up details; nothing is sent or stored.</p><form id="enq-form" novalidate>
             <div class="field"><label for="f-name">Your name *</label><input id="f-name" type="text" placeholder="e.g. Claire Evans" required /></div>
             <div class="field"><label for="f-contact">Phone number *</label><input id="f-contact" type="text" placeholder="e.g. 07700 900123" required /></div>
             <div class="field"><label for="f-msg">Service &amp; preferred day *</label><textarea id="f-msg" rows="2" placeholder="e.g. Cut &amp; blow dry next Thursday" required></textarea></div>
@@ -260,14 +260,11 @@
       }
       if (rSel && rOpt) { rSel.addEventListener('change', updRem); rOpt.addEventListener('change', updRem); updRem(); }
 
-      // Validated Enquiry Form (Preview default; isolated ?test=1 only)
-      const isTest = new URLSearchParams(window.location.search).get('test') === '1';
       const form = document.getElementById('enq-form');
       const st = document.getElementById('enq-status');
       const note = document.getElementById('enq-mode-note');
-      if (isTest && note) note.textContent = 'Isolated test mode (?test=1): delivers synthetic test to internal test inbox only (never Denton & Hyde).';
       if (form) {
-        form.addEventListener('submit', async (e) => {
+        form.addEventListener('submit', (e) => {
           e.preventDefault();
           const name = document.getElementById('f-name').value.trim();
           const contact = document.getElementById('f-contact').value.trim();
@@ -276,21 +273,11 @@
           if (!name) { st.classList.add('is-err'); st.textContent = 'Please enter your name.'; return; }
           if (!contact) { st.classList.add('is-err'); st.textContent = 'Please enter a phone number or email.'; return; }
           if (!msg) { st.classList.add('is-err'); st.textContent = 'Please enter your enquiry or preferred day.'; return; }
-          if (!isTest) {
             st.classList.add('is-ok');
-            st.textContent = 'Preview mode: nothing was sent or stored. To book directly, call 01244 316161.';
-            return;
-          }
-          st.textContent = 'Sending isolated test enquiry…';
-          try {
-            const resp = await fetch('https://formsubmit.co/ajax/edebell@gmail.com', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-              body: JSON.stringify({ _subject: '[TEST] Denton & Hyde Preview Enquiry', name, contact, message: msg })
+            st.textContent = 'Demo only: nothing was sent or stored. To book directly, call 01244 316161.';
             });
             if (resp.ok) {
               st.classList.add('is-ok');
-              st.textContent = 'Test inbox delivery sent (?test=1 isolated mode). Check internal test inbox.';
               form.reset();
             } else {
               st.classList.add('is-err');

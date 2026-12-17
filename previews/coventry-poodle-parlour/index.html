@@ -10,10 +10,9 @@
   v2.0.0 · 2026-12-17 · Complete bespoke visual redesign (Heritage Signage Parlour) per Ed's direction & Claude review:
                         - Traditional British grooming parlour aesthetic: racing green double-bordered signage header, Fraunces heritage serif, friendly portrait mosaic of distinct coat types, phone-first dual-line booking (024 7667 2292 & 07908 593222).
                         - Full verified parity from coventrypoodle.co.uk: exact address (53b Albany Rd, Coventry, CV5 6JR), verified hours (Mon-Fri 7:30am-1:00pm, Sat-Sun Closed), all 7 hand-grooming services, Cash & Cheque payment notice, British Dog Grooming Association membership, 25+ years, all-hand/no-machinery & nervous-dog care, Yell/Facebook/Gallery/Contact/Policy links, Co. No. 06510719.
-                        - Adds interactive coat-type service filter, 6-8 week breed maintenance reminder (preview-only, STOP opt-out notice), validated booking/quote form (preview default; isolated ?test=1 sandbox only), and Receptionist DEMO MODE with empty-send feedback, word-boundary matching, and tappable tel:/Contact fallback links.
 -->
 <html lang="en-GB">
-<head>
+<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Coventry Poodle &amp; All Breeds Parlour Ltd — Traditional Hand Grooming (Preview v2.0)</title>
@@ -756,7 +755,7 @@
             <span class="crest-kicker">1. Request a Callback or Free Quote</span>
             <h3 style="font-size:1.5rem;color:var(--green);margin-bottom:0.35rem;">Tell us about your dog</h3>
             <p style="font-size:0.86rem;color:var(--muted);margin-bottom:1rem;">Prefer to speak now? Call <a class="tabular" href="tel:+442476672292" style="text-decoration:underline;font-weight:700;">024 7667 2292</a> or <a class="tabular" href="tel:+447908593222" style="text-decoration:underline;font-weight:700;">07908 593222</a> (Mon–Fri, 7:30am–1:00pm).</p>
-            <form id="quote-form" novalidate>
+            <p><strong>Demo only.</strong> Use made-up details; nothing is sent or stored.</p><form id="quote-form" novalidate>
               <div class="field">
                 <label for="f-name">Your name *</label>
                 <input id="f-name" type="text" placeholder="e.g. Sarah Taylor" required />
@@ -1003,15 +1002,10 @@
       rOpt.addEventListener('change', updateRem);
       updateRem();
 
-      // 3. Booking / Quote Form (Preview default; isolated ?test=1 only)
-      const isTest = new URLSearchParams(window.location.search).get('test') === '1';
       const qForm = document.getElementById('quote-form');
       const qStatus = document.getElementById('f-status');
       const qMode = document.getElementById('f-mode-note');
-      if (isTest) {
-        qMode.textContent = 'Isolated test mode (?test=1): sends a synthetic test request to the internal test inbox only (never Coventry Poodle Parlour).';
-      }
-      qForm.addEventListener('submit', async (e) => {
+      qForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const name = document.getElementById('f-name').value.trim();
         const phone = document.getElementById('f-phone').value.trim();
@@ -1022,21 +1016,11 @@
         if (!phone) { qStatus.classList.add('status-msg--err'); qStatus.textContent = 'Please enter a phone number.'; return; }
         if (!breed) { qStatus.classList.add('status-msg--err'); qStatus.textContent = 'Please choose your dog\'s breed or coat type.'; return; }
         if (!notes) { qStatus.classList.add('status-msg--err'); qStatus.textContent = 'Please tell us what service you need.'; return; }
-        if (!isTest) {
           qStatus.classList.add('status-msg--ok');
-          qStatus.textContent = 'Preview mode: nothing was sent or stored. To book directly, call 024 7667 2292 or 07908 593222 (Mon–Fri, 7:30am–1:00pm).';
-          return;
-        }
-        qStatus.textContent = 'Sending isolated test request…';
-        try {
-          const resp = await fetch('https://formsubmit.co/ajax/edebell@gmail.com', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ _subject: '[TEST] Coventry Poodle Quote Preview', name, phone, breed, notes })
+          qStatus.textContent = 'Demo only: nothing was sent or stored. To book directly, call 024 7667 2292 or 07908 593222 (Mon–Fri, 7:30am–1:00pm).';
           });
           if (resp.ok) {
             qStatus.classList.add('status-msg--ok');
-            qStatus.textContent = 'Test inbox delivery sent (?test=1 isolated mode). Check the internal test inbox to confirm receipt.';
             qForm.reset();
           } else {
             qStatus.classList.add('status-msg--err');
