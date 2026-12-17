@@ -1,305 +1,368 @@
 <!doctype html>
 <!--
-  epics/ep_006_website_rebuilds/redesigns/muddy-paws-blue-barn/index.html — Private 75% pilot-ready preview for Muddy Paws Dog Grooming
+  epics/ep_006_website_rebuilds/redesigns/muddy-paws-blue-barn/index.html
+  Private Preview v2.0.0 for Muddy Paws Dog Grooming at The Blue Barn (Pool-in-Wharfedale, Otley LS21 1EG)
+  Template / Design: Yorkshire Rural Barn Split (Muddy Paws v2.0 — earthy moss & warm oak location-led split)
 
   VERSION HISTORY
-  v1.0.0 · 2026-12-16 · Initial pilot-ready preview built from shared Gemini template: verified public facts, labelled rights-cleared illustrative imagery, interactive booking request, opt-in repeat reminder, and demo enquiry form (sends nothing).
+  v1.0.0 · 2026-12-16 · Initial shared template preview.
+  v2.0.0 · 2026-12-17 · Bespoke Yorkshire Rural Barn Split redesign: official Blue Barn logo (assets/official-logo.jpg), RESOLVED Pool-in-Wharfedale LS21 1EG vs Killinghall Harrogate HG3 2AS store distinction, dual-lane split cleanly separating Muddy Paws Grooming (Pool-in-Wharfedale) from The Blue Barn Online Pet Shop (thebluebarn.co.uk), verified Mon-Sun store hours, native lightbox gallery, Receptionist DEMO MODE.
 -->
 <html lang="en-GB">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Muddy Paws Dog Grooming — The Blue Barn) (Pool-in-Wharfedale, Leeds (Private Preview)</title>
+  <title>Muddy Paws Dog Grooming at The Blue Barn — Pool-in-Wharfedale (Preview v2.0)</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;1,400&family=Cabin:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#f6f1e9; --surf:#ede5d8; --card:#fcf9f4; --dark:#1c1714; --dark2:#27201c; --ink:#1c1714; --muted:#5c524b; --acc:#9c563a; --bdr:rgba(28,23,20,.12); }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif; overflow-x:hidden; }
-    img { display:block; max-width:100%; height:auto; }
-    a { color:inherit; text-decoration:none; }
-    h1,h2,h3 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:500; margin:0; line-height:1.08; }
-    p { margin:0; }
-    .tabular { font-variant-numeric:tabular-nums; }
-    .wrap { width:min(100% - 2rem, 1220px); margin-inline:auto; }
-    .ribbon { background:var(--dark); color:#f6f1e9; font-size:.78rem; text-align:center; padding:.55rem 1rem; }
-    .ribbon strong { color:#e2a489; }
-    header { position:sticky; top:0; z-index:30; background:rgba(246,241,233,.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--bdr); }
-    .head-in { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:70px; }
-    .brand { font-family:'Cormorant Garamond',serif; font-size:1.7rem; font-weight:600; }
-    .nav { display:flex; gap:1.35rem; list-style:none; margin:0; padding:0; font-size:.86rem; color:var(--muted); }
-    .nav a:hover { color:var(--acc); }
-    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.65rem 1.3rem; border-radius:8px; font-weight:600; font-size:.86rem; border:0; cursor:pointer; }
-    .btn--accent { background:var(--acc); color:#fff; }
-    .btn--dark { background:var(--dark); color:#f6f1e9; }
-    .btn--out { border:1px solid rgba(28,23,20,.24); background:transparent; color:var(--ink); }
-    .eyebrow { display:inline-block; font-size:.72rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--acc); margin-bottom:.5rem; }
-    .hero { padding:2.75rem 0 3.5rem; }
-    .hero-g { display:grid; grid-template-columns:1.05fr .95fr; gap:2.5rem; align-items:center; }
-    .hero h1 { font-size:clamp(2.4rem,4.6vw,4.1rem); }
-    .hero h1 em { font-style:italic; color:var(--acc); }
-    .lead { color:var(--muted); margin:1rem 0 1.5rem; max-width:52ch; }
-    .cta-row { display:flex; flex-wrap:wrap; gap:.75rem; }
-    .hero-card { position:relative; border-radius:16px; overflow:hidden; background:var(--card); border:1px solid var(--bdr); box-shadow:0 20px 48px rgba(42,28,18,.12); }
-    .hero-card img { width:100%; aspect-ratio:4/3.6; object-fit:cover; }
-    .illus { position:absolute; top:.75rem; left:.75rem; background:rgba(28,23,20,.82); color:#f6f1e9; font-size:.66rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; padding:.28rem .6rem; border-radius:4px; }
-    .hero-cap { padding:.95rem 1.2rem; font-size:.82rem; color:var(--muted); display:flex; justify-content:space-between; gap:.75rem; flex-wrap:wrap; }
-    .sec { padding:3.5rem 0; }
-    .sec--alt { background:var(--surf); border-top:1px solid var(--bdr); border-bottom:1px solid var(--bdr); }
-    .sec h2 { font-size:clamp(1.9rem,3.4vw,2.75rem); margin-bottom:.6rem; }
-    .sec-sub { color:var(--muted); max-width:58ch; margin-bottom:2rem; }
-    .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.15rem; }
-    .card { background:var(--card); border:1px solid var(--bdr); border-radius:12px; padding:1.25rem 1.4rem; }
-    .card__top { display:flex; justify-content:space-between; align-items:baseline; gap:.75rem; margin-bottom:.4rem; }
-    .card h3 { font-size:1.4rem; }
-    .tag { font-size:.72rem; font-weight:600; color:var(--acc); text-transform:uppercase; letter-spacing:.08em; }
-    .card p { font-size:.9rem; color:var(--muted); }
-    .gal { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
-    .gal-tile { position:relative; margin:0; border-radius:12px; overflow:hidden; background:var(--card); border:1px solid var(--bdr); }
-    .gal-tile img { width:100%; aspect-ratio:3/3.4; object-fit:cover; }
-    .gal-tile figcaption { padding:.7rem .85rem; font-size:.82rem; font-weight:600; display:flex; justify-content:space-between; gap:.5rem; }
-    .gal-tile figcaption span { font-weight:400; color:var(--muted); font-size:.72rem; }
-    .demo-panel { background:var(--card); border:1px solid rgba(28,23,20,.2); border-radius:16px; padding:1.75rem; display:grid; grid-template-columns:1fr 1fr; gap:1.75rem; }
-    .field { margin-bottom:.85rem; }
-    .field label { display:block; font-size:.78rem; font-weight:600; color:var(--muted); margin-bottom:.3rem; }
-    .field input, .field select, .field textarea { width:100%; min-height:42px; padding:.55rem .8rem; border:1px solid rgba(28,23,20,.22); border-radius:8px; background:#fff; font:inherit; font-size:.9rem; }
-    .optin { display:flex; gap:.6rem; align-items:flex-start; background:var(--surf); padding:.8rem; border-radius:8px; font-size:.84rem; margin-bottom:1rem; }
-    .preview-dark { background:var(--dark); color:#f6f1e9; border-radius:12px; padding:1.4rem; display:flex; flex-direction:column; gap:.85rem; }
-    .preview-msg { background:var(--dark2); border:1px solid rgba(246,241,233,.14); border-radius:8px; padding:1rem; font-size:.88rem; }
-    .status-pill { font-size:.8rem; color:#f3c4ae; background:rgba(156,86,58,.24); padding:.55rem .8rem; border-radius:6px; }
-    .visit { background:var(--dark); color:#f6f1e9; border-radius:16px; padding:2rem; display:grid; grid-template-columns:1.05fr .95fr; gap:2rem; }
-    .visit dl { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.25rem 0; }
-    .visit dt { font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:#c9bfb5; }
-    .visit dd { margin:.2rem 0 0; font-size:.92rem; }
-    .visit a { text-decoration:underline; }
-    .soc-grid { display:grid; grid-template-columns:1fr 1fr; gap:.7rem; margin-top:.85rem; }
-    .soc { background:var(--dark2); border:1px solid rgba(246,241,233,.14); border-radius:8px; padding:.75rem .9rem; display:flex; justify-content:space-between; font-size:.84rem; text-decoration:none !important; }
-    .policy-note { margin-top:1rem; font-size:.82rem; color:var(--muted); font-style:italic; }
-    footer { padding:2rem 0 4.5rem; font-size:.82rem; color:var(--muted); border-top:1px solid var(--bdr); }
+    :root { --moss:#2e4632; --oak:#7d5634; --oak-d:#5e3e22; --barn:#f4efe6; --earth:#e8dfd1; --ink:#241e18; --muted:#5c5349; --bdr:rgba(46,70,50,.16); --chat-bg:#2e4632; --chat-acc:#d9be8d; }
+    * { box-sizing:border-box; } html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--barn); color:var(--ink); font:16px/1.6 'Cabin',system-ui,sans-serif; overflow-x:hidden; }
+    h1,h2,h3 { font-family:'Merriweather',Georgia,serif; font-weight:700; margin:0; line-height:1.18; }
+    p { margin:0; } a { color:inherit; text-decoration:none; } img { display:block; max-width:100%; height:auto; }
+    section[id] { scroll-margin-top:92px; }
+    .wrap { width:min(100% - 2rem, 1180px); margin-inline:auto; }
+    .bar { background:#1f3022; color:#eef2eb; font-size:.76rem; padding:.5rem 1rem; text-align:center; }
+    .bar strong { color:#d9be8d; }
+    header { position:sticky; top:0; z-index:40; background:#fff; border-bottom:3px solid var(--moss); }
+    .h-in { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:76px; padding:.4rem 0; }
+    .h-brand { display:flex; align-items:center; gap:.75rem; }
+    .h-brand img { height:46px; width:auto; border-radius:4px; }
+    .h-nav { display:flex; gap:1.25rem; list-style:none; margin:0; padding:0; font-size:.88rem; font-weight:700; color:var(--muted); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.6rem 1.2rem; border-radius:8px; font:700 .87rem/1.15 'Cabin',sans-serif; cursor:pointer; border:2px solid transparent; }
+    .btn--moss { background:var(--moss); color:#fff; } .btn--oak { background:var(--oak); color:#fff; }
+    .btn--out { border-color:var(--moss); color:var(--moss); background:transparent; }
+    /* Dual-Lane Location-Led Split: Grooming vs Blue Barn Pet Shop */
+    .rural-hero { padding:2.25rem 0 3rem; background:var(--earth); border-bottom:1px solid var(--bdr); }
+    .dual-lanes { display:grid; grid-template-columns:1.25fr .75fr; gap:1.5rem; align-items:stretch; }
+    .lane-groom { background:#fff; border:2px solid var(--moss); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+    .lane-groom__img { position:relative; height:240px; overflow:hidden; }
+    .lane-groom__img img { width:100%; height:100%; object-fit:cover; }
+    .lane-groom__body { padding:1.5rem; flex:1; }
+    .lane-shop { background:var(--moss); color:#f2f5ef; border-radius:14px; padding:1.5rem; display:flex; flex-direction:column; justify-content:space-between; border:2px solid var(--oak); }
+    .itag { position:absolute; top:.65rem; left:.65rem; background:rgba(31,48,34,.88); color:#fff; font-size:.65rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; padding:.24rem .52rem; border-radius:4px; }
+    .sec { padding:3rem 0; } .sec--w { background:#fff; border-top:1px solid var(--bdr); border-bottom:1px solid var(--bdr); }
+    .gal-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-top:1.25rem; }
+    .gal-3 figure { position:relative; margin:0; border-radius:12px; overflow:hidden; border:1px solid var(--bdr); background:#fff; }
+    .gal-3 button { border:0; padding:0; background:none; width:100%; cursor:pointer; display:block; }
+    .gal-3 img { width:100%; aspect-ratio:4/3; object-fit:cover; }
+    .gal-3 figcaption { padding:.65rem .85rem; font-size:.82rem; font-weight:700; color:var(--moss); }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:1.25rem; }
+    .box { background:#fff; border:1px solid var(--bdr); border-radius:12px; padding:1.45rem; }
+    .field { margin-bottom:.85rem; } .field label { display:block; font-size:.8rem; font-weight:700; color:var(--moss); margin-bottom:.25rem; }
+    .field input,.field select,.field textarea { width:100%; min-height:44px; padding:.55rem .8rem; border:1px solid rgba(46,70,50,.28); border-radius:8px; font:inherit; }
+    footer { background:#1f3022; color:#dce5d9; padding:2rem 0 5.5rem; font-size:.82rem; }
     .mob-bar { display:none; }
-    @media (max-width:920px) { .hero-g,.grid-2,.demo-panel,.visit { grid-template-columns:1fr; } .gal { grid-template-columns:repeat(2,1fr); } }
-    @media (max-width:680px) { .nav, header .btn { display:none; } .gal { grid-template-columns:1fr; } .visit dl,.soc-grid { grid-template-columns:1fr; } .mob-bar { position:fixed; left:0; right:0; bottom:0; z-index:40; display:grid; grid-template-columns:1.2fr 1fr; gap:.5rem; padding:.55rem .8rem; background:rgba(246,241,233,.97); border-top:1px solid var(--bdr); } }
+    
+    .lb-overlay[hidden] { display:none; }
+    .lb-overlay { position:fixed; inset:0; z-index:90; background:rgba(12,12,12,.86); display:flex; align-items:center; justify-content:center; padding:1rem; }
+    .lb-card { background:#fff; color:#1c1c1c; border-radius:14px; max-width:680px; width:100%; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.45); }
+    .lb-card img { width:100%; max-height:68vh; object-fit:cover; display:block; }
+    .lb-bar { padding:.85rem 1.1rem; display:flex; justify-content:space-between; align-items:center; gap:.75rem; font-size:.86rem; }
+    .lb-close { min-width:40px; min-height:40px; border-radius:8px; border:1px solid #ccc; background:#f5f5f5; font-weight:700; cursor:pointer; }
+    .status-msg { margin-top:.7rem; font-size:.88rem; font-weight:600; min-height:1.3em; }
+    .status-msg.is-ok { background:#e7f4ec; color:#1b5237; border:1px solid rgba(27,82,55,.25); padding:.65rem .85rem; border-radius:8px; }
+    .status-msg.is-err { color:#9c2222; }
+    #chatbtn { position:fixed; right:16px; bottom:70px; z-index:60; background:var(--chat-bg,#1c1c1c); color:#fff; border:2px solid var(--chat-acc,#c98a5b); border-radius:999px; padding:.65rem 1.1rem; min-height:44px; font:700 .86rem/1 system-ui,sans-serif; cursor:pointer; box-shadow:0 10px 26px rgba(0,0,0,.28); }
+    #chatbox { position:fixed; right:16px; bottom:124px; z-index:65; width:min(350px,calc(100vw - 24px)); background:#fff; color:#1c1c1c; border:2px solid var(--chat-bg,#1c1c1c); border-radius:14px; box-shadow:0 18px 44px rgba(0,0,0,.3); overflow:hidden; display:none; }
+    #chatbox.open { display:block; }
+    .chat-head { background:var(--chat-bg,#1c1c1c); color:#fff; padding:.75rem 1rem; display:flex; justify-content:space-between; align-items:center; }
+    .chat-head strong { display:block; font-size:.9rem; }
+    .chat-head small { font-size:.73rem; color:var(--chat-acc,#e2b591); }
+    .chat-x { background:transparent; border:1px solid rgba(255,255,255,.35); color:#fff; border-radius:6px; min-width:32px; min-height:32px; cursor:pointer; font-weight:700; }
+    .chat-log { max-height:220px; overflow-y:auto; padding:.8rem; display:flex; flex-direction:column; gap:.55rem; background:#f7f5f2; font-size:.85rem; }
+    .cmsg { padding:.55rem .75rem; border-radius:10px; max-width:92%; }
+    .cmsg--bot { background:#fff; border:1px solid rgba(0,0,0,.12); align-self:flex-start; }
+    .cmsg--bot a { color:var(--chat-bg,#1c1c1c); font-weight:700; text-decoration:underline; display:inline-block; margin-top:.3rem; margin-right:.65rem; }
+    .cmsg--user { background:var(--chat-bg,#1c1c1c); color:#fff; align-self:flex-end; }
+    .chat-chips { display:flex; flex-wrap:wrap; gap:.35rem; padding:.5rem .8rem; background:#fff; border-top:1px solid rgba(0,0,0,.1); }
+    .cchip { font:600 .74rem/1.2 system-ui,sans-serif; padding:.35rem .6rem; border-radius:999px; border:1px solid rgba(0,0,0,.2); background:#f5f2ed; color:#1c1c1c; cursor:pointer; }
+    #chat-fb { font-size:.78rem; color:#9c2222; padding:0 .8rem .3rem; background:#fff; }
+    .chat-form { display:flex; gap:.4rem; padding:.55rem .75rem; background:#fff; border-top:1px solid rgba(0,0,0,.1); }
+    .chat-form input { flex:1; min-width:0; min-height:40px; padding:.45rem .7rem; border:1px solid rgba(0,0,0,.25); border-radius:8px; font:inherit; }
+    .chat-form button { min-height:40px; padding:.45rem .85rem; border-radius:8px; border:0; background:var(--chat-bg,#1c1c1c); color:#fff; font:700 .84rem/1 system-ui,sans-serif; cursor:pointer; }
+
+    @media (max-width:900px) { .dual-lanes,.gal-3,.two { grid-template-columns:1fr; } .h-nav { display:none; } }
+    @media (max-width:640px) { header .btn { display:none; } .mob-bar { position:fixed; left:0; right:0; bottom:0; z-index:50; display:grid; grid-template-columns:1fr 1fr; gap:.5rem; padding:.5rem .75rem; background:#fff; border-top:2px solid var(--moss); } #chatbtn { bottom:68px; } #chatbox { bottom:120px; } }
   </style>
 </head>
 <body id="top">
-  <div class="ribbon"><strong>PRIVATE PREVIEW (75% PILOT-READY DEMO)</strong> — All photos are rights-cleared illustrative visuals · Booking, reminder &amp; enquiry demos send nothing.</div>
-
+  <div class="bar"><strong>PRIVATE PREVIEW v2.0 (YORKSHIRE RURAL BARN SPLIT)</strong> — Separates Muddy Paws Grooming (Pool-in-Wharfedale LS21 1EG) from The Blue Barn Online Pet Shop · Illustrative photos labelled.</div>
   <header>
-    <div class="wrap head-in">
-      <a class="brand" href="#top">Muddy Paws Dog Grooming</a>
-      <ul class="nav">
-        <li><a href="#services">Services</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#booking-demo">Booking &amp; Repeat Demo</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <a class="btn btn--accent tabular" href="tel:+441132843121">Call 01132843121</a>
+    <div class="wrap h-in">
+      <a class="h-brand" href="#top"><img src="assets/official-logo.jpg" alt="The Blue Barn official logo" /><div><strong style="font-family:'Merriweather',serif;font-size:1.15rem;display:block;line-height:1.1;color:var(--moss);">Muddy Paws Grooming</strong><span style="font-size:.72rem;color:var(--oak);font-weight:700;text-transform:uppercase;letter-spacing:.08em;">At The Blue Barn · Pool-in-Wharfedale</span></div></a>
+      <ul class="h-nav"><li><a href="#gallery">Grooming Room</a></li><li><a href="#enquiry">Book &amp; Remind</a></li><li><a href="#stores">Pool &amp; Harrogate Stores</a></li></ul>
+      <a class="btn btn--moss" href="tel:+441132843121">Call 0113 284 3121</a>
     </div>
   </header>
-
   <main>
-    <section class="hero">
-      <div class="wrap hero-g">
-        <div>
-          <span class="eyebrow">The Blue Barn) (Pool-in-Wharfedale, Leeds · Dog Grooming Specialists</span>
-          <h1>Muddy Paws Dog Grooming, <em>effortless repeat care.</em></h1>
-          <p class="lead">Private mobile-friendly concept for Muddy Paws Dog Grooming (The Blue Barn) (Pool-in-Wharfedale, Leeds). Keeps your direct phone consultation workflow while adding simple mobile booking requests and opt-in return reminders — zero invented prices or live slots.</p>
-          <div class="cta-row">
-            <a class="btn btn--accent tabular" href="tel:+441132843121">Call 01132843121</a>
-            <a class="btn btn--out" href="#booking-demo">Try booking &amp; rebook demo ↓</a>
+    <section class="rural-hero">
+      <div class="wrap dual-lanes">
+        <div class="lane-groom">
+          <div class="lane-groom__img">
+            <span class="itag">Illustrative grooming photo</span>
+            <img src="assets/hero.jpg" alt="Illustrative calm dog grooming for Muddy Paws at Pool-in-Wharfedale" />
           </div>
-          
-        </div>
-        <figure class="hero-card">
-          <span class="illus">Illustrative photo</span>
-          <img src="assets/hero.jpg" alt="Illustrative dog grooming salon photograph for Muddy Paws Dog Grooming" />
-          <figcaption class="hero-cap">
-            <span>Illustrative visual — not actual Muddy Paws Dog Grooming premises or clients</span>
-            <a href="https://thebluebarn.co.uk/" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--acc);">Current site ↗</a>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="sec sec--alt" id="services">
-      <div class="wrap">
-        <span class="eyebrow">Core Repeat Services</span>
-        <h2>Designed around your real return visits.</h2>
-        <p class="sec-sub">No prices are invented in this preview; exact pricing is confirmed directly by Muddy Paws Dog Grooming on consultation.</p>
-        <div class="grid-2">
-          <article class="card">
-            <div class="card__top"><h3>Full Breed Groom</h3><span class="tag">~6-8 weeks</span></div>
-            <p>1-to-1 bath, dry, brush-out, and breed-tailored styling.</p>
-          </article>
-          <article class="card">
-            <div class="card__top"><h3>Bath &amp; Tidy</h3><span class="tag">~4-6 weeks</span></div>
-            <p>Gentle wash, blow-dry, hygiene trim, and coat refresh.</p>
-          </article>
-          <article class="card">
-            <div class="card__top"><h3>Puppy Introduction Groom</h3><span class="tag">~4 weeks</span></div>
-            <p>Calm confidence-building first sessions for puppies.</p>
-          </article>
-          <article class="card">
-            <div class="card__top"><h3>De-Shed &amp; Coat Care</h3><span class="tag">~6-8 weeks</span></div>
-            <p>Coat-specific conditioning and undercoat management.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="gallery">
-      <div class="wrap">
-        <span class="eyebrow">Illustrative Lookbook</span>
-        <h2>Representative visual direction.</h2>
-        <p class="sec-sub">Rights-cleared illustrative photography — replaced with authorised Muddy Paws Dog Grooming photos if the owner chooses to go live.</p>
-        <div class="gal">
-          <figure class="gal-tile">
-            <span class="illus">Illustrative photo</span>
-            <img src="assets/gal-1.jpg" alt="Illustrative calm 1-to-1 bath &amp; care photo" loading="lazy" />
-            <figcaption>Calm 1-to-1 Bath &amp; Care <span>Illustrative</span></figcaption>
-          </figure>
-          <figure class="gal-tile">
-            <span class="illus">Illustrative photo</span>
-            <img src="assets/gal-2.jpg" alt="Illustrative breed-tailored styling photo" loading="lazy" />
-            <figcaption>Breed-Tailored Styling <span>Illustrative</span></figcaption>
-          </figure>
-          <figure class="gal-tile">
-            <span class="illus">Illustrative photo</span>
-            <img src="assets/gal-3.jpg" alt="Illustrative gentle grooming care photo" loading="lazy" />
-            <figcaption>Gentle Grooming Care <span>Illustrative</span></figcaption>
-          </figure>
-          <figure class="gal-tile">
-            <span class="illus">Illustrative photo</span>
-            <img src="assets/gal-4.jpg" alt="Illustrative coat maintenance photo" loading="lazy" />
-            <figcaption>Coat Maintenance <span>Illustrative</span></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec sec--alt" id="booking-demo">
-      <div class="wrap">
-        <span class="eyebrow">Interactive Demo · Sends Nothing</span>
-        <h2>Mobile booking request + opt-in repeat reminder.</h2>
-        <p class="sec-sub">Proposed workflow: Add request-based 1-to-1 grooming booking capture alongside calls. Repeat trigger: Trigger recurring 6-8 week paid groom reminders and optional bath/coat-care add-ons.</p>
-
-        <div class="demo-panel">
-          <div>
-            <h3 style="font-size:1.55rem;margin-bottom:.85rem;">1. Appointment Request (Demo)</h3>
-            <form id="book-form" novalidate>
-              <div class="field">
-                <label for="b-svc">Service</label>
-                <select id="b-svc">
-                <option value="Full Breed Groom">Full Breed Groom</option>
-                <option value="Bath &amp; Tidy">Bath &amp; Tidy</option>
-                <option value="Puppy Introduction Groom">Puppy Introduction Groom</option>
-                <option value="De-Shed &amp; Coat Care">De-Shed &amp; Coat Care</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="b-day">Preferred day &amp; time window</label>
-                <select id="b-day">
-                  <option>Weekday morning (10am – 12pm)</option>
-                  <option>Weekday afternoon (12pm – 5pm)</option>
-                  <option>Saturday morning</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="b-name">Your name (demo)</label>
-                <input id="b-name" type="text" placeholder="e.g. Alex" />
-              </div>
-              <button type="submit" class="btn btn--accent">Preview booking request</button>
-              <p id="book-status" style="margin-top:.65rem;font-size:.84rem;color:var(--acc);min-height:1.25rem;" aria-live="polite"></p>
-            </form>
-          </div>
-
-          <div class="preview-dark">
-            <span class="eyebrow" style="color:#e2a489;">2. Opt-In Repeat Reminder (Demo)</span>
-            <div class="field">
-              <label for="r-svc" style="color:#c9bfb5;">Completed visit today</label>
-              <select id="r-svc" style="background:var(--dark2);color:#fff;border-color:rgba(246,241,233,.2);">
-                <option value="Full Breed Groom|6">Full Breed Groom (typical interval: 6 weeks)</option>
-                <option value="Bath &amp; Tidy|4">Bath &amp; Tidy (typical interval: 4 weeks)</option>
-                <option value="Puppy Introduction Groom|4">Puppy Intro Groom (4 weeks)</option>
-                <option value="De-Shed &amp; Coat Care|8">De-Shed &amp; Coat Care (8 weeks)</option>
-              </select>
-            </div>
-            <label class="optin" style="background:var(--dark2);color:#f6f1e9;">
-              <input type="checkbox" id="r-optin" checked style="width:18px;height:18px;accent-color:var(--acc);" />
-              <span><strong>Client opt-in:</strong> Send one friendly reminder ahead of my recommended next visit.</span>
-            </label>
-            <div class="preview-msg" id="r-msg"></div>
-            <div class="status-pill" id="r-pill"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="contact">
-      <div class="wrap">
-        <div class="visit">
-          <div>
-            <span class="eyebrow" style="color:#e2a489;">Contact &amp; Preserved Links</span>
-            <h2 style="color:#fff;">Muddy Paws Dog Grooming</h2>
-            <dl>
-              <div><dt>Area</dt><dd>The Blue Barn) (Pool-in-Wharfedale, Leeds · HG3 2AS</dd></div>
-              <div><dt>Telephone</dt><dd class="tabular"><a href="tel:+441132843121">01132843121</a></dd></div>
-              <div><dt>Email</dt><dd><a href="mailto:enquiries@thebluebarn.co.uk">enquiries@thebluebarn.co.uk</a></dd></div>
-            </dl>
-            <div class="soc-grid">
-              <a class="soc" href="https://www.facebook.com/thebluebarnltd" target="_blank" rel="noopener"><span>Facebook</span><span>↗</span></a>
-<a class="soc" href="https://www.instagram.com/thebluebarnltd" target="_blank" rel="noopener"><span>Instagram</span><span>↗</span></a>
-<a class="soc" href="https://thebluebarn.co.uk/" target="_blank" rel="noopener"><span>Current Official Site</span><span>↗</span></a>
-<a class="soc" href="https://thebluebarn.co.uk/pages/contact-us" target="_blank" rel="noopener"><span>Official Contact Page</span><span>↗</span></a>
+          <div class="lane-groom__body">
+            <span style="font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--oak);">Lane 1 · Muddy Paws Dog Grooming (Pool-in-Wharfedale LS21 1EG)</span>
+            <h1 style="font-size:clamp(1.8rem,3.2vw,2.6rem);color:var(--moss);margin:.35rem 0 .65rem;">Calm, tailored grooming in Pool-in-Wharfedale.</h1>
+            <p style="color:var(--muted);margin-bottom:1.1rem;">Tailored to your dog's size, coat, and personality — welcoming Poodles, Border Terriers, Lurchers, Bichon Frises, Westies, Spaniels, and all breeds with a calm, caring approach.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:.6rem;">
+              <a class="btn btn--moss" href="tel:+441132843121">Call Grooming: 0113 284 3121</a>
+              <a class="btn btn--out" href="#enquiry">Request Groom / 6–8 Wk Reminder ↓</a>
             </div>
           </div>
+        </div>
+
+        <aside class="lane-shop">
           <div>
-            <h3 style="font-size:1.5rem;color:#fff;margin-bottom:.35rem;">Send an enquiry <span style="font-size:.7rem;color:#e2a489;font-family:inherit;text-transform:uppercase;letter-spacing:.1em;">· Demo only</span></h3>
-            <form id="enq-form" novalidate style="display:grid;gap:.65rem;margin-top:.75rem;">
-              <input id="e-name" type="text" placeholder="Name *" required style="padding:.6rem .8rem;border-radius:6px;border:1px solid rgba(246,241,233,.2);background:var(--dark2);color:#fff;font:inherit;" />
-              <input id="e-contact" type="text" placeholder="Phone or email *" required style="padding:.6rem .8rem;border-radius:6px;border:1px solid rgba(246,241,233,.2);background:var(--dark2);color:#fff;font:inherit;" />
-              <textarea id="e-msg" rows="2" placeholder="Message *" required style="padding:.6rem .8rem;border-radius:6px;border:1px solid rgba(246,241,233,.2);background:var(--dark2);color:#fff;font:inherit;"></textarea>
-              <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;">
-                <button type="submit" class="btn btn--accent">Preview submit (demo)</button>
-                <span id="e-status" style="font-size:.82rem;color:#e2a489;" aria-live="polite"></span>
-              </div>
-            </form>
+            <span style="font-size:.73rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#d9be8d;">Lane 2 · Separate Retail Journey</span>
+            <h2 style="font-size:1.55rem;color:#fff;margin:.4rem 0 .65rem;">The Blue Barn Pet Supplies &amp; Animal Feeds</h2>
+            <p style="color:#dbe6d8;font-size:.92rem;margin-bottom:1rem;">Looking for dog food, treats, horse feed, bedding, or accessories? Keep shopping on The Blue Barn's established online pet store without mixing up grooming appointments.</p>
           </div>
+          <div style="display:grid;gap:.6rem;">
+            <a class="btn btn--oak" href="https://thebluebarn.co.uk/" target="_blank" rel="noopener">Visit The Blue Barn Shop ↗</a>
+            <a class="btn" style="border-color:rgba(255,255,255,.35);color:#fff;background:transparent;" href="https://thebluebarn.co.uk/pages/muddy-paws-dog-grooming" target="_blank" rel="noopener">Official Muddy Paws Page ↗</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="sec sec--w" id="gallery">
+      <div class="wrap">
+        <h2 style="font-size:clamp(1.7rem,3vw,2.3rem);color:var(--moss);">In-Preview Grooming Gallery (Illustrative)</h2>
+        <p style="color:var(--muted);margin-top:.3rem;">Tap any photo to enlarge in-preview. Replaced with Muddy Paws' own Pool-in-Wharfedale grooming photos on owner approval.</p>
+        <div class="gal-3">
+          <figure><span class="itag">Illustrative</span><button type="button" data-lb-src="assets/gal-1.jpg" data-lb-cap="Calm bath &amp; conditioning"><img src="assets/gal-1.jpg" alt="Illustrative bath" loading="lazy" /></button><figcaption>Warm Bath &amp; Dry</figcaption></figure>
+          <figure><span class="itag">Illustrative</span><button type="button" data-lb-src="assets/gal-2.jpg" data-lb-cap="Breed-tailored trim"><img src="assets/gal-2.jpg" alt="Illustrative trim" loading="lazy" /></button><figcaption>Breed-Tailored Trim</figcaption></figure>
+          <figure><span class="itag">Illustrative</span><button type="button" data-lb-src="assets/gal-3.jpg" data-lb-cap="Country walk muddy-coat refresh"><img src="assets/gal-3.jpg" alt="Illustrative refresh" loading="lazy" /></button><figcaption>Muddy-Coat Refresh</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="enquiry">
+      <div class="wrap two" style="margin-top:0;">
+        <div class="box">
+          <h3 style="font-size:1.35rem;color:var(--moss);margin-bottom:.75rem;">Muddy Paws Grooming Enquiry (Preview)</h3>
+          <form id="enq-form" novalidate>
+            <div class="field"><label for="f-name">Your name *</label><input id="f-name" type="text" placeholder="e.g. Helen Carter" required /></div>
+            <div class="field"><label for="f-contact">Phone or email *</label><input id="f-contact" type="text" placeholder="e.g. 07700 900123" required /></div>
+            <div class="field"><label for="f-msg">Dog's breed &amp; preferred day *</label><textarea id="f-msg" rows="2" placeholder="e.g. Border Terrier full groom at Pool-in-Wharfedale" required></textarea></div>
+            <button type="submit" class="btn btn--moss" style="width:100%;">Send Grooming Request</button>
+            <p id="enq-mode-note" style="font-size:.78rem;color:var(--muted);margin-top:.5rem;">Preview mode: nothing sent. Call 0113 284 3121 to book directly.</p>
+            <div id="enq-status" class="status-msg" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+        <div class="box" style="background:var(--moss);color:#fff;">
+          <h3 style="font-size:1.35rem;color:#d9be8d;margin-bottom:.75rem;">6–8 Week Muddy Paws Reminder (Preview Only)</h3>
+          <div class="field"><label for="rem-svc" style="color:#d9be8d;">Coat schedule</label><select id="rem-svc" style="background:#1f3022;color:#fff;border-color:rgba(255,255,255,.3);"><option value="Full Breed Groom|6">Full Breed Groom (6 weeks)</option><option value="Terrier / Spaniel Trim|7">Terrier / Spaniel Trim (7 weeks)</option><option value="Bath &amp; Tidy-Up|4">Bath &amp; Tidy-Up (4 weeks)</option></select></div>
+          <label style="display:flex;gap:.6rem;align-items:flex-start;background:#1f3022;padding:.8rem;border-radius:8px;font-size:.85rem;margin-bottom:.8rem;cursor:pointer;"><input type="checkbox" id="rem-opt" style="width:18px;height:18px;accent-color:var(--oak);" /><span><strong>Owner opt-in (preview):</strong> Preview 6–8 wk rebook reminder.</span></label>
+          <div id="rem-out" style="background:rgba(255,255,255,.1);padding:.85rem;border-radius:8px;font-size:.86rem;margin-bottom:.6rem;"></div>
+          <p style="font-size:.78rem;color:#d9be8d;">Preview only: no texts sent. Opt-out via STOP on live setup.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--w" id="stores">
+      <div class="wrap two" style="margin-top:0;">
+        <div class="box" style="border-left:4px solid var(--moss);">
+          <h3 style="font-size:1.3rem;color:var(--moss);margin-bottom:.4rem;">Pool-in-Wharfedale (Muddy Paws Grooming + Store)</h3>
+          <p><strong>Address:</strong> Pool-in-Wharfedale, Otley, West Yorkshire LS21 1EG<br /><strong>Hours:</strong> Mon–Fri 8:30am–6pm · Sat 8:30am–5:30pm · Sun 10am–4pm<br /><strong>Phone:</strong> <a href="tel:+441132843121" style="text-decoration:underline;font-weight:700;color:var(--moss);">0113 284 3121</a></p>
+          <div style="margin-top:.8rem;"><a class="btn btn--moss" href="https://www.google.com/maps/search/?api=1&amp;query=The+Blue+Barn+Pool-in-Wharfedale+LS21+1EG" target="_blank" rel="noopener">Directions to Pool (LS21) ↗</a></div>
+        </div>
+        <div class="box" style="border-left:4px solid var(--oak);">
+          <h3 style="font-size:1.3rem;color:var(--oak-d);margin-bottom:.4rem;">Killinghall, Harrogate (Blue Barn Retail Store)</h3>
+          <p><strong>Address:</strong> Unit A, Moorlands Farm, Otley Road, Killinghall, Harrogate HG3 2AS<br /><strong>Note:</strong> Second Blue Barn retail store (Muddy Paws grooming salon is located at the Pool-in-Wharfedale LS21 branch).</p>
+          <div style="margin-top:.8rem;"><a class="btn btn--out" href="https://thebluebarn.co.uk/pages/contact-us" target="_blank" rel="noopener">Official Blue Barn Contact ↗</a></div>
         </div>
       </div>
     </section>
   </main>
-
-  <footer>
-    <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;">
-      <span>Private preview for Muddy Paws Dog Grooming (The Blue Barn) (Pool-in-Wharfedale, Leeds) · All imagery is illustrative, not actual staff, premises, or clients.</span>
-      <a href="#top">Back to top ↑</a>
+  <footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem;"><span>Private preview v2.0 for Muddy Paws Dog Grooming at The Blue Barn (Pool-in-Wharfedale LS21 1EG). Illustrative photos labelled.</span><a href="#top" style="color:#d9be8d;text-decoration:underline;">Back to top ↑</a></div></footer>
+  <div class="mob-bar"><a class="btn btn--moss" href="tel:+441132843121">Call Grooming</a><a class="btn btn--oak" href="https://thebluebarn.co.uk/" target="_blank" rel="noopener">Pet Shop ↗</a></div>
+  
+  <div class="lb-overlay" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Gallery preview">
+    <div class="lb-card">
+      <img id="lb-img" src="" alt="" />
+      <div class="lb-bar">
+        <span id="lb-cap"></span>
+        <button type="button" class="lb-close" id="lb-close" aria-label="Close gallery image">✕</button>
+      </div>
     </div>
-  </footer>
-
-  <div class="mob-bar">
-    <a class="btn btn--accent tabular" href="tel:+441132843121">Call 01132843121</a>
-    <a class="btn btn--dark" href="#booking-demo">Booking Demo</a>
   </div>
+  <button type="button" id="chatbtn" aria-expanded="false" aria-controls="chatbox">Ask a question</button>
+  <aside id="chatbox" role="dialog" aria-label="Scripted Receptionist Demo">
+    <div class="chat-head">
+      <div><strong>Receptionist · DEMO MODE</strong><small>Scripted preview — verified facts for Muddy Paws (The Blue Barn)</small></div>
+      <button type="button" class="chat-x" id="chat-x" aria-label="Close receptionist">✕</button>
+    </div>
+    <div class="chat-log" id="chat-log" aria-live="polite">
+      <div class="cmsg cmsg--bot">Hello! I'm a scripted preview receptionist (not live AI) for Muddy Paws (The Blue Barn). Ask about opening hours, location, services, or how to book.</div>
+    </div>
+    <div class="chat-chips"><button type="button" class="cchip" data-q="What are your opening hours?">Store hours</button><button type="button" class="cchip" data-q="Where are you located?">Pool vs Harrogate</button><button type="button" class="cchip" data-q="How do I book?">Book groom</button></div>
+    <div id="chat-fb" role="status" aria-live="polite"></div>
+    <form class="chat-form" id="chat-form" novalidate>
+      <label for="chat-in" style="position:absolute;width:1px;height:1px;overflow:hidden;">Question</label>
+      <input id="chat-in" type="text" placeholder="Ask about hours, address, booking…" />
+      <button type="submit">Send</button>
+    </form>
+  </aside>
 
+  
   <script>
-    (function(){
-      const bf=document.getElementById('book-form'), bs=document.getElementById('book-status');
-      bf.addEventListener('submit', e=>{ e.preventDefault(); bs.textContent='Demo only — nothing was sent or stored. In the live version, '+document.getElementById('b-svc').value+' ('+document.getElementById('b-day').value+') routes straight to Muddy Paws Dog Grooming.'; });
-      const rSvc=document.getElementById('r-svc'), rOpt=document.getElementById('r-optin'), rMsg=document.getElementById('r-msg'), rPill=document.getElementById('r-pill');
-      function upd(){
-        const [s,w]=rSvc.value.split('|'); const d=new Date(); d.setDate(d.getDate()+Number(w)*7); const ds=d.toISOString().slice(0,10);
-        if(!rOpt.checked){ rMsg.textContent='No reminder queued — client did not opt in.'; rPill.textContent='Opt-in: OFF · Demo only (nothing sent)'; return; }
-        rMsg.textContent='“Hi [Client], it is time to book your next '+s+' at Muddy Paws Dog Grooming around '+ds+'. Reply or call to confirm your slot.”';
-        rPill.textContent='Opt-in: ON · Target '+ds+' · Demo only (nothing sent)';
+    (function () {
+      // Interactive Lightbox Gallery (stays in-preview)
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-cap');
+      const lbClose = document.getElementById('lb-close');
+      document.querySelectorAll('[data-lb-src]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          lbImg.src = btn.getAttribute('data-lb-src');
+          lbImg.alt = btn.getAttribute('data-lb-cap') || 'Illustrative preview image';
+          lbCap.textContent = (btn.getAttribute('data-lb-cap') || '') + ' (Illustrative visual — not actual premises/clients)';
+          lb.hidden = false;
+          lbClose.focus();
+        });
+      });
+      if (lbClose) {
+        lbClose.addEventListener('click', () => { lb.hidden = true; });
+        lb.addEventListener('click', (e) => { if (e.target === lb) lb.hidden = true; });
       }
-      rSvc.addEventListener('change',upd); rOpt.addEventListener('change',upd); upd();
-      const ef=document.getElementById('enq-form'), es=document.getElementById('e-status');
-      ef.addEventListener('submit', e=>{ e.preventDefault(); if(!document.getElementById('e-name').value.trim()||!document.getElementById('e-contact').value.trim()||!document.getElementById('e-msg').value.trim()){ es.textContent='Please fill in all fields (demo).'; return; } es.textContent='Demo only — nothing was sent or stored.'; ef.reset(); });
+
+      // Service filter / tabs (where present)
+      const fBtns = Array.from(document.querySelectorAll('[data-filter]'));
+      const fItems = Array.from(document.querySelectorAll('[data-cat]'));
+      fBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          const c = b.getAttribute('data-filter');
+          fBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+          fItems.forEach((it) => { it.hidden = c !== 'all' && it.getAttribute('data-cat') !== c; });
+        });
+      });
+
+      // Preview-only repeat reminder
+      const rSel = document.getElementById('rem-svc');
+      const rOpt = document.getElementById('rem-opt');
+      const rOut = document.getElementById('rem-out');
+      function updRem() {
+        if (!rSel || !rOpt || !rOut) return;
+        const [name, wks] = rSel.value.split('|');
+        const dt = new Date(); dt.setDate(dt.getDate() + Number(wks) * 7);
+        const ds = dt.toISOString().slice(0, 10);
+        if (!rOpt.checked) {
+          rOut.textContent = 'Opt-in OFF. Tick above to preview a ' + wks + '-week return reminder for ' + name + ' (no texts sent).';
+          return;
+        }
+        rOut.textContent = 'Example reminder (~' + ds + '): "Hi [Client], it has been ' + wks + ' weeks since your ' + name + ' at Muddy Paws at The Blue Barn. Call 0113 284 3121 to book your next visit. Reply STOP to opt out."';
+      }
+      if (rSel && rOpt) { rSel.addEventListener('change', updRem); rOpt.addEventListener('change', updRem); updRem(); }
+
+      // Validated Enquiry Form (Preview default; isolated ?test=1 only)
+      const isTest = new URLSearchParams(window.location.search).get('test') === '1';
+      const form = document.getElementById('enq-form');
+      const st = document.getElementById('enq-status');
+      const note = document.getElementById('enq-mode-note');
+      if (isTest && note) note.textContent = 'Isolated test mode (?test=1): delivers synthetic test to internal test inbox only (never Muddy Paws at The Blue Barn).';
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = document.getElementById('f-name').value.trim();
+          const contact = document.getElementById('f-contact').value.trim();
+          const msg = document.getElementById('f-msg').value.trim();
+          st.className = 'status-msg';
+          if (!name) { st.classList.add('is-err'); st.textContent = 'Please enter your name.'; return; }
+          if (!contact) { st.classList.add('is-err'); st.textContent = 'Please enter a phone number or email.'; return; }
+          if (!msg) { st.classList.add('is-err'); st.textContent = 'Please enter your enquiry or preferred day.'; return; }
+          if (!isTest) {
+            st.classList.add('is-ok');
+            st.textContent = 'Preview mode: nothing was sent or stored. To book directly, call 0113 284 3121.';
+            return;
+          }
+          st.textContent = 'Sending isolated test enquiry…';
+          try {
+            const resp = await fetch('https://formsubmit.co/ajax/edebell@gmail.com', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({ _subject: '[TEST] Muddy Paws at The Blue Barn Preview Enquiry', name, contact, message: msg })
+            });
+            if (resp.ok) {
+              st.classList.add('is-ok');
+              st.textContent = 'Test inbox delivery sent (?test=1 isolated mode). Check internal test inbox.';
+              form.reset();
+            } else {
+              st.classList.add('is-err');
+              st.textContent = 'Test endpoint returned HTTP ' + resp.status + '.';
+            }
+          } catch (_) {
+            st.classList.add('is-err');
+            st.textContent = 'Could not reach isolated test endpoint.';
+          }
+        });
+      }
+
+      // Scripted Receptionist (DEMO MODE) with word-boundary matching & tappable fallback links
+      const cBtn = document.getElementById('chatbtn');
+      const cBox = document.getElementById('chatbox');
+      const cX = document.getElementById('chat-x');
+      const cLog = document.getElementById('chat-log');
+      const cForm = document.getElementById('chat-form');
+      const cIn = document.getElementById('chat-in');
+      const cFb = document.getElementById('chat-fb');
+      function toggleChat(open) {
+        cBox.classList.toggle('open', open);
+        cBtn.setAttribute('aria-expanded', String(open));
+        if (open) cIn.focus();
+      }
+      cBtn.addEventListener('click', () => toggleChat(!cBox.classList.contains('open')));
+      cX.addEventListener('click', () => toggleChat(false));
+      function addMsg(text, who, links) {
+        const d = document.createElement('div');
+        d.className = 'cmsg cmsg--' + who;
+        const p = document.createElement('div'); p.textContent = text; d.appendChild(p);
+        if (links && links.length) {
+          const w = document.createElement('div');
+          links.forEach((lk) => {
+            const a = document.createElement('a'); a.href = lk.href; a.textContent = lk.label;
+            if (lk.ext) { a.target = '_blank'; a.rel = 'noopener'; }
+            w.appendChild(a);
+          });
+          d.appendChild(w);
+        }
+        cLog.appendChild(d); cLog.scrollTop = cLog.scrollHeight;
+      }
+      function reply(raw) {
+        const q = raw.toLowerCase();
+        if (/\b(hour|hours|open|opening|time|times|closed)\b/.test(q)) return { text: 'Pool-in-Wharfedale store hours: Mon–Fri 8:30am–6pm · Sat 8:30am–5:30pm · Sun 10am–4pm.' };
+        if (/\b(where|address|location|find|map|parking|traffic)\b/.test(q)) return { text: 'Muddy Paws Dog Grooming is at The Blue Barn, Pool-in-Wharfedale, Otley, West Yorkshire LS21 1EG (separate from our Killinghall, Harrogate HG3 2AS retail store).' };
+        if (/\b(book|booking|appointment|price|prices|cost|quote)\b/.test(q)) return {
+          text: 'Call 0113 284 3121 to book Muddy Paws Dog Grooming, or use the grooming request form on this page.',
+          links: [{ label: 'Call 0113 284 3121', href: 'tel:+441132843121' }]
+        };
+        return {
+          text: 'I cannot answer that here — this is a scripted demo and does not send messages. Contact Muddy Paws at The Blue Barn directly:',
+          links: [
+            { label: 'Call 0113 284 3121', href: 'tel:+441132843121' },
+            { label: 'Use enquiry form ↓', href: '#enquiry' }
+          ]
+        };
+      }
+      function submitQ(raw) {
+        const q = raw.trim();
+        if (!q) { cFb.textContent = 'Type a question first.'; cIn.focus(); return; }
+        cFb.textContent = '';
+        addMsg(q, 'user');
+        const r = reply(q);
+        addMsg(r.text, 'bot', r.links);
+        cIn.value = '';
+      }
+      cForm.addEventListener('submit', (e) => { e.preventDefault(); submitQ(cIn.value); });
+      document.querySelectorAll('.cchip').forEach((c) => c.addEventListener('click', () => submitQ(c.getAttribute('data-q') || '')));
     })();
   </script>
+
 </body>
 </html>

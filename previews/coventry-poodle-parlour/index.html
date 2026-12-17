@@ -6,6 +6,7 @@
 
   VERSION HISTORY
   v1.0.0 · 2026-12-16 · Initial preview built from shared Gemini template.
+  v2.1.0 · 2026-12-17 · Added official header logo (assets/official-logo.png) & in-preview browsable gallery with interactive lightbox modal.
   v2.0.0 · 2026-12-17 · Complete bespoke visual redesign (Heritage Signage Parlour) per Ed's direction & Claude review:
                         - Traditional British grooming parlour aesthetic: racing green double-bordered signage header, Fraunces heritage serif, friendly portrait mosaic of distinct coat types, phone-first dual-line booking (024 7667 2292 & 07908 593222).
                         - Full verified parity from coventrypoodle.co.uk: exact address (53b Albany Rd, Coventry, CV5 6JR), verified hours (Mon-Fri 7:30am-1:00pm, Sat-Sun Closed), all 7 hand-grooming services, Cash & Cheque payment notice, British Dog Grooming Association membership, 25+ years, all-hand/no-machinery & nervous-dog care, Yell/Facebook/Gallery/Contact/Policy links, Co. No. 06510719.
@@ -603,9 +604,12 @@
 
   <header>
     <div class="wrap head-in">
-      <a class="sign-brand" href="#top">
+      <a class="sign-brand" href="#top" style="flex-direction:row;align-items:center;gap:0.65rem;border-left:none;padding-left:0;">
+        <img src="assets/official-logo.png" alt="Coventry Poodle &amp; All Breeds Parlour Ltd official logo" style="height:48px;width:auto;border-radius:6px;background:#fff;padding:2px;" />
+        <span style="display:flex;flex-direction:column;">
         <span class="sign-brand__title">Coventry Poodle &amp; All Breeds Parlour</span>
         <span class="sign-brand__sub">53b Albany Rd · Coventry CV5 6JR · Est. 25+ Years</span>
+        </span>
       </a>
       <ul class="nav">
         <li><a href="#coats">Coat Types</a></li>
@@ -633,7 +637,7 @@
             </p>
             <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
               <a class="btn btn--green" href="#booking">Request a Groom / 6–8 Wk Reminder ↓</a>
-              <a class="btn btn--outline-green" href="https://www.coventrypoodle.co.uk/gallery" target="_blank" rel="noopener">Official Parlour Gallery ↗</a>
+              <a class="btn btn--outline-green" href="#gallery-preview">Browse Parlour Gallery ↓</a>
             </div>
           </div>
 
@@ -809,6 +813,42 @@
         </div>
       </div>
     </section>
+
+    
+    <!-- Native In-Preview Browsable Gallery (Lightbox stays on preview) -->
+    <section class="sec" id="gallery-preview" style="border-top:1px solid var(--bdr);">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="crest-kicker">In-Preview Gallery · Click Any Photo to Enlarge</span>
+          <h2>Browsable coat &amp; parlour gallery (illustrative preview).</h2>
+          <p class="sec-sub">Because coventrypoodle.co.uk explicitly prohibits copying photos without written consent, this preview uses rights-cleared illustrative portraits so you can browse the gallery natively on-page. Authorised client dog photos replace these on approval.</p>
+        </div>
+        <div class="coat-grid">
+          <figure class="coat-card"><span class="illus-badge">Illustrative</span><button type="button" data-lb-src="assets/hero.jpg" data-lb-cap="Poodle traditional hand-scissored finish" style="border:0;padding:0;background:none;width:100%;cursor:pointer;"><img src="assets/hero.jpg" alt="Illustrative poodle finish" /></button><figcaption><strong>Poodle Hand-Scissor</strong><span>Tap to inspect ↗</span></figcaption></figure>
+          <figure class="coat-card"><span class="illus-badge">Illustrative</span><button type="button" data-lb-src="assets/gal-1.jpg" data-lb-cap="Cockerpoo &amp; Labradoodle coat care" style="border:0;padding:0;background:none;width:100%;cursor:pointer;"><img src="assets/gal-1.jpg" alt="Illustrative cockerpoo finish" loading="lazy" /></button><figcaption><strong>Cockerpoo &amp; Doodle</strong><span>Tap to inspect ↗</span></figcaption></figure>
+          <figure class="coat-card"><span class="illus-badge">Illustrative</span><button type="button" data-lb-src="assets/gal-2.jpg" data-lb-cap="Full shampoo, conditioning &amp; hand blow-dry" style="border:0;padding:0;background:none;width:100%;cursor:pointer;"><img src="assets/gal-2.jpg" alt="Illustrative bath and hand dry" loading="lazy" /></button><figcaption><strong>Bath &amp; Hand Blow-Dry</strong><span>Tap to inspect ↗</span></figcaption></figure>
+          <figure class="coat-card"><span class="illus-badge">Illustrative</span><button type="button" data-lb-src="assets/gal-4.jpg" data-lb-cap="Gentle finishing &amp; nervous dog care" style="border:0;padding:0;background:none;width:100%;cursor:pointer;"><img src="assets/gal-4.jpg" alt="Illustrative calm dog grooming" loading="lazy" /></button><figcaption><strong>Calm Nervous Dog Care</strong><span>Tap to inspect ↗</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <div class="lb-overlay" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Gallery image preview" style="position:fixed;inset:0;z-index:90;background:rgba(12,12,12,.86);display:flex;align-items:center;justify-content:center;padding:1rem;">
+      <div style="background:#fff;color:#1c1c1c;border-radius:14px;max-width:640px;width:100%;overflow:hidden;">
+        <img id="lb-img" src="" alt="" style="width:100%;max-height:68vh;object-fit:cover;" />
+        <div style="padding:.85rem 1.1rem;display:flex;justify-content:space-between;align-items:center;gap:.75rem;font-size:.86rem;">
+          <span id="lb-cap"></span>
+          <button type="button" id="lb-close" style="min-width:40px;min-height:40px;border-radius:8px;border:1px solid #ccc;background:#f5f5f5;font-weight:700;cursor:pointer;">✕</button>
+        </div>
+      </div>
+    </div>
+    <style>.lb-overlay[hidden]{display:none !important;}</style>
+    <script>
+      (function(){
+        const lb=document.getElementById('lightbox'), img=document.getElementById('lb-img'), cap=document.getElementById('lb-cap'), x=document.getElementById('lb-close');
+        document.querySelectorAll('[data-lb-src]').forEach(b=>b.addEventListener('click',()=>{ img.src=b.getAttribute('data-lb-src'); cap.textContent=b.getAttribute('data-lb-cap')+' (Illustrative visual)'; lb.hidden=false; x.focus(); }));
+        x.addEventListener('click',()=>{ lb.hidden=true; });
+        lb.addEventListener('click',e=>{ if(e.target===lb) lb.hidden=true; });
+      })();
+    </script>
 
     <!-- Verified Local Testimonials -->
     <section class="sec" id="reviews">
