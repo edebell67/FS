@@ -3,6 +3,7 @@
   epics/ep_006_website_rebuilds/redesigns/sea-wave-salon/index.html — Redesign concept + booking calendar + AI receptionist demo for Sea Wave Hair &amp; Beauty (https://www.seawavesalon.co.uk/)
 
   VERSION HISTORY
+  v1.6.2 - Add direct contact links to chat fallback; use whole words for hours questions.
   v1.6.1 - Validate demo inputs; clarify chat capability and direct real enquiries to the salon.
   v1.6.0 - Split existing beauty booking from hair enquiries; no simulated slots or synthetic confirmations.
   v1.5.0 · 2026-12-16 · Verifier fixes: testimonials section (summaries + source link), honest chat fallback (no handoff claims), opt-out wording on reminders.
@@ -342,7 +343,28 @@ function confirmBook(){
 
 // AI receptionist (scripted demo, answers only from the salon's own published info)
 const log=$('#log');
-function say(t,who='bot'){const m=el('div','msg '+who);m.textContent=t;log.append(m);log.parentElement.scrollTop=1e6}
+function say(t,who='bot'){
+  const m=el('div','msg '+who);
+  m.textContent=typeof t==='string'?t:t.text;
+  if(who==='bot'&&typeof t==='object'&&t.contact){
+    const links=el('div','chat-fallback-actions');
+    links.style.cssText='display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px';
+    const entries=[
+      ['Call the salon','tel:+442081276116',false],
+      ['Open the salon’s contact page (external)','https://www.seawavesalon.co.uk/Contact-Us',true]
+    ];
+    entries.forEach(([label,url,external])=>{
+      const a=el('a');a.textContent=label;a.href=url;
+      a.style.cssText='text-decoration:underline;color:inherit;display:inline-flex;align-items:center;min-height:28px';
+      if(external){a.target='_blank';a.rel='noopener noreferrer'}
+      links.append(a);
+    });
+    m.append(links);
+  }
+  log.append(m);log.parentElement.scrollTop=1e6;
+}
+function contactReply(text){return {text,contact:true}}
+const hoursWords=/\b(?:today|now|opens?|opening|hours?|times?|closes?|closed|closing)\b/;
 function quick(list){const q=$('#quick');q.innerHTML='';list.forEach(t=>{const b=el('button','',t);b.type='button';b.onclick=()=>ask(t);q.append(b)})}
 function chatStart(){say(`This is a scripted preview, not the salon. I can show example answers and booking links, but I cannot send messages or make bookings.`);quick(['Prices','Are you open today?','Where are you?','Book an appointment'])}
 function hoursText(){return [1,2,3,4,5,6,0].map(d=>{const h=S.hours[d];return `${DAYS[d]}: ${h?fmtT(toM(h[0]))+'–'+fmtT(toM(h[1])):'closed'}`}).join('\n')}
@@ -352,11 +374,11 @@ function answer(q){
   const hit=allSvcs.filter(i=>i.keys&&i.keys.some(k=>s.includes(k)));
   if(hit.length)return hit.slice(0,4).map(i=>`${i.name}: ${i.price}${i.note&&/subject|range|refund|valid/i.test(i.note)?" ("+i.note.toLowerCase()+")":""}`).join('\n')+(hit.some(h=>h.consult)?'\n\n'+hit.find(h=>h.consult).consult:'')+(hit.some(h=>/voucher/i.test(h.name))?'':'\n\nWould you like to request an appointment?');
   if(/price|cost|how much|menu|list/.test(s))return 'Some popular prices:\n'+S.popular.map(n=>{const i=allSvcs.find(x=>x.name===n);return `${i.name}: ${i.price}`}).join('\n')+'\n\nThe full list is in the Services section. Want a quote for something specific?';
-  if(/today|now|open|hour|time|close|when/.test(s)){const h=S.hours[today];return (h?`Today we're open ${fmtT(toM(h[0]))}–${fmtT(toM(h[1]))}.`:`We're closed today.`)+'\n\n'+hoursText()}
+  if(hoursWords.test(s)){const h=S.hours[today];return (h?`Today we're open ${fmtT(toM(h[0]))}–${fmtT(toM(h[1]))}.`:`We're closed today.`)+'\n\n'+hoursText()}
   if(/where|address|find|park|location|direction/.test(s))return `${S.address}.\n${S.directions}`;
   if(/phone|call|number|ring|speak|human|person/.test(s))return `You can call the team on ${S.phone}. The live contact page is linked below the demo form.`;
   for(const f of S.faq)if(f.k.some(k=>s.includes(k)))return f.a;
-  return `I can't answer that one here. Please call ${S.phone} or use the salon’s live contact page. This demo does not send messages.`;
+  return contactReply("I can't answer that here. Contact the salon directly. This demo does not send messages.");
 }
 function ask(t){if(!t.trim())return;say(t,'me');const typing=el('div','msg bot','…');log.append(typing);setTimeout(()=>{typing.remove();say(answer(t))},550)}
 
@@ -399,12 +421,12 @@ if(S.mode==='request'){
 const _ans=answer;
 answer=function(q){
   const s=q.toLowerCase();
-  if(!hasHours&&/today|now|open|hour|time|close|when/.test(s)&&!/book|appointment/.test(s))return `I don't want to give you the wrong hours. Please call or send an appointment request and the salon will confirm a time.`;
+  if(!hasHours&&hoursWords.test(s)&&!/book|appointment/.test(s))return `I don't want to give you the wrong hours. Please call or send an appointment request and the salon will confirm a time.`;
   if(!S.phone&&/phone|call|number|ring|speak|human|person/.test(s))return 'Leave your name and number in an appointment request or the message form, and the salon will reply.';
   if(!S.popular.length&&/price|cost|how much|menu|list/.test(s))return 'Prices are confirmed by the salon. Colour and extensions start with a consultation. Send a request and the team will quote you when they call back.';
   if(S.mode==='request'&&/book|appointment|availab|slot/.test(s)){setTimeout(()=>openBook(),400);return 'Beauty bookings use the existing Treatwell listing. For hair appointments, contact the salon directly. I can show both routes; this demo cannot book or send anything.'}
   let a=_ans(q);
-  if(!S.phone)a=a.replace(/ Or call undefined\.|, or call undefined/g,'');
+  if(!S.phone&&typeof a==='string')a=a.replace(/ Or call undefined\.|, or call undefined/g,'');
   return a;
 };
 
