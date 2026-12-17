@@ -1,65 +1,185 @@
-<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LJM Gas Glasgow — Bishopbriggs, Glasgow (Private Preview)</title><meta name="robots" content="noindex"><style>:root{--a:#e65100;--d:#1d2a3a}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#15202b;background:#f5f6f8;line-height:1.5}
-a{color:var(--a)}.bar{background:var(--d);color:#fff;font-size:13px;padding:8px 14px;text-align:center}
-.wrap{max-width:1060px;margin:0 auto;padding:26px 18px}h2{font-size:23px;margin:0 0 12px}
-.card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow-wrap:anywhere}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.btn{display:inline-block;padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:15px;font-family:inherit}
-.p{background:var(--a);color:#fff}.w{background:#fff;color:var(--d);border:2px solid var(--a)}
-.chips span{display:inline-block;background:#fff;color:#15202b;border-radius:20px;padding:5px 12px;margin:4px 6px 0 0;font-size:13px}
-table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #e3e8ee}
-label{display:block;font-weight:600;margin:10px 0 4px}input,select,textarea{width:100%;padding:11px;border:1px solid #c8d1da;border-radius:8px;font:inherit}
-.note{font-size:13px;color:#5a6b7a}.msg{padding:10px;border-radius:8px;margin-top:10px;display:none}.ok{background:#e6f6ea;border:1px solid #9fd5ac}.err{background:#fdecea;border:1px solid #f5a8a0}
-details{background:#fff;border-radius:10px;margin:8px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}summary{padding:14px;font-weight:700;cursor:pointer}details div{padding:0 14px 14px}
-#chatbox{position:fixed;right:14px;bottom:14px;width:min(340px,calc(100vw - 28px));background:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:none;flex-direction:column;max-height:70vh;z-index:9}
-#chatlog{overflow:auto;padding:12px;flex:1;font-size:14px}#chatlog div{margin:6px 0;padding:8px 10px;border-radius:10px;max-width:90%}.u{background:#e8eef4;margin-left:auto}.a{background:#fff6d6}
-#chatbtn{position:fixed;right:14px;bottom:14px;z-index:8}footer{background:var(--d);color:#d4dce4;padding:22px 18px 96px;font-size:13px}footer a{color:#fff}
-header{background:var(--a);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
-.hero{background:var(--d);color:#fff;padding:34px 18px;text-align:center}.hero h1{margin:0 auto 8px;max-width:780px;font-size:clamp(24px,5.5vw,40px)}
-.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:#ddd}.strip div{background:#fff;padding:14px;text-align:center;font-weight:700}.ljm-header{background:#fff;padding:8px clamp(12px,3vw,22px);gap:8px 12px;border-bottom:1px solid #e3e8ee}.ljm-logo{display:block;width:clamp(108px,34vw,162px);max-width:100%;height:auto;object-fit:contain}.ljm-header .btn{background:#a83800;padding:9px 12px;white-space:nowrap}</style></head><body>
-<div class="bar">PRIVATE PREVIEW v2.0.0 by The Tech Principle — not the live site. Requests send nothing here; the receptionist is a scripted DEMO.</div>
-<header class="ljm-header"><img class="ljm-logo" src="ljm-official-logo.png" alt="LJM Gas Glasgow" width="325" height="121"><a class="btn p" href="tel:+441415715358">Call 0141 571 5358</a></header>
-<section class="hero"><div class="note" style="color:#fff;opacity:.85">Bishopbriggs, Glasgow · LJM Gas Glasgow Ltd (Co. SC584929)</div><h1>Family-run, Gas Safe registered boiler specialists</h1><p style="max-width:640px;margin:0 auto 14px">Eadie House, 74 Kirkintilloch Road, Bishopbriggs, Glasgow G64 2AH</p><p><a class="btn p" href="https://ljmgasglasgow.co.uk/gas-boiler-replacement-estimator-tool/" target="_blank" rel="noopener">Boiler replacement estimator (your existing tool) ↗</a> <a class="btn w" href="tel:+441415715358">Call 0141 571 5358</a></p></section><div class="strip"><div>Gas Safe registered</div><div>Boiler finance via credit broker (as on current site)</div><div>Landlord CP12 certificates</div><div>Over 40 years combined experience</div></div>
-<div class="wrap"><h2>Services</h2><details><summary>Boiler installation, servicing &amp; repair</summary><div><a href="https://ljmgasglasgow.co.uk/services/boiler-servicing-installation-repair/" target="_blank" rel="noopener">Full details on the current site ↗</a> · <a href="#req" data-svc="Boiler installation, servicing &amp; repair" class="pick">Request this</a></div></details><details><summary>Central heating</summary><div><a href="https://ljmgasglasgow.co.uk/services/central-heating/" target="_blank" rel="noopener">Full details on the current site ↗</a> · <a href="#req" data-svc="Central heating" class="pick">Request this</a></div></details><details><summary>Gas cooker installation</summary><div><a href="https://ljmgasglasgow.co.uk/services/gas-cooker-installation/" target="_blank" rel="noopener">Full details on the current site ↗</a> · <a href="#req" data-svc="Gas cooker installation" class="pick">Request this</a></div></details><details><summary>Gas fire installation</summary><div><a href="https://ljmgasglasgow.co.uk/services/gas-fire-installation/" target="_blank" rel="noopener">Full details on the current site ↗</a> · <a href="#req" data-svc="Gas fire installation" class="pick">Request this</a></div></details><details><summary>Power flushing</summary><div><a href="https://ljmgasglasgow.co.uk/services/power-flushing/" target="_blank" rel="noopener">Full details on the current site ↗</a> · <a href="#req" data-svc="Power flushing" class="pick">Request this</a></div></details><details><summary>Landlord certificates (CP12)</summary><div><a href="https://ljmgasglasgow.co.uk/services/landlord-certificates-cp12/" target="_blank" rel="noopener">Full details on the current site ↗</a> · <a href="#req" data-svc="Landlord certificates (CP12)" class="pick">Request this</a></div></details><p class="note">No prices are shown unless your current site publishes them.</p></div>
-<div class='wrap'><h2>What customers say</h2><div class='grid'><div class="card">“Polite, professional engineers with quick follow-up on faults.”<div class="note">Summary of a review shown on the current site</div></div><div class="card">“Kept an older boiler running without pushing a replacement.”<div class="note">Summary of a review shown on the current site</div></div><div class="card">“Main contractor for a Glasgow landlord&#x27;s lettings.”<div class="note">Summary of a review shown on the current site</div></div></div></div>
-<div class="wrap"><h2>Areas covered</h2><div class="card">Airdrie, Bellshill, Bishopbriggs, Blantyre, Coatbridge, Giffnock, Glasgow, Hamilton, Kirkintilloch, Newton Mearns, Paisley</div></div>
-<div class="wrap" id="req"><h2>Request a visit or quote</h2><div class="card"><p class="note">What this adds: Your site has a boiler estimator and contact page. Kept. New: a structured repair/service request and an opt-in annual boiler-service / CP12 renewal reminder.</p><form id="bf" novalidate><label for="nm">Name</label><input id="nm" name="nm" type="text" required><label for="ph">Phone</label><input id="ph" name="ph" type="tel" required><label for="pc">Postcode</label><input id="pc" name="pc" type="text" required><label for="urg">How urgent?</label><select id="urg" name="urgency" required><option value="">Choose…</option><option>Emergency – no heating / hot water</option><option>Repair this week</option><option>Annual service</option><option>New boiler quote</option><option>Landlord certificate</option></select><label for="svc">Service</label><select id="svc" name="service"><option value="">Choose…</option><option>Boiler installation, servicing &amp; repair</option><option>Central heating</option><option>Gas cooker installation</option><option>Gas fire installation</option><option>Power flushing</option><option>Landlord certificates (CP12)</option></select><label for="ms">Boiler make / what is happening</label><textarea id="ms" name="message" rows="3"></textarea><p class="note">Smell gas? Leave the property and call the National Gas Emergency number 0800 111 999.</p>
-<label style="font-weight:400"><input type="checkbox" id="rem" name="reminder" style="width:auto"> Remind me when my annual service / certificate is due (text or email; reply STOP to opt out). <a href="#remnote">How reminders work</a></label>
-<button class="btn p" style="margin-top:12px" type="submit">Send request</button><div class="msg" id="bok" role="status"></div></form></div>
-<p class="note" id="remnote">Reminders are not switched on in this preview — no texts or emails are sent. On the live site they go only to customers who tick the box, from LJM Gas Glasgow's own account.</p></div>
-<div class="wrap"><div class="grid"><div class="card"><h2>Opening hours</h2><table><tr><td>Hours</td><td>Not published on current site – please call</td></tr></table><p class="note">No hours are listed on ljmgasglasgow.co.uk</p></div><div class="card"><h2>Find & contact</h2><p>Eadie House, 74 Kirkintilloch Road, Bishopbriggs, Glasgow G64 2AH<br><a href="tel:+441415715358">0141 571 5358</a></p><p><a href="https://www.google.com/maps/search/?api=1&query=Eadie+House,+74+Kirkintilloch+Road,+Bishopbriggs,+Glasgow+G64+2AH" target="_blank" rel="noopener">Open in Maps ↗</a></p></div>
-<div class="card"><h2>From the current site</h2><ul><li><a href="https://ljmgasglasgow.co.uk/gas-boiler-replacement-estimator-tool/" target="_blank" rel="noopener">Boiler replacement estimator (current site) ↗</a></li><li><a href="https://ljmgasglasgow.co.uk/our-gallery-of-work-completed/" target="_blank" rel="noopener">Gallery of work ↗</a></li><li><a href="https://ljmgasglasgow.co.uk/about/" target="_blank" rel="noopener">About ↗</a></li><li><a href="https://ljmgasglasgow.co.uk/contact-us/" target="_blank" rel="noopener">Contact page (current site) ↗</a></li><li><a href="https://www.facebook.com/ljmgasglasgow" target="_blank" rel="noopener">Facebook ↗</a></li><li><a href="https://www.instagram.com/ljmgasglasgow/" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://ljmgasglasgow.co.uk/complaints/" target="_blank" rel="noopener">Complaints ↗</a></li><li><a href="https://ljmgasglasgow.co.uk/privacy-policy/" target="_blank" rel="noopener">Privacy policy ↗</a></li><li><a href="https://ljmgasglasgow.co.uk/" target="_blank" rel="noopener">Current website ↗</a></li></ul></div></div></div>
-<button id="chatbtn" class="btn p" type="button">Ask a question</button>
-<div id="chatbox" role="dialog" aria-label="Receptionist demo"><div style="padding:10px 12px;background:var(--d);color:#fff;border-radius:14px 14px 0 0;display:flex;justify-content:space-between"><b>Receptionist · DEMO MODE</b><button id="cx" type="button" style="background:none;border:0;color:#fff;cursor:pointer;font-size:15px">Close ✕</button></div>
-<div id="chatlog"><div class="a">Hi! Scripted demo: I answer from LJM Gas Glasgow's published details only. Ask about hours, location, services or booking.</div></div>
-<form id="cf" style="display:flex;gap:6px;padding:10px"><input id="ci" placeholder="Type a question" aria-label="Question"><button class="btn p" style="padding:8px 12px">Send</button></form></div>
-<footer>Private concept for LJM Gas Glasgow (LJM Gas Glasgow Ltd (Co. SC584929)). Prepared by The Tech Principle from the business's own website; nothing on this page is live. <a href="https://ljmgasglasgow.co.uk/">Current site</a></footer>
-<script>const F={"name": "LJM Gas Glasgow", "phone": "0141 571 5358", "tel": "+441415715358", "address": "Eadie House, 74 Kirkintilloch Road, Bishopbriggs, Glasgow G64 2AH", "hours": "Hours: Not published on current site \u2013 please call", "services": ["Boiler installation, servicing & repair", "Central heating", "Gas cooker installation", "Gas fire installation", "Power flushing", "Landlord certificates (CP12)"], "email": null, "primary": ["Boiler replacement estimator (your existing tool)", "https://ljmgasglasgow.co.uk/gas-boiler-replacement-estimator-tool/"]},TEST_TO="edebell@gmail.com";
-const bf=document.getElementById('bf'),ok=document.getElementById('bok');
-document.querySelectorAll('.pick').forEach(a=>a.addEventListener('click',()=>{const s=document.getElementById('svc');if(s){[...s.options].forEach(o=>{if(o.text===a.dataset.svc)s.value=o.value||o.text})}}));
-function show(t,cls){ok.className='msg '+cls;ok.style.display='block';ok.innerHTML=t}
-bf.addEventListener('submit',async ev=>{ev.preventDefault();
- const bad=[...bf.querySelectorAll('[required]')].filter(i=>!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value)));
- if(bad.length){bad[0].focus();show('Please complete: '+bad.map(i=>(bf.querySelector('label[for='+i.id+']')||{}).textContent||i.name).join(', ')+'.','err');return}
- const ref='REQ-'+Date.now().toString(36).toUpperCase();
- if(!new URLSearchParams(location.search).has('test')){show('<b>Preview receipt '+ref+'.</b> This is a request, NOT a confirmed booking. Preview mode: nothing was sent. On the live site this goes straight to '+F.name+', who contacts you to confirm.','ok');bf.reset();return}
- const data=Object.fromEntries(new FormData(bf));data._subject='[TEST] '+F.name+' request '+ref;data.reference=ref;data._template='table';data._captcha='false';
- show('Sending to test inbox…','ok');
- try{const r=await fetch('https://formsubmit.co/ajax/'+TEST_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json();if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status);
-  show('<b>Request received — reference '+ref+'.</b> NOT a confirmed booking. Delivered to the test inbox, not to the business.','ok');bf.reset()}
- catch(e){show('Sorry, the request could not be sent ('+e.message+'). Please call <a href="tel:'+F.tel+'">'+F.phone+'</a>.','err')}});
-const box=document.getElementById('chatbox'),btn=document.getElementById('chatbtn'),log=document.getElementById('chatlog');
-btn.onclick=()=>{box.style.display='flex';btn.style.display='none';document.getElementById('ci').focus()};document.getElementById('cx').onclick=()=>{box.style.display='none';btn.style.display='block'};
-function add(h,c){const d=document.createElement('div');d.className=c;d.innerHTML=h;log.appendChild(d);log.scrollTop=1e6}
-const call='<a href="tel:'+F.tel+'">call '+F.phone+'</a>',req='<a href="#req">the request form</a>';
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LJM Gas Glasgow — Bishopbriggs (Private Preview v3.0)</title><meta name="robots" content="noindex">
+<style>
+:root{--ink:#14202e;--navy:#1b3a5c;--flame:#f28c1e;--gas:#ffd400;--paper:#f7f4ee;--line:#e3ddd2;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--paper);line-height:1.55}
+.sans,button,input,select,textarea,nav,.btn,.note,.bar,table{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--navy)}img{max-width:100%;display:block}
+.bar{background:var(--ink);color:#fff;font-size:12.5px;padding:7px 14px;text-align:center}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.hd{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px}
+.hd img{height:48px;width:auto}nav{display:flex;gap:4px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:8px}nav a:hover,nav a:focus-visible{background:var(--paper)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:12px 18px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.btn:hover,.btn:focus-visible{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.f{background:var(--flame);color:#1a1206}.o{background:transparent;color:#fff;border:2px solid #fff}.n{background:var(--navy);color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:56px 16px}
+.kicker{font:600 12px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--flame)}
+h1,h2,h3{font-weight:700;line-height:1.15}h2{font-size:clamp(26px,4.2vw,38px);margin:8px 0 18px}
+/* hero: editorial split with team photo as anchor */
+.hero{background:var(--navy);color:#fff}.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center;padding-top:44px;padding-bottom:44px}
+.hero h1{font-size:clamp(30px,5.2vw,52px);margin:10px 0 14px}.hero p{opacity:.92;max-width:520px}
+.team{border-radius:16px;overflow:hidden;border:6px solid #fff;box-shadow:0 20px 50px rgba(0,0,0,.35)}.team figcaption{background:#fff;color:var(--ink);padding:8px 12px;font:13px system-ui,sans-serif}
+.trust{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}.trust img{height:54px;width:auto;background:#fff;border-radius:6px;padding:4px}
+.trust span{font:600 13px system-ui,sans-serif;background:rgba(255,255,255,.12);padding:6px 10px;border-radius:999px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hd img{height:40px}nav{display:none}}
+/* signature: boiler helper */
+.helper{background:#fff;border-radius:18px;border:1px solid var(--line);padding:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:10px 14px;cursor:pointer;font:600 14px system-ui,sans-serif;transition:all .2s var(--ease)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.answer{margin-top:16px;padding:16px;border-left:5px solid var(--flame);background:var(--paper);border-radius:8px;display:none}
+/* services as tabbed in-preview detail */
+.svc{display:grid;grid-template-columns:260px 1fr;gap:22px}.tabs{display:flex;flex-direction:column;gap:6px}
+.tab{text-align:left;border:0;background:transparent;padding:12px 14px;border-radius:10px;font:600 15px system-ui,sans-serif;cursor:pointer;color:var(--ink);border-left:4px solid transparent}
+.tab[aria-selected=true]{background:#fff;border-left-color:var(--flame);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.panel{background:#fff;border-radius:16px;padding:22px;border:1px solid var(--line)}.panel[hidden]{display:none}.panel ul{padding-left:20px}
+.price{font:700 15px system-ui,sans-serif;background:var(--gas);display:inline-block;padding:4px 10px;border-radius:6px;margin:4px 6px 4px 0}
+@media(max-width:820px){.svc{grid-template-columns:1fr}.tabs{flex-direction:row;overflow-x:auto;padding-bottom:4px}.tab{white-space:nowrap;border-left:0;border-bottom:4px solid transparent}.tab[aria-selected=true]{border-bottom-color:var(--flame)}}
+/* gallery */
+.gal{columns:4 200px;column-gap:10px}.gal button{display:block;width:100%;border:0;padding:0;margin:0 0 10px;background:none;cursor:zoom-in;border-radius:10px;overflow:hidden}
+.gal img{width:100%;height:auto;transition:transform .35s var(--ease)}.gal button:hover img,.gal button:focus-visible img{transform:scale(1.04)}
+.lb{position:fixed;inset:0;background:rgba(10,14,20,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}.lb.on{display:flex}
+.lb img{max-height:80vh;max-width:92vw;border-radius:8px}.lb .ctl{position:absolute;top:14px;right:14px;display:flex;gap:8px}.lb button{background:#fff;border:0;border-radius:999px;padding:10px 14px;font:700 14px system-ui;cursor:pointer}
+.lb .cnt{position:absolute;bottom:16px;color:#fff;font:13px system-ui}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;overflow-wrap:anywhere}
+.note{font-size:13px;color:#5d6b78}
+label{display:block;font:600 14px system-ui,sans-serif;margin:12px 0 4px}input,select,textarea{width:100%;padding:12px;border:1px solid #cfc7b8;border-radius:10px;font-size:15px;background:#fff}
+.msg{display:none;margin-top:12px;padding:12px;border-radius:10px;font:14px system-ui}.ok{background:#e8f6ec;border:1px solid #9fd5ac}.err{background:#fdecea;border:1px solid #f1a59c}
+.alert{background:var(--gas);color:#1a1206;font:600 14px system-ui;padding:10px 16px;text-align:center}
+footer{background:var(--ink);color:#cfd6de;font:13px system-ui,sans-serif}footer .wrap{padding:34px 16px 100px}footer a{color:#fff}
+#chatbtn{position:fixed;right:14px;bottom:14px;z-index:30}
+#chat{position:fixed;right:14px;bottom:14px;width:min(350px,calc(100vw - 28px));background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.3);display:none;flex-direction:column;max-height:72vh;z-index:31;font-family:system-ui,sans-serif}
+#log{overflow:auto;padding:12px;flex:1;font-size:14px}#log div{margin:6px 0;padding:8px 10px;border-radius:10px;max-width:92%}.u{background:#e8eef4;margin-left:auto}.a{background:#fff3df}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="bar">PRIVATE PREVIEW v3.0 by The Tech Principle for LJM Gas Glasgow Ltd — not the live site. Photos and logo are LJM's own, shown privately for review only. Forms send nothing; the receptionist is a scripted DEMO.</div>
+<div class="alert">Smell gas? Leave the property and call the National Gas Emergency line <a href="tel:0800111999" style="color:#1a1206">0800 111 999</a>.</div>
+<header><div class="hd"><a href="#top" aria-label="LJM Gas Glasgow home"><img src="https://ljmgasglasgow.co.uk/wp-content/uploads/2017/11/cropped-LJM-GAS-Glasgow-Logo-2b.png" alt="LJM Gas Glasgow"></a>
+<nav aria-label="Main"><a href="#helper">Boiler help</a><a href="#services">Services</a><a href="#gallery">Our work</a><a href="#team">Team</a><a href="#contact">Contact</a></nav>
+<a class="btn f" href="tel:+441415715358">0141 571 5358</a></div></header>
+<section class="hero" id="top"><div class="wrap">
+<div><div class="kicker">Bishopbriggs · Glasgow & surrounding areas</div>
+<h1>Your family-run, local gas & plumbing team — for peace of mind</h1>
+<p>Boiler installations, servicing and repairs, central heating, gas cookers and fires, and CP12 landlord certificates. Over 40 years' combined experience.</p>
+<p><a class="btn f" href="#helper">What's wrong with my boiler?</a> <a class="btn o" href="#contact">Request a visit</a></p>
+<div class="trust"><img src="https://ljmgasglasgow.co.uk/wp-content/uploads/2017/09/Gas-Safe-Logo-LJM-Gas-Glasgow-e1505737792518.png" alt="Gas Safe Register"><span>Gas Safe registered</span><span>Work guaranteed min. 1 year</span><span>Boiler finance available</span></div></div>
+<figure class="team" id="team"><img src="https://ljmgasglasgow.co.uk/wp-content/uploads/2021/01/LJM-GAS-GLASGOW-TEAM-2-1024x293.jpg" alt="Lewis McKechnie and Nicky Higgins, LJM Gas Glasgow" width="1024" height="293"><figcaption>Meet the team — Lewis McKechnie & Nicky Higgins · photo from LJM's website</figcaption></figure>
+</div></section>
+
+<section class="wrap" id="helper"><div class="kicker">New · Boiler helper</div><h2>Tell us what's happening — we'll point you to the right visit</h2>
+<div class="helper"><div class="chips" role="group" aria-label="Choose a symptom">
+<button class="chip" type="button" data-k="noheat" aria-pressed="false">No heating or hot water</button>
+<button class="chip" type="button" data-k="pressure" aria-pressed="false">Pressure keeps dropping</button>
+<button class="chip" type="button" data-k="noise" aria-pressed="false">Banging / kettling noises</button>
+<button class="chip" type="button" data-k="cold" aria-pressed="false">Radiators cold at the bottom</button>
+<button class="chip" type="button" data-k="service" aria-pressed="false">Due a yearly service</button>
+<button class="chip" type="button" data-k="old" aria-pressed="false">Boiler is old — thinking of replacing</button>
+<button class="chip" type="button" data-k="landlord" aria-pressed="false">I'm a landlord</button></div>
+<div class="answer" id="ans" aria-live="polite"></div></div></section>
+
+<section class="wrap" id="services" style="padding-top:10px"><div class="kicker">Services</div><h2>Everything you'd find on our site — now in one place</h2>
+<div class="svc"><div class="tabs" role="tablist" aria-label="Services">
+<button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">Boiler installation, servicing & repair</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">Central heating & power flushing</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">Gas cookers</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4">Gas fires</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="p5" id="t5">Landlord certificates (CP12)</button></div>
+<div>
+<div class="panel" role="tabpanel" id="p1" aria-labelledby="t1"><h3>Boilers</h3>
+<span class="price">Service £50 + VAT</span><span class="price">Repairs from £60 + VAT + parts</span><span class="price">Extra appliance £25 + VAT</span>
+<ul><li>Yearly service by Gas Safe registered engineers: clearing debris, topping up water and cleaning any attached filter.</li><li>Repairs usually take about an hour.</li><li>New boilers by accredited installers — we always visit for an inspection before quoting. Work guaranteed for a minimum of one year; cover up to 12 years on our plans.</li><li>Boiler finance through a panel of lenders, subject to age and status.</li></ul>
+<p><a class="btn n" href="#contact" data-pick="Boiler service / repair">Request a boiler visit</a> <a class="btn" style="border:2px solid var(--navy)" href="https://ljmgasglasgow.co.uk/gas-boiler-replacement-estimator-tool/" target="_blank" rel="noopener">Your boiler estimator ↗</a></p>
+<p class="note">The estimator is LJM's existing tool and is kept as an external, labelled dependency.</p></div>
+<div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><h3>Central heating & power flushing</h3><ul><li>Central heating repairs and installations.</li><li>Power flushing to clear sludge and debris from your system.</li></ul><p><a class="btn n" href="#contact" data-pick="Central heating / power flush">Request a heating visit</a></p></div>
+<div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden><h3>Gas cookers</h3><ul><li>Installation, service and repair, carried out by a Gas Safe registered engineer.</li><li>Your old cooker is removed and pipework and seals checked before the new one goes in, followed by gas safety checks on hob and oven.</li><li>Add the cooker to your yearly boiler service for £25 + VAT.</li></ul><p><a class="btn n" href="#contact" data-pick="Gas cooker">Request a cooker visit</a></p></div>
+<div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden><h3>Gas fires</h3><ul><li>Gas fire installation, service and repair.</li><li>Add a gas fire to your yearly boiler service for £25 + VAT.</li></ul><p><a class="btn n" href="#contact" data-pick="Gas fire">Request a gas fire visit</a></p></div>
+<div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden><h3>Landlord certificates (CP12)</h3><ul><li>Gas Safety Certificate, Legionella testing, PAT testing and meter readings.</li><li>We can collect keys from your agent or meet you, carry out the checks and issue the CP12 when finished.</li><li>LJM is the main lettings contractor for landlords across Glasgow.</li></ul><p><a class="btn n" href="#contact" data-pick="Landlord certificate (CP12)">Book a CP12 check</a></p></div>
+</div></div></section>
+
+<section class="wrap" id="gallery" style="padding-top:10px"><div class="kicker">Our work</div><h2>Completed installations</h2>
+<p class="note">21 photos from LJM's own gallery page, browsable here. Tap a photo to enlarge; use the arrows or your keyboard to move through them.</p>
+<div class="gal" id="gal"></div></section>
+<div class="lb" id="lb" role="dialog" aria-label="Gallery photo" aria-modal="true"><img id="lbimg" alt=""><div class="ctl"><button type="button" id="prev">‹ Prev</button><button type="button" id="next">Next ›</button><button type="button" id="close">Close ✕</button></div><div class="cnt" id="cnt"></div></div>
+
+<section class="wrap" style="padding-top:10px"><div class="kicker">Reviews</div><h2>What customers say</h2>
+<div class="grid"><div class="card">“Polite, professional engineers — and quick to follow up on a fault.”<div class="note">Summary of a Google review shown on LJM's site</div></div>
+<div class="card">“Kept an older boiler running rather than pushing a replacement.”<div class="note">Summary of a Google review</div></div>
+<div class="card">“Our main contractor for lettings across Glasgow.”<div class="note">Summary of a landlord's Google review</div></div></div></section>
+
+<section class="wrap" id="contact" style="padding-top:10px"><div class="kicker">Contact</div><h2>Request a visit or quote</h2>
+<div class="grid" style="grid-template-columns:1.3fr 1fr">
+<div class="card"><form id="bf" novalidate>
+<label for="nm">Name</label><input id="nm" name="name" required autocomplete="name">
+<label for="ph">Phone</label><input id="ph" name="phone" type="tel" required autocomplete="tel">
+<label for="pc">Postcode</label><input id="pc" name="postcode" required>
+<label for="svc">What do you need?</label><select id="svc" name="service" required><option value="">Choose…</option><option>Boiler service / repair</option><option>New boiler quote</option><option>Central heating / power flush</option><option>Gas cooker</option><option>Gas fire</option><option>Landlord certificate (CP12)</option><option>Not sure</option></select>
+<label for="ms">Boiler make, symptoms or anything else</label><textarea id="ms" name="message" rows="3"></textarea>
+<label class="sans" style="font-weight:400"><input type="checkbox" id="rem" name="reminder" style="width:auto"> Remind me when my yearly service / CP12 is due (reply STOP to opt out)</label>
+<p class="note">Reminders are not switched on in this preview — nothing is sent.</p>
+<button class="btn f" type="submit">Send request</button><div class="msg" id="bok" role="status"></div></form></div>
+<div class="card"><h3 style="margin-top:0">LJM Gas Glasgow</h3><p class="sans">Eadie House, 74 Kirkintilloch Road, Bishopbriggs, Glasgow G64 2AH<br><a href="tel:+441415715358">0141 571 5358</a></p>
+<p class="sans"><a href="https://www.google.com/maps/search/?api=1&query=74+Kirkintilloch+Road+Bishopbriggs+G64+2AH" target="_blank" rel="noopener">Open in Maps ↗</a> · <a href="https://www.facebook.com/ljmgasglasgow" target="_blank" rel="noopener">Facebook ↗</a> · <a href="https://www.instagram.com/ljmgasglasgow/" target="_blank" rel="noopener">Instagram ↗</a></p>
+<p class="note">Hours are not published on the current site — please call.</p>
+<p class="sans"><b>Areas we cover:</b> Airdrie, Bellshill, Bishopbriggs, Blantyre, Coatbridge, Giffnock, Glasgow, Hamilton, Kirkintilloch, Newton Mearns, Paisley.</p></div></div></section>
+
+<footer><div class="wrap"><img src="https://ljmgasglasgow.co.uk/wp-content/uploads/2017/11/cropped-LJM-GAS-Glasgow-Logo-2b-300x112.png" alt="LJM Gas Glasgow" style="height:46px;background:#fff;border-radius:6px;padding:4px;margin-bottom:12px">
+<p>LJM Gas Glasgow Ltd (Co. SC584929). LJM Gas Glasgow Ltd is an appointed representative of Koze Group Ltd (FCA FRN 811281) for credit broking — as stated on the current site.</p>
+<p><a href="https://ljmgasglasgow.co.uk/about/" target="_blank" rel="noopener">About ↗</a> · <a href="https://ljmgasglasgow.co.uk/complaints/" target="_blank" rel="noopener">Complaints ↗</a> · <a href="https://ljmgasglasgow.co.uk/privacy-policy/" target="_blank" rel="noopener">Privacy ↗</a> · <a href="https://ljmgasglasgow.co.uk/cookie-policy-uk/" target="_blank" rel="noopener">Cookies ↗</a> · <a href="https://ljmgasglasgow.co.uk/" target="_blank" rel="noopener">Current website ↗</a></p>
+<p>Private concept prepared by The Tech Principle from LJM's own website. Nothing on this page is live.</p></div></footer>
+
+<button id="chatbtn" class="btn n" type="button">Ask a question</button>
+<div id="chat" role="dialog" aria-label="Receptionist demo"><div style="padding:10px 12px;background:var(--ink);color:#fff;border-radius:16px 16px 0 0;display:flex;justify-content:space-between;align-items:center"><b>Receptionist · DEMO MODE</b><button id="cx" type="button" style="background:none;border:0;color:#fff;cursor:pointer;font-size:14px">Close ✕</button></div>
+<div id="log"><div class="a">Scripted demo — I answer only from LJM's published details. Ask about prices, services, areas or landlord certificates.</div></div>
+<form id="cf" style="display:flex;gap:6px;padding:10px"><input id="ci" placeholder="Type a question" aria-label="Question"><button class="btn n" style="padding:8px 14px">Send</button></form></div>
+
+<script>
+const IMG=[26,28,33,19,36,24,37,25,22,32,34,30,31,29,27,35,38,40,18,20,39].map(n=>'https://ljmgasglasgow.co.uk/wp-content/uploads/2023/10/IMG-20191003-WA00'+String(n).padStart(2,'0')+'.jpg');
+const gal=document.getElementById('gal');IMG.forEach((u,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Open photo '+(i+1)+' of '+IMG.length);b.innerHTML='<img loading="lazy" src="'+u+'" alt="LJM completed work, photo '+(i+1)+'">';b.onclick=()=>open(i);gal.appendChild(b)});
+const lb=document.getElementById('lb'),li=document.getElementById('lbimg'),cnt=document.getElementById('cnt');let cur=0;
+function open(i){cur=(i+IMG.length)%IMG.length;li.src=IMG[cur];li.alt='LJM completed work, photo '+(cur+1);cnt.textContent=(cur+1)+' / '+IMG.length+' · from LJM\'s gallery';lb.classList.add('on');document.getElementById('close').focus()}
+document.getElementById('prev').onclick=()=>open(cur-1);document.getElementById('next').onclick=()=>open(cur+1);document.getElementById('close').onclick=()=>lb.classList.remove('on');
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on')});document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')open(cur+1);if(e.key==='ArrowLeft')open(cur-1)});
+// tabs
+const tabs=[...document.querySelectorAll('.tab')];tabs.forEach((t,i)=>{t.onclick=()=>sel(i);t.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();sel((i+1)%tabs.length);tabs[(i+1)%tabs.length].focus()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();const j=(i-1+tabs.length)%tabs.length;sel(j);tabs[j].focus()}}});
+function sel(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);document.getElementById(t.getAttribute('aria-controls')).hidden=j!==i})}
+// preselect service from CTAs
+function pick(v){const s=document.getElementById('svc');s.value=v;s.dispatchEvent(new Event('change'))}
+document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>pick(a.dataset.pick)));
+// helper
+const A={noheat:['Book a repair visit','Repairs usually take about an hour and start from £60 + VAT plus parts. Check your boiler pressure gauge first; if there is no gas supply at all, check your meter.','Boiler service / repair',0],
+pressure:['Book a repair visit','Falling pressure usually means a leak or a faulty valve — an engineer will find it. Repairs from £60 + VAT plus parts.','Boiler service / repair',0],
+noise:['Ask about a power flush','Kettling and banging often come from sludge or scale. LJM offers power flushing to clear debris from the system.','Central heating / power flush',1],
+cold:['Ask about a power flush','Radiators cold at the bottom usually point to sludge build-up — a power flush clears it.','Central heating / power flush',1],
+service:['Book your yearly service','Service £50 + VAT; add a gas fire or cooker for £25 + VAT each. You can also ask for a yearly reminder.','Boiler service / repair',0],
+old:['Get a new boiler quote','Try LJM\'s own estimator for a guide price, then book the free home inspection. Work guaranteed min. 1 year, up to 12 years on LJM plans; finance available subject to status.','New boiler quote',0],
+landlord:['Book a CP12 check','Gas Safety Certificate, Legionella, PAT testing and meter readings — LJM can collect keys from your agent.','Landlord certificate (CP12)',4]};
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));const [cta,txt,svc,tab]=A[c.dataset.k];const a=document.getElementById('ans');a.style.display='block';
+a.innerHTML='<p style="margin-top:0">'+txt+'</p><a class="btn f" href="#contact" id="hgo">'+cta+'</a> <a class="btn" style="border:2px solid var(--navy)" href="#services" id="hsv">See the service details</a>';
+document.getElementById('hgo').onclick=()=>pick(svc);document.getElementById('hsv').onclick=()=>sel(tab)});
+// form
+const bf=document.getElementById('bf'),ok=document.getElementById('bok');function show(h,c){ok.className='msg '+c;ok.style.display='block';ok.innerHTML=h}
+bf.addEventListener('submit',async ev=>{ev.preventDefault();const bad=[...bf.querySelectorAll('[required]')].filter(i=>!i.value.trim());
+if(bad.length){bad[0].focus();show('Please complete: '+bad.map(i=>bf.querySelector('label[for='+i.id+']').textContent).join(', ')+'.','err');return}
+const ref='REQ-'+Date.now().toString(36).toUpperCase();
+if(!new URLSearchParams(location.search).has('test')){show('<b>Preview receipt '+ref+'.</b> This is a request, NOT a confirmed appointment. Preview mode: nothing was sent. On the live site LJM receives it and calls you back to arrange a time.','ok');bf.reset();return}
+const data=Object.fromEntries(new FormData(bf));data._subject='[TEST] LJM Gas Glasgow request '+ref;data.reference=ref;data._template='table';data._captcha='false';show('Sending to test inbox…','ok');
+try{const r=await fetch('https://formsubmit.co/ajax/edebell@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json();if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status);show('<b>Request received — reference '+ref+'.</b> NOT a confirmed appointment. Delivered to the test inbox, not to LJM.','ok');bf.reset()}
+catch(e){show('Sorry, the request could not be sent ('+e.message+'). Please call <a href="tel:+441415715358">0141 571 5358</a>.','err')}});
+// chat
+const ch=document.getElementById('chat'),cb=document.getElementById('chatbtn'),log=document.getElementById('log');
+cb.onclick=()=>{ch.style.display='flex';cb.style.display='none';document.getElementById('ci').focus()};document.getElementById('cx').onclick=()=>{ch.style.display='none';cb.style.display='inline-flex'};
+function add(h,c){const d=document.createElement('div');d.className=c;if(c==='u')d.textContent=h;else d.innerHTML=h;log.appendChild(d);log.scrollTop=1e6}
+const CALL='<a href="tel:+441415715358">call 0141 571 5358</a>',FORM='<a href="#contact">the request form</a>';
 function ans(q){q=q.toLowerCase();
- if(/hour|open|close|time|saturday|sunday|weekend/.test(q))return 'Opening hours: '+F.hours+'.';
- if(/where|address|locat|direction|park|find|area|cover/.test(q))return F.address+'.';
- if(/price|cost|how much|quote/.test(q))return 'Prices are confirmed by '+F.name+'. Use '+req+' or '+call+'.';
- if(/gas smell|smell gas|leak/.test(q))return 'If you smell gas, leave the property and call the National Gas Emergency number <a href="tel:0800111999">0800 111 999</a>.';
- if(/book|appoint|slot|mot|service|visit/.test(q))return (F.primary?'Book online via <a href="'+F.primary[1]+'" target="_blank" rel="noopener">'+F.primary[0]+'</a>, use ':'Use ')+req+' or '+call+'.';
- if(/email|contact|phone|call/.test(q))return call.charAt(0).toUpperCase()+call.slice(1)+(F.email?' or email <a href="mailto:'+F.email+'">'+F.email+'</a>':'')+'.';
- for(const s of F.services){const k=s.toLowerCase().split(/[ –,(]/)[0];if(k.length>3&&q.includes(k))return s+' is listed by '+F.name+'. Use '+req+' or '+call+'.'}
- return "I can't answer that one in this demo. Please "+call+' or use '+req+'.'}
-document.getElementById('cf').addEventListener('submit',ev=>{ev.preventDefault();const i=document.getElementById('ci'),v=i.value.trim();if(!v){add('Please type a question first.','a');return}const u=document.createElement('div');u.className='u';u.textContent=v;log.appendChild(u);add(ans(v),'a');i.value=''});
+if(/smell|leak|emergency/.test(q))return 'If you smell gas, leave the property and call <a href="tel:0800111999">0800 111 999</a>. Then '+CALL+'.';
+if(/servic/.test(q))return 'Boiler service is £50 + VAT; extra appliances £25 + VAT each. Use '+FORM+' or '+CALL+'.';
+if(/repair|broken|fault|not working/.test(q))return 'Repairs usually take about an hour and start from £60 + VAT plus parts. Use '+FORM+' or '+CALL+'.';
+if(/new boiler|replace|install|price|cost|quote|estimat/.test(q))return 'Try LJM\'s <a href="https://ljmgasglasgow.co.uk/gas-boiler-replacement-estimator-tool/" target="_blank" rel="noopener">boiler estimator</a>, then book a free home inspection via '+FORM+'.';
+if(/landlord|cp12|certificate/.test(q))return 'CP12 checks include the Gas Safety Certificate, Legionella, PAT testing and meter readings. Use '+FORM+'.';
+if(/finance|monthly|pay/.test(q))return 'Boiler finance is available through a panel of lenders, subject to age and status. Please '+CALL+'.';
+if(/area|cover|where|address/.test(q))return 'Based at 74 Kirkintilloch Road, Bishopbriggs G64 2AH. Areas: Airdrie, Bellshill, Bishopbriggs, Blantyre, Coatbridge, Giffnock, Glasgow, Hamilton, Kirkintilloch, Newton Mearns, Paisley.';
+if(/hour|open/.test(q))return 'Hours aren\'t published on LJM\'s site — please '+CALL+'.';
+if(/cooker|fire|hob/.test(q))return 'LJM installs, services and repairs gas cookers and fires. Use '+FORM+'.';
+return "I can't answer that one in this demo. Please "+CALL+' or use '+FORM+'.'}
+document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('ci'),v=i.value.trim();if(!v){add('Please type a question first.','a');return}add(v,'u');add(ans(v),'a');i.value=''});
 </script></body></html>
