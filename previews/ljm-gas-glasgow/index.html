@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en-GB"><head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LJM Gas Glasgow — Bishopbriggs (Private Preview v3.0)</title><meta name="robots" content="noindex">
 <style>
 :root{--ink:#14202e;--navy:#1b3a5c;--flame:#f28c1e;--gas:#ffd400;--paper:#f7f4ee;--line:#e3ddd2;--ease:cubic-bezier(.2,.7,.2,1)}
@@ -108,7 +108,7 @@ footer{background:var(--ink);color:#cfd6de;font:13px system-ui,sans-serif}footer
 
 <section class="wrap" id="contact" style="padding-top:10px"><div class="kicker">Contact</div><h2>Request a visit or quote</h2>
 <div class="grid" style="grid-template-columns:1.3fr 1fr">
-<div class="card"><form id="bf" novalidate>
+<div class="card"><p class="note"><strong>Demo only.</strong> Use made-up details. Nothing is sent or booked.</p><form id="bf" novalidate>
 <label for="nm">Name</label><input id="nm" name="name" required autocomplete="name">
 <label for="ph">Phone</label><input id="ph" name="phone" type="tel" required autocomplete="tel">
 <label for="pc">Postcode</label><input id="pc" name="postcode" required>
@@ -136,7 +136,7 @@ footer{background:var(--ink);color:#cfd6de;font:13px system-ui,sans-serif}footer
 const IMG=[26,28,33,19,36,24,37,25,22,32,34,30,31,29,27,35,38,40,18,20,39].map(n=>'https://ljmgasglasgow.co.uk/wp-content/uploads/2023/10/IMG-20191003-WA00'+String(n).padStart(2,'0')+'.jpg');
 const gal=document.getElementById('gal');IMG.forEach((u,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Open photo '+(i+1)+' of '+IMG.length);b.innerHTML='<img loading="lazy" src="'+u+'" alt="LJM completed work, photo '+(i+1)+'">';b.onclick=()=>open(i);gal.appendChild(b)});
 const lb=document.getElementById('lb'),li=document.getElementById('lbimg'),cnt=document.getElementById('cnt');let cur=0;
-function open(i){cur=(i+IMG.length)%IMG.length;li.src=IMG[cur];li.alt='LJM completed work, photo '+(cur+1);cnt.textContent=(cur+1)+' / '+IMG.length+' · from LJM\'s gallery';lb.classList.add('on');document.getElementById('close').focus()}
+function open(i){cur=(i+IMG.length)%IMG.length;li.src=IMG[cur];li.alt='LJM completed work, photo '+(cur+1);cnt.textContent=(cur+1)+' / '+IMG.length+' · from LJM's gallery';lb.classList.add('on');document.getElementById('close').focus()}
 document.getElementById('prev').onclick=()=>open(cur-1);document.getElementById('next').onclick=()=>open(cur+1);document.getElementById('close').onclick=()=>lb.classList.remove('on');
 lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on')});document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')open(cur+1);if(e.key==='ArrowLeft')open(cur-1)});
 // tabs
@@ -151,20 +151,17 @@ pressure:['Book a repair visit','Falling pressure usually means a leak or a faul
 noise:['Ask about a power flush','Kettling and banging often come from sludge or scale. LJM offers power flushing to clear debris from the system.','Central heating / power flush',1],
 cold:['Ask about a power flush','Radiators cold at the bottom usually point to sludge build-up — a power flush clears it.','Central heating / power flush',1],
 service:['Book your yearly service','Service £50 + VAT; add a gas fire or cooker for £25 + VAT each. You can also ask for a yearly reminder.','Boiler service / repair',0],
-old:['Get a new boiler quote','Try LJM\'s own estimator for a guide price, then book the free home inspection. Work guaranteed min. 1 year, up to 12 years on LJM plans; finance available subject to status.','New boiler quote',0],
+old:['Get a new boiler quote','Try LJM's own estimator for a guide price, then book the free home inspection. Work guaranteed min. 1 year, up to 12 years on LJM plans; finance available subject to status.','New boiler quote',0],
 landlord:['Book a CP12 check','Gas Safety Certificate, Legionella, PAT testing and meter readings — LJM can collect keys from your agent.','Landlord certificate (CP12)',4]};
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));const [cta,txt,svc,tab]=A[c.dataset.k];const a=document.getElementById('ans');a.style.display='block';
 a.innerHTML='<p style="margin-top:0">'+txt+'</p><a class="btn f" href="#contact" id="hgo">'+cta+'</a> <a class="btn" style="border:2px solid var(--navy)" href="#services" id="hsv">See the service details</a>';
 document.getElementById('hgo').onclick=()=>pick(svc);document.getElementById('hsv').onclick=()=>sel(tab)});
 // form
 const bf=document.getElementById('bf'),ok=document.getElementById('bok');function show(h,c){ok.className='msg '+c;ok.style.display='block';ok.innerHTML=h}
-bf.addEventListener('submit',async ev=>{ev.preventDefault();const bad=[...bf.querySelectorAll('[required]')].filter(i=>!i.value.trim());
+bf.addEventListener('submit',ev=>{ev.preventDefault();const bad=[...bf.querySelectorAll('[required]')].filter(i=>!i.value.trim());
 if(bad.length){bad[0].focus();show('Please complete: '+bad.map(i=>bf.querySelector('label[for='+i.id+']').textContent).join(', ')+'.','err');return}
 const ref='REQ-'+Date.now().toString(36).toUpperCase();
-if(!new URLSearchParams(location.search).has('test')){show('<b>Preview receipt '+ref+'.</b> This is a request, NOT a confirmed appointment. Preview mode: nothing was sent. On the live site LJM receives it and calls you back to arrange a time.','ok');bf.reset();return}
-const data=Object.fromEntries(new FormData(bf));data._subject='[TEST] LJM Gas Glasgow request '+ref;data.reference=ref;data._template='table';data._captcha='false';show('Sending to test inbox…','ok');
-try{const r=await fetch('https://formsubmit.co/ajax/edebell@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json();if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status);show('<b>Request received — reference '+ref+'.</b> NOT a confirmed appointment. Delivered to the test inbox, not to LJM.','ok');bf.reset()}
-catch(e){show('Sorry, the request could not be sent ('+e.message+'). Please call <a href="tel:+441415715358">0141 571 5358</a>.','err')}});
+ show('Demo reference '+ref+'. Nothing was sent or booked.','ok');bf.reset();});
 // chat
 const ch=document.getElementById('chat'),cb=document.getElementById('chatbtn'),log=document.getElementById('log');
 cb.onclick=()=>{ch.style.display='flex';cb.style.display='none';document.getElementById('ci').focus()};document.getElementById('cx').onclick=()=>{ch.style.display='none';cb.style.display='inline-flex'};
@@ -174,11 +171,11 @@ function ans(q){q=q.toLowerCase();
 if(/smell|leak|emergency/.test(q))return 'If you smell gas, leave the property and call <a href="tel:0800111999">0800 111 999</a>. Then '+CALL+'.';
 if(/servic/.test(q))return 'Boiler service is £50 + VAT; extra appliances £25 + VAT each. Use '+FORM+' or '+CALL+'.';
 if(/repair|broken|fault|not working/.test(q))return 'Repairs usually take about an hour and start from £60 + VAT plus parts. Use '+FORM+' or '+CALL+'.';
-if(/new boiler|replace|install|price|cost|quote|estimat/.test(q))return 'Try LJM\'s <a href="https://ljmgasglasgow.co.uk/gas-boiler-replacement-estimator-tool/" target="_blank" rel="noopener">boiler estimator</a>, then book a free home inspection via '+FORM+'.';
+if(/new boiler|replace|install|price|cost|quote|estimat/.test(q))return 'Try LJM's <a href="https://ljmgasglasgow.co.uk/gas-boiler-replacement-estimator-tool/" target="_blank" rel="noopener">boiler estimator</a>, then book a free home inspection via '+FORM+'.';
 if(/landlord|cp12|certificate/.test(q))return 'CP12 checks include the Gas Safety Certificate, Legionella, PAT testing and meter readings. Use '+FORM+'.';
 if(/finance|monthly|pay/.test(q))return 'Boiler finance is available through a panel of lenders, subject to age and status. Please '+CALL+'.';
 if(/area|cover|where|address/.test(q))return 'Based at 74 Kirkintilloch Road, Bishopbriggs G64 2AH. Areas: Airdrie, Bellshill, Bishopbriggs, Blantyre, Coatbridge, Giffnock, Glasgow, Hamilton, Kirkintilloch, Newton Mearns, Paisley.';
-if(/hour|open/.test(q))return 'Hours aren\'t published on LJM\'s site — please '+CALL+'.';
+if(/hour|open/.test(q))return 'Hours aren't published on LJM's site — please '+CALL+'.';
 if(/cooker|fire|hob/.test(q))return 'LJM installs, services and repairs gas cookers and fires. Use '+FORM+'.';
 return "I can't answer that one in this demo. Please "+CALL+' or use '+FORM+'.'}
 document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('ci'),v=i.value.trim();if(!v){add('Please type a question first.','a');return}add(v,'u');add(ans(v),'a');i.value=''});
