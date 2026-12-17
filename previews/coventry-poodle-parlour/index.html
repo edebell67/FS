@@ -1018,18 +1018,6 @@
         if (!notes) { qStatus.classList.add('status-msg--err'); qStatus.textContent = 'Please tell us what service you need.'; return; }
           qStatus.classList.add('status-msg--ok');
           qStatus.textContent = 'Demo only: nothing was sent or stored. To book directly, call 024 7667 2292 or 07908 593222 (Mon–Fri, 7:30am–1:00pm).';
-          });
-          if (resp.ok) {
-            qStatus.classList.add('status-msg--ok');
-            qForm.reset();
-          } else {
-            qStatus.classList.add('status-msg--err');
-            qStatus.textContent = 'Test endpoint returned HTTP ' + resp.status + '.';
-          }
-        } catch (_) {
-          qStatus.classList.add('status-msg--err');
-          qStatus.textContent = 'Could not reach the isolated test endpoint from this browser.';
-        }
       });
 
       // 4. Scripted Receptionist (DEMO MODE) with word-boundary matching & tappable fallback links

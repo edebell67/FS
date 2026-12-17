@@ -288,18 +288,6 @@
           if (!msg) { st.classList.add('is-err'); st.textContent = 'Please enter your enquiry or preferred day.'; return; }
             st.classList.add('is-ok');
             st.textContent = 'Demo only: nothing was sent or stored. To book directly, call 0191 213 1001.';
-            });
-            if (resp.ok) {
-              st.classList.add('is-ok');
-              form.reset();
-            } else {
-              st.classList.add('is-err');
-              st.textContent = 'Test endpoint returned HTTP ' + resp.status + '.';
-            }
-          } catch (_) {
-            st.classList.add('is-err');
-            st.textContent = 'Could not reach isolated test endpoint.';
-          }
         });
       }
 

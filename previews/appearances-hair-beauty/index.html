@@ -11,11 +11,10 @@
                         - Retains 5% Loyalty Program Scheme & Tue/Wed 15% OAP / 10% Student savings.
                         - Separates Kully from Klear Skin (independent Laser Hair Removal & Hydra Facials) with direct phone route (07930 578775).
                         - Adds exact street address (682 Wolverhampton Rd, Oldbury, B68 8DB), verified Mon-Sun opening hours, Google Maps directions, official gallery/testimonials/policy links, and collapsible official service page references.
-                        - Replaces generic booking pitch with evidenced add-on: Post-Colour & Treatment Maintenance Reminder (preview-only, no SMS sent) + Consultation/Callback Enquiry Form (preview mode default; isolated ?test=1 route only) + Scripted Receptionist (DEMO MODE, empty-send feedback, honest handoff).
                         - Every visible control produces a clear on-page reaction; sticky-header safe scroll-margin-top on all anchors.
 -->
 <html lang="en-GB">
-<head>
+<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Appearances Hair &amp; Beauty — Oldbury (Private Preview v2.0)</title>
@@ -1037,7 +1036,7 @@
             <p style="font-size:0.86rem;color:var(--muted);margin-bottom:1rem;">
               For instant hair &amp; beauty bookings use <a href="https://appearanceshairandbeauty.versum.com/" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--rose-dark);font-weight:600;">Versum ↗</a>. For Laser or Hydra Facials, call Kully direct on <a class="tabular" href="tel:+447930578775" style="text-decoration:underline;color:var(--sage);font-weight:600;">07930 578775</a>.
             </p>
-            <form id="enquiry-form" novalidate>
+            <p><strong>Demo only.</strong> Use made-up details; nothing is sent or stored.</p><form id="enquiry-form" novalidate>
               <div class="field">
                 <label for="q-route">Enquiry type *</label>
                 <select id="q-route" name="enquiry_type" required>
@@ -1239,16 +1238,10 @@
       remOpt.addEventListener('change', updateReminder);
       updateReminder();
 
-      // 3. Consultation Enquiry Form (Preview mode default; isolated ?test=1 sandbox only)
-      const params = new URLSearchParams(window.location.search);
-      const isTestMode = params.get('test') === '1';
       const eqForm = document.getElementById('enquiry-form');
       const eqStatus = document.getElementById('q-status');
       const eqModeNote = document.getElementById('q-mode-note');
-      if (isTestMode) {
-        eqModeNote.textContent = 'Isolated test mode (?test=1): submitting delivers a synthetic test enquiry to the internal test inbox only (never Appearances).';
-      }
-      eqForm.addEventListener('submit', async (e) => {
+      eqForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const route = document.getElementById('q-route').value.trim();
         const name = document.getElementById('q-name').value.trim();
@@ -1260,36 +1253,8 @@
           eqStatus.textContent = 'Please complete all required fields above before sending.';
           return;
         }
-        if (!isTestMode) {
           eqStatus.classList.add('form-status--ok');
-          eqStatus.textContent = 'Preview mode: nothing was sent or stored. Enquiry captured visually for "' + route + '". For live bookings use Versum or call 0121 544 4715 (Kully: 07930 578775).';
-          return;
-        }
-        eqStatus.textContent = 'Sending isolated test enquiry…';
-        try {
-          const resp = await fetch('https://formsubmit.co/ajax/edebell@gmail.com', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({
-              _subject: '[TEST] Appearances Hair & Beauty Consultation Preview',
-              enquiry_type: route,
-              name: name,
-              contact: phone,
-              message: notes
-            })
-          });
-          if (resp.ok) {
-            eqStatus.classList.add('form-status--ok');
-            eqStatus.textContent = 'Test inbox delivery sent (isolated ?test=1 mode). Check the internal test inbox to confirm receipt.';
-            eqForm.reset();
-          } else {
-            eqStatus.classList.add('form-status--err');
-            eqStatus.textContent = 'Test delivery returned HTTP ' + resp.status + '. Please verify test endpoint activation.';
-          }
-        } catch (err) {
-          eqStatus.classList.add('form-status--err');
-          eqStatus.textContent = 'Could not reach the isolated test inbox endpoint from this browser.';
-        }
+          eqStatus.textContent = 'Demo only: nothing was sent or stored. Enquiry captured visually for "' + route + '". For live bookings use Versum or call 0121 544 4715 (Kully: 07930 578775).';
       });
 
       // 4. Scripted Receptionist (DEMO MODE) with empty-input feedback & honest handoff
