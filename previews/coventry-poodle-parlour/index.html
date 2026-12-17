@@ -1,303 +1,1105 @@
 <!doctype html>
 <!--
-  epics/ep_006_website_rebuilds/redesigns/coventry-poodle-parlour/index.html — Private 75% pilot-ready preview for Coventry Poodle & All Breeds Parlour
+  epics/ep_006_website_rebuilds/redesigns/coventry-poodle-parlour/index.html
+  Private Preview v2.0 for Coventry Poodle & All Breeds Parlour Ltd (53b Albany Rd, Coventry, CV5 6JR)
+  Template / Design: Heritage Signage Parlour (Coventry Poodle v2.0 — bespoke British racing green & parchment parlour layout)
 
   VERSION HISTORY
-  v1.0.0 · 2026-12-16 · Initial pilot-ready preview built from shared Gemini template: verified public facts, labelled rights-cleared illustrative imagery, interactive booking request, opt-in repeat reminder, and demo enquiry form (sends nothing).
+  v1.0.0 · 2026-12-16 · Initial preview built from shared Gemini template.
+  v2.0.0 · 2026-12-17 · Complete bespoke visual redesign (Heritage Signage Parlour) per Ed's direction & Claude review:
+                        - Traditional British grooming parlour aesthetic: racing green double-bordered signage header, Fraunces heritage serif, friendly portrait mosaic of distinct coat types, phone-first dual-line booking (024 7667 2292 & 07908 593222).
+                        - Full verified parity from coventrypoodle.co.uk: exact address (53b Albany Rd, Coventry, CV5 6JR), verified hours (Mon-Fri 7:30am-1:00pm, Sat-Sun Closed), all 7 hand-grooming services, Cash & Cheque payment notice, British Dog Grooming Association membership, 25+ years, all-hand/no-machinery & nervous-dog care, Yell/Facebook/Gallery/Contact/Policy links, Co. No. 06510719.
+                        - Adds interactive coat-type service filter, 6-8 week breed maintenance reminder (preview-only, STOP opt-out notice), validated booking/quote form (preview default; isolated ?test=1 sandbox only), and Receptionist DEMO MODE with empty-send feedback, word-boundary matching, and tappable tel:/Contact fallback links.
 -->
 <html lang="en-GB">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Coventry Poodle &amp; All Breeds Parlour — Coventry (Private Preview)</title>
+  <title>Coventry Poodle &amp; All Breeds Parlour Ltd — Traditional Hand Grooming (Preview v2.0)</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#f6f1e9; --surf:#ede5d8; --card:#fcf9f4; --dark:#1c1714; --dark2:#27201c; --ink:#1c1714; --muted:#5c524b; --acc:#9c563a; --bdr:rgba(28,23,20,.12); }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif; overflow-x:hidden; }
-    img { display:block; max-width:100%; height:auto; }
-    a { color:inherit; text-decoration:none; }
-    h1,h2,h3 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:500; margin:0; line-height:1.08; }
-    p { margin:0; }
-    .tabular { font-variant-numeric:tabular-nums; }
-    .wrap { width:min(100% - 2rem, 1220px); margin-inline:auto; }
-    .ribbon { background:var(--dark); color:#f6f1e9; font-size:.78rem; text-align:center; padding:.55rem 1rem; }
-    .ribbon strong { color:#e2a489; }
-    header { position:sticky; top:0; z-index:30; background:rgba(246,241,233,.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--bdr); }
-    .head-in { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:70px; }
-    .brand { font-family:'Cormorant Garamond',serif; font-size:1.7rem; font-weight:600; }
-    .nav { display:flex; gap:1.35rem; list-style:none; margin:0; padding:0; font-size:.86rem; color:var(--muted); }
-    .nav a:hover { color:var(--acc); }
-    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:.65rem 1.3rem; border-radius:8px; font-weight:600; font-size:.86rem; border:0; cursor:pointer; }
-    .btn--accent { background:var(--acc); color:#fff; }
-    .btn--dark { background:var(--dark); color:#f6f1e9; }
-    .btn--out { border:1px solid rgba(28,23,20,.24); background:transparent; color:var(--ink); }
-    .eyebrow { display:inline-block; font-size:.72rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--acc); margin-bottom:.5rem; }
-    .hero { padding:2.75rem 0 3.5rem; }
-    .hero-g { display:grid; grid-template-columns:1.05fr .95fr; gap:2.5rem; align-items:center; }
-    .hero h1 { font-size:clamp(2.4rem,4.6vw,4.1rem); }
-    .hero h1 em { font-style:italic; color:var(--acc); }
-    .lead { color:var(--muted); margin:1rem 0 1.5rem; max-width:52ch; }
-    .cta-row { display:flex; flex-wrap:wrap; gap:.75rem; }
-    .hero-card { position:relative; border-radius:16px; overflow:hidden; background:var(--card); border:1px solid var(--bdr); box-shadow:0 20px 48px rgba(42,28,18,.12); }
-    .hero-card img { width:100%; aspect-ratio:4/3.6; object-fit:cover; }
-    .illus { position:absolute; top:.75rem; left:.75rem; background:rgba(28,23,20,.82); color:#f6f1e9; font-size:.66rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; padding:.28rem .6rem; border-radius:4px; }
-    .hero-cap { padding:.95rem 1.2rem; font-size:.82rem; color:var(--muted); display:flex; justify-content:space-between; gap:.75rem; flex-wrap:wrap; }
-    .sec { padding:3.5rem 0; }
-    .sec--alt { background:var(--surf); border-top:1px solid var(--bdr); border-bottom:1px solid var(--bdr); }
-    .sec h2 { font-size:clamp(1.9rem,3.4vw,2.75rem); margin-bottom:.6rem; }
-    .sec-sub { color:var(--muted); max-width:58ch; margin-bottom:2rem; }
-    .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.15rem; }
-    .card { background:var(--card); border:1px solid var(--bdr); border-radius:12px; padding:1.25rem 1.4rem; }
-    .card__top { display:flex; justify-content:space-between; align-items:baseline; gap:.75rem; margin-bottom:.4rem; }
-    .card h3 { font-size:1.4rem; }
-    .tag { font-size:.72rem; font-weight:600; color:var(--acc); text-transform:uppercase; letter-spacing:.08em; }
-    .card p { font-size:.9rem; color:var(--muted); }
-    .gal { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
-    .gal-tile { position:relative; margin:0; border-radius:12px; overflow:hidden; background:var(--card); border:1px solid var(--bdr); }
-    .gal-tile img { width:100%; aspect-ratio:3/3.4; object-fit:cover; }
-    .gal-tile figcaption { padding:.7rem .85rem; font-size:.82rem; font-weight:600; display:flex; justify-content:space-between; gap:.5rem; }
-    .gal-tile figcaption span { font-weight:400; color:var(--muted); font-size:.72rem; }
-    .demo-panel { background:var(--card); border:1px solid rgba(28,23,20,.2); border-radius:16px; padding:1.75rem; display:grid; grid-template-columns:1fr 1fr; gap:1.75rem; }
-    .field { margin-bottom:.85rem; }
-    .field label { display:block; font-size:.78rem; font-weight:600; color:var(--muted); margin-bottom:.3rem; }
-    .field input, .field select, .field textarea { width:100%; min-height:42px; padding:.55rem .8rem; border:1px solid rgba(28,23,20,.22); border-radius:8px; background:#fff; font:inherit; font-size:.9rem; }
-    .optin { display:flex; gap:.6rem; align-items:flex-start; background:var(--surf); padding:.8rem; border-radius:8px; font-size:.84rem; margin-bottom:1rem; }
-    .preview-dark { background:var(--dark); color:#f6f1e9; border-radius:12px; padding:1.4rem; display:flex; flex-direction:column; gap:.85rem; }
-    .preview-msg { background:var(--dark2); border:1px solid rgba(246,241,233,.14); border-radius:8px; padding:1rem; font-size:.88rem; }
-    .status-pill { font-size:.8rem; color:#f3c4ae; background:rgba(156,86,58,.24); padding:.55rem .8rem; border-radius:6px; }
-    .visit { background:var(--dark); color:#f6f1e9; border-radius:16px; padding:2rem; display:grid; grid-template-columns:1.05fr .95fr; gap:2rem; }
-    .visit dl { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.25rem 0; }
-    .visit dt { font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; color:#c9bfb5; }
-    .visit dd { margin:.2rem 0 0; font-size:.92rem; }
-    .visit a { text-decoration:underline; }
-    .soc-grid { display:grid; grid-template-columns:1fr 1fr; gap:.7rem; margin-top:.85rem; }
-    .soc { background:var(--dark2); border:1px solid rgba(246,241,233,.14); border-radius:8px; padding:.75rem .9rem; display:flex; justify-content:space-between; font-size:.84rem; text-decoration:none !important; }
-    .policy-note { margin-top:1rem; font-size:.82rem; color:var(--muted); font-style:italic; }
-    footer { padding:2rem 0 4.5rem; font-size:.82rem; color:var(--muted); border-top:1px solid var(--bdr); }
-    .mob-bar { display:none; }
-    @media (max-width:920px) { .hero-g,.grid-2,.demo-panel,.visit { grid-template-columns:1fr; } .gal { grid-template-columns:repeat(2,1fr); } }
-    @media (max-width:680px) { .nav, header .btn { display:none; } .gal { grid-template-columns:1fr; } .visit dl,.soc-grid { grid-template-columns:1fr; } .mob-bar { position:fixed; left:0; right:0; bottom:0; z-index:40; display:grid; grid-template-columns:1.2fr 1fr; gap:.5rem; padding:.55rem .8rem; background:rgba(246,241,233,.97); border-top:1px solid var(--bdr); } }
+    :root {
+      --green: #1b3a2e;
+      --green-deep: #132920;
+      --green-soft: #264d3e;
+      --parchment: #f8f3e8;
+      --parchment-alt: #efe8d8;
+      --cream: #fffdf8;
+      --gold: #c6953b;
+      --gold-dark: #8e661e;
+      --ink: #221e1a;
+      --muted: #595248;
+      --bdr: rgba(27, 58, 46, 0.16);
+      --bdr-gold: rgba(198, 149, 59, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--parchment);
+      color: var(--ink);
+      font: 16px/1.6 'Source Sans 3', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; margin: 0; line-height: 1.12; }
+    p { margin: 0; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .wrap { width: min(100% - 2rem, 1180px); margin-inline: auto; }
+
+    section[id], div[id="payments"], div[id="quote-panel"] { scroll-margin-top: 100px; }
+    :target { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+    /* Top preview disclosure */
+    .preview-ribbon {
+      background: var(--green-deep);
+      color: #efe9dc;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      text-align: center;
+      padding: 0.5rem 1rem;
+      border-bottom: 1px solid var(--bdr-gold);
+    }
+    .preview-ribbon strong { color: #f0c975; }
+
+    /* Heritage Signage Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--green);
+      color: var(--parchment);
+      border-bottom: 3px solid var(--gold);
+    }
+    .head-in {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      min-height: 76px;
+      padding: 0.5rem 0;
+    }
+    .sign-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.08rem;
+      border-left: 3px solid var(--gold);
+      padding-left: 0.75rem;
+    }
+    .sign-brand__title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: #fffdf8;
+      letter-spacing: 0.01em;
+    }
+    .sign-brand__sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #e6c680;
+      font-weight: 600;
+    }
+    .nav {
+      display: flex;
+      gap: 1.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #e4ddcf;
+    }
+    .nav a:hover { color: #f0c975; text-decoration: underline; }
+    .head-phones {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.6rem 1.15rem;
+      border-radius: 8px;
+      font: 700 0.88rem/1.2 'Source Sans 3', system-ui, sans-serif;
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn--gold { background: var(--gold); color: var(--green-deep); }
+    .btn--gold:hover { background: #d6a446; }
+    .btn--green { background: var(--green); color: #fff; }
+    .btn--green:hover { background: var(--green-soft); }
+    .btn--outline-gold { border-color: var(--bdr-gold); color: #fffdf8; background: rgba(255, 255, 255, 0.06); }
+    .btn--outline-gold:hover { background: rgba(255, 255, 255, 0.14); }
+    .btn--outline-green { border-color: var(--green); color: var(--green); background: transparent; }
+    .btn--outline-green:hover { background: rgba(27, 58, 46, 0.08); }
+
+    /* Traditional Parlour Crest & Portrait Grid Hero */
+    .hero {
+      padding: 2.5rem 0 3.25rem;
+      background: linear-gradient(180deg, var(--parchment-alt) 0%, var(--parchment) 100%);
+      border-bottom: 1px solid var(--bdr);
+    }
+    .signage-plaque {
+      background: var(--cream);
+      border: 2px solid var(--green);
+      box-shadow: inset 0 0 0 4px var(--cream), inset 0 0 0 5px var(--bdr-gold);
+      border-radius: 14px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 2rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+    .crest-kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.45rem;
+    }
+    .signage-plaque h1 {
+      font-size: clamp(2rem, 3.8vw, 3.15rem);
+      color: var(--green);
+      margin-bottom: 0.75rem;
+    }
+    .signage-plaque h1 em { font-style: italic; color: var(--gold-dark); }
+    .hero-copy { color: var(--muted); font-size: 1rem; max-width: 56ch; margin-bottom: 1.25rem; }
+
+    .phone-board {
+      background: var(--green);
+      color: #fffdf8;
+      border-radius: 12px;
+      padding: 1.35rem;
+      border: 2px solid var(--gold);
+    }
+    .phone-board__kicker {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #f0c975;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+    .phone-board p { font-size: 0.88rem; color: #dde6e1; margin-bottom: 0.9rem; }
+    .phone-stack { display: grid; gap: 0.55rem; }
+    .hours-chip {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.82rem;
+      color: #e6dcc8;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .hours-chip a { color: #f0c975; text-decoration: underline; font-weight: 600; }
+
+    /* Friendly Portrait Grid of Distinct Coat Types */
+    .coat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .coat-card {
+      position: relative;
+      margin: 0;
+      background: var(--cream);
+      border: 1px solid var(--bdr);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(27, 58, 46, 0.08);
+    }
+    .coat-card img {
+      width: 100%;
+      aspect-ratio: 4 / 4.3;
+      object-fit: cover;
+    }
+    .illus-badge {
+      position: absolute;
+      top: 0.65rem;
+      left: 0.65rem;
+      background: rgba(19, 41, 32, 0.88);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.55rem;
+      border-radius: 5px;
+      border: 1px solid rgba(240, 201, 117, 0.45);
+    }
+    .coat-card figcaption {
+      padding: 0.85rem 0.95rem;
+    }
+    .coat-card strong {
+      display: block;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.05rem;
+      color: var(--green);
+      margin-bottom: 0.2rem;
+    }
+    .coat-card span { font-size: 0.82rem; color: var(--muted); }
+
+    /* Sections */
+    .sec { padding: 3.25rem 0; }
+    .sec--alt { background: var(--parchment-alt); border-top: 1px solid var(--bdr); border-bottom: 1px solid var(--bdr); }
+    .sec-head { max-width: 68ch; margin-bottom: 1.5rem; }
+    .sec h2 { font-size: clamp(1.75rem, 3vw, 2.45rem); color: var(--green); margin-bottom: 0.45rem; }
+    .sec-sub { color: var(--muted); font-size: 0.96rem; }
+
+    /* Service Filter Tabs */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: 0.55rem 1.05rem;
+      border-radius: 8px;
+      border: 1px solid var(--bdr);
+      background: var(--cream);
+      color: var(--green);
+      font: 700 0.86rem/1.2 'Source Sans 3', sans-serif;
+      cursor: pointer;
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .svc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .svc-card {
+      background: var(--cream);
+      border: 1px solid var(--bdr);
+      border-top: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+    }
+    .svc-card[hidden] { display: none; }
+    .svc-card h3 { font-size: 1.2rem; color: var(--green); margin-bottom: 0.35rem; }
+    .svc-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Booking + 6-8 Week Reminder Section */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .card-box {
+      background: var(--cream);
+      border: 1px solid var(--bdr);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+    .card-box--green {
+      background: var(--green);
+      color: var(--parchment);
+      border: 2px solid var(--gold);
+    }
+    .field { margin-bottom: 0.85rem; }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.28rem;
+      color: var(--green);
+    }
+    .card-box--green .field label { color: #f0c975; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid rgba(27, 58, 46, 0.28);
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.94rem;
+    }
+    .card-box--green .field select {
+      background: var(--green-deep);
+      color: #fff;
+      border-color: var(--bdr-gold);
+    }
+    .optin-label {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      background: var(--green-deep);
+      border: 1px solid var(--bdr-gold);
+      border-radius: 10px;
+      padding: 0.85rem;
+      font-size: 0.86rem;
+      margin-bottom: 0.9rem;
+      cursor: pointer;
+    }
+    .optin-label input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--gold); flex-shrink: 0; }
+    .rem-sample {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 0.95rem;
+      font-size: 0.88rem;
+      margin-bottom: 0.75rem;
+    }
+    .rem-note {
+      font-size: 0.8rem;
+      color: #f0c975;
+      background: rgba(198, 149, 59, 0.16);
+      border: 1px solid var(--bdr-gold);
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+    }
+    .status-msg {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      min-height: 1.4em;
+    }
+    .status-msg--ok {
+      background: #e7f3ec;
+      color: #1c5338;
+      border: 1px solid rgba(28, 83, 56, 0.25);
+      padding: 0.7rem 0.85rem;
+      border-radius: 8px;
+    }
+    .status-msg--err { color: #9c2424; }
+
+    /* Testimonials */
+    .quote-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .quote-card {
+      background: var(--cream);
+      border: 1px solid var(--bdr);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+    .quote-card p { font-size: 0.9rem; color: var(--ink); font-style: italic; margin-bottom: 0.65rem; }
+    .quote-card footer { background: transparent; color: var(--green); padding: 0; font-weight: 700; font-size: 0.84rem; }
+
+    /* Visit, Hours & Links */
+    .hours-tbl { width: 100%; border-collapse: collapse; margin-top: 0.65rem; font-size: 0.92rem; }
+    .hours-tbl td { padding: 0.5rem 0; border-bottom: 1px solid var(--bdr); }
+    .hours-tbl td:last-child { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .ext-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 1rem; }
+    .ext-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      background: var(--parchment);
+      border: 1px solid var(--bdr);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .ext-btn:hover { border-color: var(--gold); background: #fff; }
+    .pay-box {
+      margin-top: 1.15rem;
+      padding: 1rem 1.15rem;
+      border-radius: 10px;
+      background: var(--parchment);
+      border: 1px solid var(--bdr);
+    }
+    .pay-box h3 { font-size: 1.15rem; color: var(--green); margin-bottom: 0.3rem; }
+    .pay-box p { font-size: 0.86rem; color: var(--muted); }
+
+    footer.site-foot {
+      background: var(--green-deep);
+      color: #dcd5c6;
+      padding: 2rem 0 5.5rem;
+      font-size: 0.82rem;
+      border-top: 3px solid var(--gold);
+    }
+    .foot-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .foot-links a { color: #f0c975; text-decoration: underline; }
+
+    /* Scripted Receptionist (DEMO MODE) */
+    #chatbtn {
+      position: fixed;
+      right: 16px;
+      bottom: 72px;
+      z-index: 60;
+      background: var(--green);
+      color: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 999px;
+      padding: 0.65rem 1.1rem;
+      min-height: 44px;
+      font: 700 0.86rem/1 'Source Sans 3', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(19, 41, 32, 0.34);
+    }
+    #chatbox {
+      position: fixed;
+      right: 16px;
+      bottom: 126px;
+      z-index: 65;
+      width: min(350px, calc(100vw - 24px));
+      background: #fff;
+      border: 2px solid var(--green);
+      border-radius: 14px;
+      box-shadow: 0 18px 44px rgba(19, 41, 32, 0.3);
+      overflow: hidden;
+      display: none;
+    }
+    #chatbox.open { display: block; }
+    .chat-head {
+      background: var(--green);
+      color: #fff;
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chat-head strong { font-size: 0.9rem; display: block; }
+    .chat-head small { font-size: 0.74rem; color: #f0c975; }
+    .chat-x {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      border-radius: 6px;
+      min-width: 32px;
+      min-height: 32px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .chat-log {
+      max-height: 230px;
+      overflow-y: auto;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      background: var(--parchment);
+      font-size: 0.86rem;
+    }
+    .msg { padding: 0.6rem 0.8rem; border-radius: 10px; max-width: 92%; }
+    .msg--bot { background: #fff; border: 1px solid var(--bdr); align-self: flex-start; }
+    .msg--bot a { color: var(--green); font-weight: 700; text-decoration: underline; display: inline-block; margin-top: 0.3rem; margin-right: 0.65rem; }
+    .msg--user { background: var(--green); color: #fff; align-self: flex-end; }
+    .chat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      padding: 0.5rem 0.85rem;
+      background: #fff;
+      border-top: 1px solid var(--bdr);
+    }
+    .chip {
+      font: 700 0.75rem/1.2 'Source Sans 3', sans-serif;
+      padding: 0.35rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--bdr);
+      background: var(--parchment);
+      color: var(--green);
+      cursor: pointer;
+    }
+    #chat-feedback {
+      font-size: 0.8rem;
+      color: #9c2424;
+      padding: 0 0.85rem 0.3rem;
+      background: #fff;
+    }
+    .chat-form {
+      display: flex;
+      gap: 0.4rem;
+      padding: 0.6rem 0.75rem;
+      background: #fff;
+      border-top: 1px solid var(--bdr);
+    }
+    .chat-form input {
+      flex: 1;
+      min-width: 0;
+      min-height: 40px;
+      padding: 0.45rem 0.7rem;
+      border: 1px solid rgba(27, 58, 46, 0.3);
+      border-radius: 8px;
+      font: inherit;
+    }
+    .chat-form button {
+      min-height: 40px;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 0;
+      background: var(--green);
+      color: #fff;
+      font: 700 0.85rem/1 'Source Sans 3', sans-serif;
+      cursor: pointer;
+    }
+
+    .mob-bar { display: none; }
+
+    @media (max-width: 960px) {
+      .signage-plaque, .two-col { grid-template-columns: 1fr; }
+      .coat-grid, .svc-grid, .quote-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav { display: none; }
+    }
+    @media (max-width: 640px) {
+      .signage-plaque { padding: 1.25rem; }
+      .head-phones .btn--outline-gold { display: none; }
+      .coat-grid, .svc-grid, .quote-grid, .ext-grid { grid-template-columns: 1fr; }
+      .mob-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+        padding: 0.5rem 0.75rem;
+        background: var(--green-deep);
+        border-top: 2px solid var(--gold);
+      }
+      .mob-bar .btn { width: 100%; font-size: 0.84rem; padding: 0.55rem 0.5rem; }
+      #chatbtn { bottom: 68px; right: 12px; }
+      #chatbox { bottom: 120px; right: 12px; }
+    }
   </style>
 </head>
 <body id="top">
-  <div class="ribbon"><strong>PRIVATE PREVIEW (75% PILOT-READY DEMO)</strong> — All photos are rights-cleared illustrative visuals · Booking, reminder &amp; enquiry demos send nothing.</div>
+  <div class="preview-ribbon">
+    <strong>PRIVATE PREVIEW v2.0 (HERITAGE PARLOUR CONCEPT)</strong> — Keeps phone-first booking (024 7667 2292 / 07908 593222) · All photos are rights-cleared illustrative visuals · Reminder &amp; chat are preview-only (nothing sent).
+  </div>
 
   <header>
     <div class="wrap head-in">
-      <a class="brand" href="#top">Coventry Poodle &amp; All Breeds Parlour</a>
+      <a class="sign-brand" href="#top">
+        <span class="sign-brand__title">Coventry Poodle &amp; All Breeds Parlour</span>
+        <span class="sign-brand__sub">53b Albany Rd · Coventry CV5 6JR · Est. 25+ Years</span>
+      </a>
       <ul class="nav">
-        <li><a href="#services">Services</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#booking-demo">Booking &amp; Repeat Demo</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#coats">Coat Types</a></li>
+        <li><a href="#services">Hand Grooming</a></li>
+        <li><a href="#booking">Book &amp; Reminders</a></li>
+        <li><a href="#visit">Hours &amp; Visit</a></li>
       </ul>
-      <a class="btn btn--accent tabular" href="tel:+442476672292">Call 024 7667 2292</a>
+      <div class="head-phones">
+        <a class="btn btn--outline-gold tabular" href="tel:+447908593222">07908 593222</a>
+        <a class="btn btn--gold tabular" href="tel:+442476672292">Call 024 7667 2292</a>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="wrap hero-g">
-        <div>
-          <span class="eyebrow">Coventry · Dog Grooming Specialists</span>
-          <h1>Coventry Poodle &amp; All Breeds Parlour, <em>effortless repeat care.</em></h1>
-          <p class="lead">Private mobile-friendly concept for Coventry Poodle &amp; All Breeds Parlour (Coventry). Keeps your direct phone consultation workflow while adding simple mobile booking requests and opt-in return reminders — zero invented prices or live slots.</p>
-          <div class="cta-row">
-            <a class="btn btn--accent tabular" href="tel:+442476672292">Call 024 7667 2292</a>
-            <a class="btn btn--out" href="#booking-demo">Try booking &amp; rebook demo ↓</a>
-          </div>
-          
-        </div>
-        <figure class="hero-card">
-          <span class="illus">Illustrative photo</span>
-          <img src="assets/hero.jpg" alt="Illustrative dog grooming salon photograph for Coventry Poodle &amp; All Breeds Parlour" />
-          <figcaption class="hero-cap">
-            <span>Illustrative visual — not actual Coventry Poodle &amp; All Breeds Parlour premises or clients</span>
-            <a href="https://www.coventrypoodle.co.uk/" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--acc);">Current site ↗</a>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="sec sec--alt" id="services">
+    <!-- Traditional Signage Plaque + Phone-First Booking Board -->
+    <section class="hero" id="coats">
       <div class="wrap">
-        <span class="eyebrow">Core Repeat Services</span>
-        <h2>Designed around your real return visits.</h2>
-        <p class="sec-sub">No prices are invented in this preview; exact pricing is confirmed directly by Coventry Poodle &amp; All Breeds Parlour on consultation.</p>
-        <div class="grid-2">
-          <article class="card">
-            <div class="card__top"><h3>Full Breed Groom</h3><span class="tag">~6-8 weeks</span></div>
-            <p>1-to-1 bath, dry, brush-out, and breed-tailored styling.</p>
-          </article>
-          <article class="card">
-            <div class="card__top"><h3>Bath &amp; Tidy</h3><span class="tag">~4-6 weeks</span></div>
-            <p>Gentle wash, blow-dry, hygiene trim, and coat refresh.</p>
-          </article>
-          <article class="card">
-            <div class="card__top"><h3>Puppy Introduction Groom</h3><span class="tag">~4 weeks</span></div>
-            <p>Calm confidence-building first sessions for puppies.</p>
-          </article>
-          <article class="card">
-            <div class="card__top"><h3>De-Shed &amp; Coat Care</h3><span class="tag">~6-8 weeks</span></div>
-            <p>Coat-specific conditioning and undercoat management.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="gallery">
-      <div class="wrap">
-        <span class="eyebrow">Illustrative Lookbook</span>
-        <h2>Representative visual direction.</h2>
-        <p class="sec-sub">Rights-cleared illustrative photography — replaced with authorised Coventry Poodle &amp; All Breeds Parlour photos if the owner chooses to go live.</p>
-        <div class="gal">
-          <figure class="gal-tile">
-            <span class="illus">Illustrative photo</span>
-            <img src="assets/gal-1.jpg" alt="Illustrative calm 1-to-1 bath &amp; care photo" loading="lazy" />
-            <figcaption>Calm 1-to-1 Bath &amp; Care <span>Illustrative</span></figcaption>
-          </figure>
-          <figure class="gal-tile">
-            <span class="illus">Illustrative photo</span>
-            <img src="assets/gal-2.jpg" alt="Illustrative breed-tailored styling photo" loading="lazy" />
-            <figcaption>Breed-Tailored Styling <span>Illustrative</span></figcaption>
-          </figure>
-          <figure class="gal-tile">
-            <span class="illus">Illustrative photo</span>
-            <img src="assets/gal-3.jpg" alt="Illustrative gentle grooming care photo" loading="lazy" />
-            <figcaption>Gentle Grooming Care <span>Illustrative</span></figcaption>
-          </figure>
-          <figure class="gal-tile">
-            <span class="illus">Illustrative photo</span>
-            <img src="assets/gal-4.jpg" alt="Illustrative coat maintenance photo" loading="lazy" />
-            <figcaption>Coat Maintenance <span>Illustrative</span></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec sec--alt" id="booking-demo">
-      <div class="wrap">
-        <span class="eyebrow">Interactive Demo · Sends Nothing</span>
-        <h2>Mobile booking request + opt-in repeat reminder.</h2>
-        <p class="sec-sub">Proposed workflow: Add breed/coat-aware booking request flow while preserving phone consultations for nervous dogs. Repeat trigger: Schedule recurring 6-8 week breed maintenance grooms with opt-in owner reminders.</p>
-
-        <div class="demo-panel">
+        <div class="signage-plaque">
           <div>
-            <h3 style="font-size:1.55rem;margin-bottom:.85rem;">1. Appointment Request (Demo)</h3>
-            <form id="book-form" novalidate>
+            <span class="crest-kicker">Members of The British Dog Grooming Association · 25+ Years</span>
+            <h1>Traditional hand grooming for <em>poodles, doodles &amp; all breeds.</em></h1>
+            <p class="hero-copy">
+              Every dog receives calm, individual, one-to-one care carried out <strong>completely by hand</strong> — no large drying machinery. Specialists in Poodles, Cockerpoos, Labradoodles, large breeds, and nervous dogs in Coventry.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+              <a class="btn btn--green" href="#booking">Request a Groom / 6–8 Wk Reminder ↓</a>
+              <a class="btn btn--outline-green" href="https://www.coventrypoodle.co.uk/gallery" target="_blank" rel="noopener">Official Parlour Gallery ↗</a>
+            </div>
+          </div>
+
+          <div class="phone-board">
+            <span class="phone-board__kicker">Phone-First Appointments (Direct)</span>
+            <p>Call our friendly team directly to discuss your dog's coat, nervous temperament, or to book your next groom:</p>
+            <div class="phone-stack">
+              <a class="btn btn--gold tabular" href="tel:+442476672292">Landline: 024 7667 2292</a>
+              <a class="btn btn--outline-gold tabular" href="tel:+447908593222">Mobile: 07908 593222</a>
+            </div>
+            <div class="hours-chip">
+              <span>Mon–Fri: 7:30am – 1:00pm</span>
+              <a href="#payments">Cash &amp; Cheque ↘</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Friendly Portrait Grid of Distinct Coat Types -->
+        <div class="coat-grid" aria-label="Illustrative coat type portraits">
+          <figure class="coat-card">
+            <span class="illus-badge">Illustrative photo</span>
+            <img src="assets/hero.jpg" alt="Illustrative curly poodle and doodle coat grooming portrait" />
+            <figcaption>
+              <strong>Poodles &amp; Curly Coats</strong>
+              <span>Hand-scissored traditional &amp; teddy trims (6–8 wks)</span>
+            </figcaption>
+          </figure>
+          <figure class="coat-card">
+            <span class="illus-badge">Illustrative photo</span>
+            <img src="assets/gal-1.jpg" alt="Illustrative cockerpoo and labradoodle grooming portrait" loading="lazy" />
+            <figcaption>
+              <strong>Cockerpoos &amp; Labradoodles</strong>
+              <span>Gentle detangling, conditioning &amp; hand blow-dry</span>
+            </figcaption>
+          </figure>
+          <figure class="coat-card">
+            <span class="illus-badge">Illustrative photo</span>
+            <img src="assets/gal-2.jpg" alt="Illustrative warm bath and hand drying portrait" loading="lazy" />
+            <figcaption>
+              <strong>All Breeds &amp; Large Dogs</strong>
+              <span>Individual care by hand — no large machinery used</span>
+            </figcaption>
+          </figure>
+          <figure class="coat-card">
+            <span class="illus-badge">Illustrative photo</span>
+            <img src="assets/gal-3.jpg" alt="Illustrative calm handling for nervous dogs portrait" loading="lazy" />
+            <figcaption>
+              <strong>Nervous Dogs Welcome</strong>
+              <span>Let us know in advance for unhurried, calm handling</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exact 7 Verified Grooming Services -->
+    <section class="sec" id="services">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="crest-kicker">Verified Parlour Menu · coventrypoodle.co.uk/grooming-services</span>
+          <h2>Personal, hand-finished grooming for every dog.</h2>
+          <p class="sec-sub">Exact services published by Coventry Poodle &amp; All Breeds Parlour Ltd. No prices are invented here — call <a class="tabular" href="tel:+442476672292" style="text-decoration:underline;font-weight:700;color:var(--green);">024 7667 2292</a> or <a class="tabular" href="tel:+447908593222" style="text-decoration:underline;font-weight:700;color:var(--green);">07908 593222</a> for a tailored coat quote.</p>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filter grooming services">
+          <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">All Services (7)</button>
+          <button type="button" class="filter-btn" data-cat="groom" aria-pressed="false">Bath, Dry &amp; Styling (4)</button>
+          <button type="button" class="filter-btn" data-cat="care" aria-pressed="false">Health &amp; Hygiene Care (3)</button>
+        </div>
+
+        <div class="svc-grid" id="svc-grid">
+          <article class="svc-card" data-cat="groom">
+            <h3>Full Shampoo &amp; Conditioning</h3>
+            <p>Thorough, gentle bathing with quality shampoos and coat conditioners suited to your dog's skin and coat.</p>
+          </article>
+          <article class="svc-card" data-cat="groom">
+            <h3>Hand Blow Dries</h3>
+            <p>Every dog is dried carefully by hand — never placed in large drying cages or heavy machinery.</p>
+          </article>
+          <article class="svc-card" data-cat="groom">
+            <h3>Hair Styling, Scissoring &amp; Clippings</h3>
+            <p>Traditional breed trims, tidy-ups, and bespoke hand scissoring for Poodles, Cockerpoos, Labradoodles, and all breeds.</p>
+          </article>
+          <article class="svc-card" data-cat="care">
+            <h3>Nail Clippings</h3>
+            <p>Careful nail trimming to keep paws comfortable and healthy between full grooms.</p>
+          </article>
+          <article class="svc-card" data-cat="care">
+            <h3>Ear Care &amp; Wax Removal</h3>
+            <p>Gentle ear cleaning and wax checks, especially helpful for curly-coated and flop-eared breeds.</p>
+          </article>
+          <article class="svc-card" data-cat="care">
+            <h3>Gland Emptying</h3>
+            <p>Experienced, compassionate hygiene care carried out gently as part of your dog's visit.</p>
+          </article>
+          <article class="svc-card" data-cat="groom">
+            <h3>Splashes of Perfume (On Request)</h3>
+            <p>Optional fresh finishing spray so your dog goes home looking gorgeous, soft, and smelling lovely.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking / Quote Request + 6-8 Week Repeat Maintenance Reminder -->
+    <section class="sec sec--alt" id="booking">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="crest-kicker">Proposed Repeat-Visit Add-On · Keeps Direct Phone First</span>
+          <h2>Free quote request &amp; 6–8 week coat reminder (preview).</h2>
+          <p class="sec-sub">Phone calls remain the primary way to book. This preview shows how an optional mobile callback/quote form and opt-in 6–8 week coat-maintenance reminder can help regulars stay on top of matting and rebook on time.</p>
+        </div>
+
+        <div class="two-col">
+          <!-- Left: Booking / Free Quote Form -->
+          <div class="card-box" id="quote-panel">
+            <span class="crest-kicker">1. Request a Callback or Free Quote</span>
+            <h3 style="font-size:1.5rem;color:var(--green);margin-bottom:0.35rem;">Tell us about your dog</h3>
+            <p style="font-size:0.86rem;color:var(--muted);margin-bottom:1rem;">Prefer to speak now? Call <a class="tabular" href="tel:+442476672292" style="text-decoration:underline;font-weight:700;">024 7667 2292</a> or <a class="tabular" href="tel:+447908593222" style="text-decoration:underline;font-weight:700;">07908 593222</a> (Mon–Fri, 7:30am–1:00pm).</p>
+            <form id="quote-form" novalidate>
               <div class="field">
-                <label for="b-svc">Service</label>
-                <select id="b-svc">
-                <option value="Full Breed Groom">Full Breed Groom</option>
-                <option value="Bath &amp; Tidy">Bath &amp; Tidy</option>
-                <option value="Puppy Introduction Groom">Puppy Introduction Groom</option>
-                <option value="De-Shed &amp; Coat Care">De-Shed &amp; Coat Care</option>
+                <label for="f-name">Your name *</label>
+                <input id="f-name" type="text" placeholder="e.g. Sarah Taylor" required />
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone number *</label>
+                <input id="f-phone" type="tel" placeholder="e.g. 07700 900123" required />
+              </div>
+              <div class="field">
+                <label for="f-breed">Dog's breed / coat type *</label>
+                <select id="f-breed" required>
+                  <option value="">Choose breed or coat type…</option>
+                  <option value="Poodle (Toy / Miniature / Standard)">Poodle (Toy / Miniature / Standard)</option>
+                  <option value="Cockerpoo / Labradoodle">Cockerpoo / Labradoodle</option>
+                  <option value="Small / Medium All Breed">Small / Medium All Breed</option>
+                  <option value="Large Breed">Large Breed</option>
+                  <option value="Nervous Dog (please allow extra care)">Nervous Dog (please allow extra care)</option>
                 </select>
               </div>
               <div class="field">
-                <label for="b-day">Preferred day &amp; time window</label>
-                <select id="b-day">
-                  <option>Weekday morning (10am – 12pm)</option>
-                  <option>Weekday afternoon (12pm – 5pm)</option>
-                  <option>Saturday morning</option>
-                </select>
+                <label for="f-notes">Service needed &amp; preferred weekday morning *</label>
+                <textarea id="f-notes" rows="2" placeholder="e.g. Full groom + nail clip, Tuesday morning" required></textarea>
               </div>
-              <div class="field">
-                <label for="b-name">Your name (demo)</label>
-                <input id="b-name" type="text" placeholder="e.g. Alex" />
-              </div>
-              <button type="submit" class="btn btn--accent">Preview booking request</button>
-              <p id="book-status" style="margin-top:.65rem;font-size:.84rem;color:var(--acc);min-height:1.25rem;" aria-live="polite"></p>
+              <button type="submit" class="btn btn--green" style="width:100%;">Send callback / quote request</button>
+              <p id="f-mode-note" style="font-size:0.78rem;color:var(--muted);margin-top:0.5rem;">
+                Preview mode: nothing is sent or stored. This is a callback request, not a confirmed appointment slot.
+              </p>
+              <div id="f-status" class="status-msg" role="status" aria-live="polite"></div>
             </form>
           </div>
 
-          <div class="preview-dark">
-            <span class="eyebrow" style="color:#e2a489;">2. Opt-In Repeat Reminder (Demo)</span>
+          <!-- Right: 6-8 Week Breed Maintenance Reminder Preview -->
+          <div class="card-box card-box--green">
+            <span class="crest-kicker" style="color:#f0c975;">2. Opt-In 6–8 Week Groom Reminder (Preview Only)</span>
+            <h3 style="font-size:1.5rem;color:#fff;margin-bottom:0.75rem;">Prevent matting with a friendly nudge</h3>
             <div class="field">
-              <label for="r-svc" style="color:#c9bfb5;">Completed visit today</label>
-              <select id="r-svc" style="background:var(--dark2);color:#fff;border-color:rgba(246,241,233,.2);">
-                <option value="Full Breed Groom|6">Full Breed Groom (typical interval: 6 weeks)</option>
-                <option value="Bath &amp; Tidy|4">Bath &amp; Tidy (typical interval: 4 weeks)</option>
-                <option value="Puppy Introduction Groom|4">Puppy Intro Groom (4 weeks)</option>
-                <option value="De-Shed &amp; Coat Care|8">De-Shed &amp; Coat Care (8 weeks)</option>
+              <label for="r-coat">Breed / coat schedule</label>
+              <select id="r-coat">
+                <option value="Poodle Full Groom|6">Poodle Full Groom (recommended: every 6 weeks)</option>
+                <option value="Cockerpoo / Labradoodle Groom|7">Cockerpoo / Labradoodle (recommended: every 6–8 weeks)</option>
+                <option value="All-Breed Bath &amp; Trim|8">All-Breed Bath &amp; Trim (recommended: every 8 weeks)</option>
+                <option value="Nail &amp; Tidy-Up Visit|4">Nail Clip &amp; Tidy-Up (recommended: every 4 weeks)</option>
               </select>
             </div>
-            <label class="optin" style="background:var(--dark2);color:#f6f1e9;">
-              <input type="checkbox" id="r-optin" checked style="width:18px;height:18px;accent-color:var(--acc);" />
-              <span><strong>Client opt-in:</strong> Send one friendly reminder ahead of my recommended next visit.</span>
+            <label class="optin-label" for="r-optin">
+              <input type="checkbox" id="r-optin" />
+              <span><strong>Owner opt-in (preview):</strong> Tick to preview how an opt-in reminder would prompt a quick call to book the next groom.</span>
             </label>
-            <div class="preview-msg" id="r-msg"></div>
-            <div class="status-pill" id="r-pill"></div>
+            <div class="rem-sample" id="r-sample"></div>
+            <div class="rem-note">
+              Preview only: no texts are sent from this page. On a live site, reminders only run after Coventry Poodle &amp; All Breeds Parlour approves it and connects messaging (owners opt out anytime by replying STOP).
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="sec" id="contact">
+    <!-- Verified Local Testimonials -->
+    <section class="sec" id="reviews">
       <div class="wrap">
-        <div class="visit">
-          <div>
-            <span class="eyebrow" style="color:#e2a489;">Contact &amp; Preserved Links</span>
-            <h2 style="color:#fff;">Coventry Poodle &amp; All Breeds Parlour</h2>
-            <dl>
-              <div><dt>Area</dt><dd>Coventry · CV3 1JL</dd></div>
-              <div><dt>Telephone</dt><dd class="tabular"><a href="tel:+442476672292">024 7667 2292</a></dd></div>
-              
-            </dl>
-            <div class="soc-grid">
-              <a class="soc" href="https://facebook.com/poodleparlour53b/" target="_blank" rel="noopener"><span>Facebook</span><span>↗</span></a>
-<a class="soc" href="https://www.coventrypoodle.co.uk/" target="_blank" rel="noopener"><span>Current Official Site</span><span>↗</span></a>
-<a class="soc" href="https://www.coventrypoodle.co.uk/contact" target="_blank" rel="noopener"><span>Official Contact Page</span><span>↗</span></a>
+        <div class="sec-head">
+          <span class="crest-kicker">Published Customer Feedback · coventrypoodle.co.uk</span>
+          <h2>Trusted by Coventry dog owners year after year.</h2>
+        </div>
+        <div class="quote-grid">
+          <blockquote class="quote-card" style="margin:0;">
+            <p>"My two went to the poodle parlour today. I can't get enough cuddles with them tonight as not only do they look gorgeous &amp; feel soft as soft, they smell divine! Thank you ladies."</p>
+            <footer>— Marie Brennan (Mabel &amp; Betsy)</footer>
+          </blockquote>
+          <blockquote class="quote-card" style="margin:0;">
+            <p>"Always have a great experience when I come here, lovely friendly staff and they do a fantastic job. Even got an Xmas pressie for my bear, would recommend."</p>
+            <footer>— Jenny Davidson</footer>
+          </blockquote>
+          <blockquote class="quote-card" style="margin:0;">
+            <p>"DJ loves coming here. Staff are fantastic with him and couldn't ask for better. Thanks for taking care of him and making him look like a new man. Highly recommended."</p>
+            <footer>— Michelle Mush</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit Us, Verified Hours, Cash/Cheque Payments & Official Links -->
+    <section class="sec sec--alt" id="visit">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="crest-kicker">Visit the Parlour · Albany Road, Coventry</span>
+          <h2>Location, opening hours &amp; official links.</h2>
+        </div>
+        <div class="two-col">
+          <div class="card-box">
+            <h3 style="font-size:1.45rem;color:var(--green);margin-bottom:0.5rem;">Coventry Poodle &amp; All Breeds Parlour Ltd</h3>
+            <p style="font-size:0.95rem;margin-bottom:0.85rem;">
+              <strong>Parlour Address:</strong> 53b Albany Rd, Coventry, CV5 6JR<br />
+              <strong>Landline:</strong> <a class="tabular" href="tel:+442476672292" style="text-decoration:underline;font-weight:700;color:var(--green);">024 7667 2292</a><br />
+              <strong>Mobile:</strong> <a class="tabular" href="tel:+447908593222" style="text-decoration:underline;font-weight:700;color:var(--green);">07908 593222</a><br />
+              <strong>Company No.:</strong> 06510719 (Coventry Poodle &amp; All Breeds Parlour Limited)
+            </p>
+            <div class="ext-grid">
+              <a class="ext-btn" href="https://www.google.com/maps/search/?api=1&amp;query=53b+Albany+Rd+Coventry+CV5+6JR" target="_blank" rel="noopener"><span>Open in Google Maps</span><span>↗</span></a>
+              <a class="ext-btn" href="https://www.coventrypoodle.co.uk/gallery" target="_blank" rel="noopener"><span>Official Dog Gallery</span><span>↗</span></a>
+              <a class="ext-btn" href="https://www.coventrypoodle.co.uk/grooming-services" target="_blank" rel="noopener"><span>Official Services Page</span><span>↗</span></a>
+              <a class="ext-btn" href="https://www.coventrypoodle.co.uk/contact" target="_blank" rel="noopener"><span>Official Contact Page</span><span>↗</span></a>
+              <a class="ext-btn" href="https://www.facebook.com/poodleparlour53b/" target="_blank" rel="noopener"><span>Facebook Page</span><span>↗</span></a>
+              <a class="ext-btn" href="https://www.yell.com/biz/coventry-poodle-and-all-breeds-parlour-ltd-coventry-1572088/" target="_blank" rel="noopener"><span>Yell Listing</span><span>↗</span></a>
             </div>
           </div>
-          <div>
-            <h3 style="font-size:1.5rem;color:#fff;margin-bottom:.35rem;">Send an enquiry <span style="font-size:.7rem;color:#e2a489;font-family:inherit;text-transform:uppercase;letter-spacing:.1em;">· Demo only</span></h3>
-            <form id="enq-form" novalidate style="display:grid;gap:.65rem;margin-top:.75rem;">
-              <input id="e-name" type="text" placeholder="Name *" required style="padding:.6rem .8rem;border-radius:6px;border:1px solid rgba(246,241,233,.2);background:var(--dark2);color:#fff;font:inherit;" />
-              <input id="e-contact" type="text" placeholder="Phone or email *" required style="padding:.6rem .8rem;border-radius:6px;border:1px solid rgba(246,241,233,.2);background:var(--dark2);color:#fff;font:inherit;" />
-              <textarea id="e-msg" rows="2" placeholder="Message *" required style="padding:.6rem .8rem;border-radius:6px;border:1px solid rgba(246,241,233,.2);background:var(--dark2);color:#fff;font:inherit;"></textarea>
-              <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;">
-                <button type="submit" class="btn btn--accent">Preview submit (demo)</button>
-                <span id="e-status" style="font-size:.82rem;color:#e2a489;" aria-live="polite"></span>
-              </div>
-            </form>
+
+          <div class="card-box">
+            <h3 style="font-size:1.45rem;color:var(--green);">Business Hours</h3>
+            <p style="font-size:0.84rem;color:var(--muted);margin-top:0.2rem;">Verified from coventrypoodle.co.uk/contact</p>
+            <table class="hours-tbl" aria-label="Business hours">
+              <tbody>
+                <tr><td>Monday – Friday</td><td>7:30 am – 1:00 pm</td></tr>
+                <tr><td>Saturday</td><td>Closed</td></tr>
+                <tr><td>Sunday</td><td>Closed</td></tr>
+              </tbody>
+            </table>
+
+            <div class="pay-box" id="payments">
+              <h3>Payment Methods (Parlour)</h3>
+              <p><strong>At the parlour:</strong> Coventry Poodle &amp; All Breeds Parlour accepts <strong>Cash</strong> and <strong>Cheque</strong>.</p>
+              <p style="margin-top:0.35rem;"><strong>Online payments:</strong> Not active in this preview. This preview does not ask for card details or take payments.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;">
-      <span>Private preview for Coventry Poodle &amp; All Breeds Parlour (Coventry) · All imagery is illustrative, not actual staff, premises, or clients.</span>
-      <a href="#top">Back to top ↑</a>
+  <footer class="site-foot">
+    <div class="wrap foot-flex">
+      <span>Private preview v2.0 for Coventry Poodle &amp; All Breeds Parlour Ltd (53b Albany Rd, Coventry, CV5 6JR · Co. No. 06510719). All photos are illustrative visuals.</span>
+      <div class="foot-links">
+        <a href="https://www.coventrypoodle.co.uk/" target="_blank" rel="noopener">Current Site ↗</a>
+        <a href="https://business.yell.com/legal/terms-of-use/" target="_blank" rel="noopener">Terms of Use ↗</a>
+        <a href="https://business.yell.com/websites-privacy-cookie-policy/" target="_blank" rel="noopener">Privacy &amp; Cookie Policy ↗</a>
+        <a href="https://business.yell.com/legal/trading-terms/" target="_blank" rel="noopener">Trading Terms ↗</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
     </div>
   </footer>
 
+  <!-- Mobile Bottom Phone Bar -->
   <div class="mob-bar">
-    <a class="btn btn--accent tabular" href="tel:+442476672292">Call 024 7667 2292</a>
-    <a class="btn btn--dark" href="#booking-demo">Booking Demo</a>
+    <a class="btn btn--gold tabular" href="tel:+442476672292">Call 024 7667 2292</a>
+    <a class="btn btn--outline-gold tabular" href="tel:+447908593222">Mob 07908 593222</a>
   </div>
 
+  <!-- Scripted Receptionist (DEMO MODE — Not Live AI) -->
+  <button type="button" id="chatbtn" aria-expanded="false" aria-controls="chatbox">Ask a question</button>
+  <aside id="chatbox" role="dialog" aria-label="Scripted Receptionist Demo">
+    <div class="chat-head">
+      <div>
+        <strong>Receptionist · DEMO MODE</strong>
+        <small>Scripted preview — verified parlour facts only</small>
+      </div>
+      <button type="button" class="chat-x" id="chat-x" aria-label="Close receptionist">✕</button>
+    </div>
+    <div class="chat-log" id="chat-log" aria-live="polite">
+      <div class="msg msg--bot">
+        Hello! I'm a scripted preview receptionist (not live AI) for Coventry Poodle &amp; All Breeds Parlour. Ask about hours, breeds, nervous dogs, payment methods, or how to book.
+      </div>
+    </div>
+    <div class="chat-chips">
+      <button type="button" class="chip" data-q="What are your opening hours?">Opening hours</button>
+      <button type="button" class="chip" data-q="Do you groom nervous dogs or large breeds?">Nervous dogs</button>
+      <button type="button" class="chip" data-q="What payment methods do you accept?">Payments</button>
+    </div>
+    <div id="chat-feedback" role="status" aria-live="polite"></div>
+    <form class="chat-form" id="chat-form" novalidate>
+      <label for="chat-in" style="position:absolute;width:1px;height:1px;overflow:hidden;">Question</label>
+      <input id="chat-in" type="text" placeholder="Ask about hours, breeds, booking…" />
+      <button type="submit">Send</button>
+    </form>
+  </aside>
+
   <script>
-    (function(){
-      const bf=document.getElementById('book-form'), bs=document.getElementById('book-status');
-      bf.addEventListener('submit', e=>{ e.preventDefault(); bs.textContent='Demo only — nothing was sent or stored. In the live version, '+document.getElementById('b-svc').value+' ('+document.getElementById('b-day').value+') routes straight to Coventry Poodle &amp; All Breeds Parlour.'; });
-      const rSvc=document.getElementById('r-svc'), rOpt=document.getElementById('r-optin'), rMsg=document.getElementById('r-msg'), rPill=document.getElementById('r-pill');
-      function upd(){
-        const [s,w]=rSvc.value.split('|'); const d=new Date(); d.setDate(d.getDate()+Number(w)*7); const ds=d.toISOString().slice(0,10);
-        if(!rOpt.checked){ rMsg.textContent='No reminder queued — client did not opt in.'; rPill.textContent='Opt-in: OFF · Demo only (nothing sent)'; return; }
-        rMsg.textContent='“Hi [Client], it is time to book your next '+s+' at Coventry Poodle &amp; All Breeds Parlour around '+ds+'. Reply or call to confirm your slot.”';
-        rPill.textContent='Opt-in: ON · Target '+ds+' · Demo only (nothing sent)';
+    (function () {
+      // 1. Service Filter Buttons
+      const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+      const svcCards = Array.from(document.querySelectorAll('.svc-card'));
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-cat');
+          filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          svcCards.forEach((card) => {
+            card.hidden = cat !== 'all' && card.getAttribute('data-cat') !== cat;
+          });
+        });
+      });
+
+      // 2. 6-8 Week Maintenance Reminder Preview (never sends SMS)
+      const rCoat = document.getElementById('r-coat');
+      const rOpt = document.getElementById('r-optin');
+      const rSample = document.getElementById('r-sample');
+      function updateRem() {
+        const [label, wks] = rCoat.value.split('|');
+        const dt = new Date();
+        dt.setDate(dt.getDate() + Number(wks) * 7);
+        const ds = dt.toISOString().slice(0, 10);
+        if (!rOpt.checked) {
+          rSample.textContent = 'Opt-in is OFF. Tick the box above to preview a ' + wks + '-week grooming reminder for ' + label + ' (no texts are sent).';
+          return;
+        }
+        rSample.textContent = 'Example reminder (~' + ds + '): "Hi [Owner], it has been ' + wks + ' weeks since your dog\'s ' + label + ' at Coventry Poodle & All Breeds Parlour. Call 024 7667 2292 or 07908 593222 (Mon-Fri 7:30am-1pm) to book. Reply STOP to opt out."';
       }
-      rSvc.addEventListener('change',upd); rOpt.addEventListener('change',upd); upd();
-      const ef=document.getElementById('enq-form'), es=document.getElementById('e-status');
-      ef.addEventListener('submit', e=>{ e.preventDefault(); if(!document.getElementById('e-name').value.trim()||!document.getElementById('e-contact').value.trim()||!document.getElementById('e-msg').value.trim()){ es.textContent='Please fill in all fields (demo).'; return; } es.textContent='Demo only — nothing was sent or stored.'; ef.reset(); });
+      rCoat.addEventListener('change', updateRem);
+      rOpt.addEventListener('change', updateRem);
+      updateRem();
+
+      // 3. Booking / Quote Form (Preview default; isolated ?test=1 only)
+      const isTest = new URLSearchParams(window.location.search).get('test') === '1';
+      const qForm = document.getElementById('quote-form');
+      const qStatus = document.getElementById('f-status');
+      const qMode = document.getElementById('f-mode-note');
+      if (isTest) {
+        qMode.textContent = 'Isolated test mode (?test=1): sends a synthetic test request to the internal test inbox only (never Coventry Poodle Parlour).';
+      }
+      qForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('f-name').value.trim();
+        const phone = document.getElementById('f-phone').value.trim();
+        const breed = document.getElementById('f-breed').value.trim();
+        const notes = document.getElementById('f-notes').value.trim();
+        qStatus.className = 'status-msg';
+        if (!name) { qStatus.classList.add('status-msg--err'); qStatus.textContent = 'Please enter your name.'; return; }
+        if (!phone) { qStatus.classList.add('status-msg--err'); qStatus.textContent = 'Please enter a phone number.'; return; }
+        if (!breed) { qStatus.classList.add('status-msg--err'); qStatus.textContent = 'Please choose your dog\'s breed or coat type.'; return; }
+        if (!notes) { qStatus.classList.add('status-msg--err'); qStatus.textContent = 'Please tell us what service you need.'; return; }
+        if (!isTest) {
+          qStatus.classList.add('status-msg--ok');
+          qStatus.textContent = 'Preview mode: nothing was sent or stored. To book directly, call 024 7667 2292 or 07908 593222 (Mon–Fri, 7:30am–1:00pm).';
+          return;
+        }
+        qStatus.textContent = 'Sending isolated test request…';
+        try {
+          const resp = await fetch('https://formsubmit.co/ajax/edebell@gmail.com', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ _subject: '[TEST] Coventry Poodle Quote Preview', name, phone, breed, notes })
+          });
+          if (resp.ok) {
+            qStatus.classList.add('status-msg--ok');
+            qStatus.textContent = 'Test inbox delivery sent (?test=1 isolated mode). Check the internal test inbox to confirm receipt.';
+            qForm.reset();
+          } else {
+            qStatus.classList.add('status-msg--err');
+            qStatus.textContent = 'Test endpoint returned HTTP ' + resp.status + '.';
+          }
+        } catch (_) {
+          qStatus.classList.add('status-msg--err');
+          qStatus.textContent = 'Could not reach the isolated test endpoint from this browser.';
+        }
+      });
+
+      // 4. Scripted Receptionist (DEMO MODE) with word-boundary matching & tappable fallback links
+      const chatBtn = document.getElementById('chatbtn');
+      const chatBox = document.getElementById('chatbox');
+      const chatX = document.getElementById('chat-x');
+      const chatLog = document.getElementById('chat-log');
+      const chatForm = document.getElementById('chat-form');
+      const chatIn = document.getElementById('chat-in');
+      const chatFb = document.getElementById('chat-feedback');
+
+      function setChat(open) {
+        chatBox.classList.toggle('open', open);
+        chatBtn.setAttribute('aria-expanded', String(open));
+        if (open) chatIn.focus();
+      }
+      chatBtn.addEventListener('click', () => setChat(!chatBox.classList.contains('open')));
+      chatX.addEventListener('click', () => setChat(false));
+
+      function addMsg(text, who, links) {
+        const d = document.createElement('div');
+        d.className = 'msg msg--' + who;
+        const p = document.createElement('div');
+        p.textContent = text;
+        d.appendChild(p);
+        if (links && links.length) {
+          const wrap = document.createElement('div');
+          links.forEach((lk) => {
+            const a = document.createElement('a');
+            a.href = lk.href;
+            a.textContent = lk.label;
+            if (lk.ext) { a.target = '_blank'; a.rel = 'noopener'; }
+            wrap.appendChild(a);
+          });
+          d.appendChild(wrap);
+        }
+        chatLog.appendChild(d);
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+
+      function answer(raw) {
+        const q = raw.toLowerCase();
+        if (/\b(hour|hours|open|opening|time|times|closed)\b/.test(q)) {
+          return { text: 'Business hours: Monday – Friday 7:30am – 1:00pm; Saturday & Sunday Closed.' };
+        }
+        if (/\b(nervous|large|anxious|machine|machinery|hand|poodle|cockerpoo|labradoodle|breed|breeds)\b/.test(q)) {
+          return { text: 'We groom Poodles, Cockerpoos, Labradoodles, large breeds, nervous dogs, and all breeds/non-breeds — all carried out by hand with no large machinery. Please mention if your dog is nervous when you call.' };
+        }
+        if (/\b(pay|payment|payments|cash|cheque|card)\b/.test(q)) {
+          return { text: 'At the parlour we accept Cash and Cheque. This preview does not take online payments.' };
+        }
+        if (/\b(where|address|location|find|map|parking)\b/.test(q)) {
+          return {
+            text: 'We are at 53b Albany Rd, Coventry, CV5 6JR.',
+            links: [{ label: 'Open in Google Maps ↗', href: 'https://www.google.com/maps/search/?api=1&query=53b+Albany+Rd+Coventry+CV5+6JR', ext: true }]
+          };
+        }
+        if (/\b(book|booking|appointment|quote|price|prices|cost)\b/.test(q)) {
+          return {
+            text: 'Appointments and coat quotes are booked directly by phone (Mon–Fri 7:30am–1:00pm). This demo does not book slots.',
+            links: [
+              { label: 'Call 024 7667 2292', href: 'tel:+442476672292' },
+              { label: 'Call 07908 593222', href: 'tel:+447908593222' }
+            ]
+          };
+        }
+        return {
+          text: 'I cannot answer that here — this is a scripted preview and does not send messages. Please contact the parlour directly:',
+          links: [
+            { label: 'Call 024 7667 2292', href: 'tel:+442476672292' },
+            { label: 'Call 07908 593222', href: 'tel:+447908593222' },
+            { label: 'Official Contact Page ↗', href: 'https://www.coventrypoodle.co.uk/contact', ext: true }
+          ]
+        };
+      }
+
+      function send(raw) {
+        const q = raw.trim();
+        if (!q) {
+          chatFb.textContent = 'Type a question first.';
+          chatIn.focus();
+          return;
+        }
+        chatFb.textContent = '';
+        addMsg(q, 'user');
+        const res = answer(q);
+        addMsg(res.text, 'bot', res.links);
+        chatIn.value = '';
+      }
+
+      chatForm.addEventListener('submit', (e) => { e.preventDefault(); send(chatIn.value); });
+      document.querySelectorAll('.chip').forEach((c) => {
+        c.addEventListener('click', () => send(c.getAttribute('data-q') || ''));
+      });
     })();
   </script>
 </body>
